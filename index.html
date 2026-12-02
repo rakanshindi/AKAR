@@ -1,600 +1,128 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عقارات غسان القابضة — نظام إدارة العقارات</title>
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f4c81;
-      --primary-hover: #0a365c;
-      --primary-light: #e0f2fe;
-      --green: #059669;
-      --green-bg: #ecfdf5;
-      --red: #dc2626;
-      --red-bg: #fef2f2;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --radius: 12px;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      background: linear-gradient(135deg, #0b3559 0%, #0f4c81 100%);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    }
-
-    .header-top {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .btn-light {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.24); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover { background: var(--surface-2); }
-
-    .btn-danger-outline {
-      background: #fff;
-      color: var(--red);
-      border-color: #fecaca;
-    }
-    .btn-danger-outline:hover { background: var(--red-bg); }
-
-    .btn-sm {
-      padding: 4px 9px;
-      font-size: 12px;
-    }
-
-    .nav-bar {
-      background: rgba(0, 0, 0, 0.18);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      overflow-x: auto;
-    }
-
-    .nav-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: flex;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .nav-tab {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.85);
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-
-    .nav-tab:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    .nav-tab.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    main {
-      max-width: 1440px;
-      margin: 20px auto;
-      padding: 0 20px 60px;
-    }
-
-    .notice-banner {
-      background: var(--amber-bg);
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 800;
-      direction: ltr;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .val-pos { color: var(--green); }
-    .val-neg { color: var(--red); }
-    .val-neu { color: var(--primary); }
-
-    .buildings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-    }
-
-    .bldg-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .bldg-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
-      border-color: var(--primary);
-    }
-
-    .bldg-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .bldg-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--primary);
-    }
-
-    .bldg-contract {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface-2);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      direction: ltr;
-    }
-
-    .bldg-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      padding: 8px 6px;
-      border-radius: 8px;
-    }
-
-    .stat-box span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .stat-box strong {
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-      display: inline-block;
-    }
-
-    .bldg-card-foot {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header h2 {
-      margin: 0;
-      font-size: 17px;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bldg-hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .bldg-hero-info h2 {
-      margin: 0 0 4px;
-      font-size: 22px;
-      color: var(--primary);
-    }
-
-    .contract-edit {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .cat-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cat-pill strong {
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--surface-2);
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #f8fafc; }
-
-    input.cell-input {
-      width: 100%;
-      min-width: 75px;
-      padding: 5px 8px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      color: var(--text);
-      transition: all 0.15s;
-    }
-
-    input.cell-input:hover {
-      border-color: #cbd5e1;
-      background: #fff;
-    }
-
-    input.cell-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
-    }
-
-    input.num-input {
-      direction: ltr;
-      text-align: left;
-      font-variant-numeric: tabular-nums;
-      min-width: 82px;
-    }
-
-    input.date-input {
-      direction: ltr;
-      min-width: 125px;
-    }
-
-    .apt-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: var(--surface-2);
-    }
-
-    .apt-top {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .field-group input {
-      width: 100%;
-      padding: 6px 9px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      font-family: inherit;
-      font-size: 13px;
-    }
-
-    .field-group input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .payments-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-      background: #fff;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .apt-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .apt-totals {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 999;
-    }
-
-    .toast.show { opacity: 1; }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media print {
-      header, .toolbar-actions, .notice-banner, .btn { display: none !important; }
-      body { background: #fff; }
-      .section-box, .kpi-card, .bldg-card { box-shadow: none; border: 1px solid #ccc; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عقارات شركة غسان القابضة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#17324d;--mut:#5d7285;--line:#d5dee3;--acc:#0f6b66;--neg:#b42318;--pos:#0f6b66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+nav a{color:#cfe0ea;text-decoration:none;padding:6px 14px;border-radius:20px;white-space:nowrap;font-size:14px}
+nav a.on{background:#fff;color:var(--ink);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 60px}
+h1{font-size:26px;margin:8px 0 16px}h2{font-size:18px;margin:28px 0 10px;display:flex;align-items:center;gap:12px}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box small{color:var(--mut);display:block}.box b{font-size:24px;font-variant-numeric:tabular-nums}
+.big b{font-size:30px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.bc{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-right:5px solid var(--acc);border-radius:10px;padding:14px}
+.bc.l{border-right-color:var(--neg)}.bc:hover{border-color:var(--ink)}
+.bc h3{margin:0}.bc small{color:var(--mut)}
+.bc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0 0}.bc dd{margin:0;text-align:left;font-variant-numeric:tabular-nums}.bc dt{color:var(--mut)}
+input,button{font:inherit;color:inherit}
+input{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff;width:100%;min-width:0}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input.n{text-align:left;font-variant-numeric:tabular-nums}
+.ti{font-size:24px;font-weight:700;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:2px 0;max-width:420px}
+.ct{width:170px;display:inline-block}
+button{cursor:pointer;border:1px solid var(--ink);background:#fff;border-radius:6px;padding:5px 12px}
+button.p{background:var(--ink);color:#fff}button.x{border-color:var(--line);color:var(--neg);padding:3px 9px}
+.ap{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.ac .r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ac .r3{grid-template-columns:repeat(3,1fr)}
+.ac label{font-size:12px;color:var(--mut);display:block}
+.ac h4{margin:12px 0 0;font-size:13px;color:var(--mut)}
+.net{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--mut);background:#f6f9fa;white-space:nowrap}
+td:last-child{width:46px}td.s{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 10px}
+.cs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cs span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px}.cs b{font-variant-numeric:tabular-nums}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot p{flex-basis:100%;margin:0;color:var(--mut);font-size:13px}
+</style>
 </head>
 <body>
-
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <div class="brand-badge">غسان القابضة</div>
-      <div>
-        <h1>نظام إدارة العقارات (8 عمائر)</h1>
-        <small>الفترة: شهر 8 إلى شهر 12 — 2026</small>
-      </div>
-    </div>
-    <div class="toolbar-actions">
-      <button class="btn btn-light" onclick="exportBackup()">⬇ تصدير نسخة احتياطية (JSON)</button>
-      <label class="btn btn-light" style="cursor:pointer;">
-        ⬆ استيراد نسخة
-        <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
-      </label>
-      <button class="btn btn-light" onclick="window.print()">🖨 طباعة</button>
-      <button class="btn btn-light" onclick="resetOriginalData()">↺ إعادة البيانات الأصلية</button>
-    </div>
-  </div>
-  <nav class="nav-bar">
-    <div class="nav-inner" id="navTabs"></div>
-  </nav>
-</header>
-
-<main id="appMain"></main>
-<div class="toast" id="toast"></div>
-
+<nav id="nav"></nav>
+<main id="app"></main>
+<input type="file" id="imp" accept=".json" hidden>
+<datalist id="dx"></datalist>
 <script>
-const STORAGE_KEY = 'ghassan_aqarat_v1_2026';
-
-const INITIAL_DATA = [{"id":"غسان ريزيدنس","name":"غسان ريزيدنس","contract":"10633100377","apartments":[{"name":"عقد إيجار شقة","note":"عقد رقم 10226577037","date":"2026-09-01","annualRent":0.0,"deposit":0.0,"payments":[2500.0,0.0,0.0,0.0,0.0,0.0],"expense":0.0,"insurance":0.0},{"name":"عقد إيجار شقة","note":"عقد رقم 10852877130","date":"2026-09-08","annualRent":0
+const ORIG={"b":[{"n":"غسان ريزيدنس","c":"10633100377","a":[{"n":"عقد إيجار شقة","t":"عقد رقم 10226577037","d":"2026-09-01","r":null,"dp":null,"p":[2500.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"عقد إيجار شقة","t":"عقد رقم 10852877130","d":"2026-09-08","r":null,"dp":null,"p":[3500.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"عقد إيجار شقة","t":"عقد رقم 10342236311","d":"","r":null,"dp":null,"p":[2700.0,2700.0,2700.0,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"عقد إيجار شقة","t":"عقد رقم 10413523943","d":"","r":null,"dp":null,"p":[2300.0,2300.0,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"عقد إيجار شقة","t":"عقد رقم 10763480439","d":"","r":null,"dp":null,"p":[2500.0,2500.0,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"","t":"عقد 10116247646","d":"","r":null,"dp":null,"p":[2500.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"شقة رقم 1","t":"احمد ابو الجدايل/شهري لمدة 6 اشهر","d":"2026-12-01","r":15000.0,"dp":null,"p":[2500.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-01","m":5800.0,"k":"عالمالك مباشر","t":"سداد البلوي+راكان+الجارد"},{"d":"2026-08-24","m":1967.71,"k":"شركة الكهرباء","t":"العطير كامل"},{"d":"2026-08-28","m":402.5,"k":"نت","t":"نت اس تي سي"},{"d":"2026-09-07","m":100.0,"k":"نضافة","t":""},{"d":"2026-09-08","m":24.0,"k":"استهلاكيات","t":"مناديل"},{"d":"2026-09-08","m":48.0,"k":"صيانة","t":"لمبات 6 حبات"},{"d":"2026-09-09","m":300.0,"k":"صيانة","t":"فريون مكيف مع نضافة فلتر"},{"d":"2026-09-09","m":16.0,"k":"صيانة","t":"لمبات"},{"d":"2026-09-13","m":400.0,"k":"صيانة","t":"شراء خلاطات وسباكة"},{"d":"2026-09-15","m":530.0,"k":"نضافة","t":"جهاز تعطير الفندق"},{"d":"2026-09-16","m":196.0,"k":"استهلاكيات","t":"مجموعة صابون ولوشن ومعجون"},{"d":"2026-09-16","m":6.0,"k":"صيانة","t":"لمبة للفندق"},{"d":"2026-09-19","m":40.25,"k":"صيانة","t":"سقفية تهوية"},{"d":"2026-09-19","m":90.0,"k":"نضافة","t":"مغسلة واصل 90"},{"d":"2026-09-19","m":50.0,"k":"صيانة","t":"تركيب باب خشب المستودع"},{"d":"2026-09-20","m":220.12,"k":"نضافة","t":"فاتورة مقسومه مع المكتب"},{"d":"2026-09-20","m":48.0,"k":"نضافة","t":"فاتورة مقسومة مع المكتب"},{"d":"2026-09-21","m":97.0,"k":"تعويضات","t":"تعويض لمقبول المطيري"},{"d":"2026-09-26","m":26.0,"k":"استهلاكيات","t":"مناديل"},{"d":"2026-10-01","m":150.0,"k":"نضافة","t":"مغسلة الفندق"},{"d":"2026-10-02","m":402.5,"k":"نت","t":""},{"d":"2026-10-02","m":2162.95,"k":"شركة الكهرباء","t":"العطير1+2+3+4+5"},{"d":"2026-10-07","m":34.0,"k":"نضافة","t":"غسيل فرش ارضية الفندق"},{"d":"2026-10-13","m":200.0,"k":"نضافة","t":"7لحاف 14شرشف 28بيت مخدة"},{"d":"2026-10-18","m":5.0,"k":"صيانة","t":"لاصق وجهين شفاف"},{"d":"2026-10-19","m":28.0,"k":"استهلاكيات","t":"مناديل 8 رولات"},{"d":"2026-10-21","m":28.0,"k":"صيانة","t":"4حبات لمبات"},{"d":"2026-10-26","m":50000.0,"k":"إيجار","t":"مدفوع 6 اشهر"},{"d":"2026-10-27","m":530.0,"k":"نضافة","t":"اروماتيك عطور شهرية"},{"d":"2026-10-27","m":28.0,"k":"استهلاكيات","t":"4 لمبات اضائة"},{"d":"2026-11-01","m":44.49,"k":"شركة المياه","t":""},{"d":"2026-11-01","m":402.5,"k":"نت","t":""},{"d":"2026-11-09","m":100.0,"k":"صيانة","t":"شغل فالفندق لمبات وماء كان قاطع في شقة"},{"d":"2026-10-26","m":22514.0,"k":"إيجار","t":"ايجار"},{"d":"2026-11-08","m":80.0,"k":"نضافة","t":"فرشات ارضيه"},{"d":"2026-11-10","m":20.0,"k":"نضافة","t":"شرشف وبطانيه"},{"d":"2026-11-20","m":180.0,"k":"استهلاكيات","t":"وايت ماء 18 طن"},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":"اغراض نضافة جميع العماير مقسمة"},{"d":"2026-11-23","m":12.5,"k":"نضافة","t":"اغراض نضافة العماير"},{"d":"2026-12-02","m":1187.47,"k":"شركة الكهرباء","t":"العطير1-2-3-4-5"},{"d":"2026-12-02","m":70.22,"k":"شركة المياه","t":""},{"d":"2026-12-02","m":402.5,"k":"نت","t":"انترنت"}],"y":[{"d":"2026-08-13","k":"جاذر ان","r":1500.0,"e":125.0,"dp":null,"i":500.0},{"d":"2026-08-13","k":"جاذر ان","r":84.96,"e":null,"dp":null,"i":null},{"d":"2026-08-13","k":"جاذر ان","r":702.13,"e":null,"dp":null,"i":null},{"d":"2026-08-14","k":"عالمالك مباشر","r":5800.0,"e":null,"dp":null,"i":null},{"d":"2026-08-17","k":"جاذر ان","r":308.31,"e":null,"dp":null,"i":null},{"d":"2026-08-24","k":"جاذر ان","r":308.31,"e":null,"dp":null,"i":null},{"d":"2026-08-31","k":"جاذر ان","r":308.31,"e":null,"dp":null,"i":null},{"d":"2026-09-14","k":"جاذر ان","r":308.31,"e":null,"dp":null,"i":null},{"d":"2026-09-15","k":"جاذر ان","r":114.76,"e":null,"dp":null,"i":null},{"d":"2026-09-15","k":"غرفة1","r":1500.0,"e":null,"dp":null,"i":null},{"d":"2026-09-18","k":"جاذر ان","r":97.75,"e":null,"dp":null,"i":null},{"d":"2026-09-19","k":"جاذر ان","r":97.75,"e":null,"dp":null,"i":null},{"d":"2026-09-20","k":"جاذر ان","r":123.25,"e":null,"dp":null,"i":null},{"d":"2026-09-21","k":"جاذر ان","r":123.25,"e":null,"dp":null,"i":null},{"d":"2026-09-23","k":"جاذر ان","r":97.75,"e":null,"dp":null,"i":null},{"d":"2026-09-23","k":"اير بي ان بي","r":80.26,"e":null,"dp":null,"i":null},{"d":"2026-09-26","k":"جاذر ان","r":293.26,"e":null,"dp":null,"i":null},{"d":"2026-09-27","k":"جاذر ان","r":123.25,"e":null,"dp":null,"i":null},{"d":"2026-10-04","k":"جاذر ان","r":500.27,"e":null,"dp":null,"i":null},{"d":"2026-10-09","k":"جاذر ان","r":352.39,"e":null,"dp":null,"i":null},{"d":"2026-10-16","k":"جاذر ان","r":352.39,"e":null,"dp":null,"i":null},{"d":"2026-10-18","k":"ايجار تحويل","r":160.0,"e":null,"dp":null,"i":null},{"d":"2026-10-23","k":"جاذر ان","r":352.39,"e":null,"dp":null,"i":null},{"d":"2026-10-25","k":"غرفة1","r":1190.0,"e":null,"dp":null,"i":null},{"d":"2026-10-29","k":"اير بي ان بي","r":1922.9,"e":null,"dp":null,"i":null},{"d":"2026-10-30","k":"جاذر ان","r":352.39,"e":null,"dp":null,"i":null},{"d":"2026-11-03","k":"اير بي ان بي","r":321.3,"e":null,"dp":null,"i":null},{"d":"2026-11-04","k":"جاذر ان","r":97.75,"e":null,"dp":null,"i":null},{"d":"2026-11-12","k":"اير بي ان بي","r":87.31,"e":null,"dp":null,"i":null},{"d":"2026-11-16","k":"اير بي ان بي","r":87.31,"e":null,"dp":null,"i":null},{"d":"2026-11-19","k":"اير بي ان بي","r":87.31,"e":null,"dp":null,"i":null},{"d":"2026-11-06","k":"غرفة1","r":3500.0,"e":null,"dp":null,"i":null},{"d":"2026-11-19","k":"غرفة2","r":833.0,"e":null,"dp":null,"i":null}]},{"n":"جشم-22","c":"10446286157","a":[{"n":"شقة رقم 1","t":"شقة رقم 1","d":"2026-08-30","r":null,"dp":null,"p":[4500.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null},{"n":"شقة رقم 1","t":"المحيسن حوالة بنكية","d":"2026-09-04","r":null,"dp":null,"p":[5000.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":"توثيق عقد"},{"d":"2026-09-01","m":500.0,"k":"غسيل","t":"625"},{"d":"2026-09-05","m":500.0,"k":"صيانة","t":"مياه"},{"d":"2026-09-06","m":1500.0,"k":"صيانة","t":"173.32999999999998"},{"d":"2026-09-13","m":115.0,"k":"صيانة","t":""},{"d":"2026-10-06","m":60.0,"k":"مياه","t":""},{"d":"2026-10-07","m":113.33,"k":"مياه","t":"تصنيفات دخل العقار"},{"d":"2026-10-25","m":400.0,"k":"غسيل","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":""}],"y":[]},{"n":"جشم-23","c":"10517438503","a":[{"n":"شقة رقم 1","t":"المحيسن حوالة بنكية","d":"","r":null,"dp":null,"p":[5000.0,5000.0,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":"توثيق عقد"},{"d":"2026-09-01","m":500.0,"k":"غسيل","t":"625"},{"d":"2026-09-05","m":500.0,"k":"صيانة","t":"مياه"},{"d":"2026-09-06","m":1500.0,"k":"صيانة","t":"173.32999999999998"},{"d":"2026-09-13","m":115.0,"k":"صيانة","t":""},{"d":"2026-10-06","m":60.0,"k":"مياه","t":""},{"d":"2026-10-07","m":113.33,"k":"مياه","t":"تصنيفات دخل العقار"},{"d":"2026-10-25","m":200.0,"k":"غسيل","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":""}],"y":[]},{"n":"جشم-11","c":"10587192638","a":[],"x":[{"d":"2026-08-01","m":50000.0,"k":"عالمالك مباشر","t":"حسب المنصوص علية فالعقد"},{"d":"2026-08-14","m":93300.0,"k":"عالمالك مباشر","t":"على حساب المالك حتى تاريخة"},{"d":"2026-08-21","m":35000.0,"k":"عالمالك مباشر","t":"سداد شقة 4و5 عالمالك مباشرة"},{"d":"2026-08-17","m":8300.0,"k":"عالمالك مباشر","t":"البريطاني والدهلوي دفعتين عالمالك مباشرة"},{"d":"2026-08-16","m":300.0,"k":"مشتريات","t":"راوتر"},{"d":"2026-08-14","m":600.0,"k":"صيانة","t":"غطاس اتعطل"},{"d":"2026-08-14","m":3300.0,"k":"عالمالك مباشر","t":"مستاجرTAWANDAعالمالك مباشر"},{"d":"2026-08-01","m":616.82,"k":"شركة الكهرباء","t":"جشم 516.11ريال 100.71ريال"},{"d":"2026-09-20","m":90.0,"k":"صيانة","t":"كيلون المستودع و شقة 102 اثنين قلب"},{"d":"2026-09-22","m":100.0,"k":"صيانة","t":"محمد احمد عبدالحميد"},{"d":"2026-10-02","m":444.0,"k":"شركة الكهرباء","t":"كهرباء شقة 2"},{"d":"2026-10-02","m":60.52,"k":"شركة الكهرباء","t":"كهرباء خدمات"},{"d":"2026-10-26","m":22514.0,"k":"إيجار","t":"مدفوع 6 اشهر"},{"d":"2026-11-01","m":2123.57,"k":"شركة الكهرباء","t":"الخدمات+شقة2 +العطير1-2-3-4-5"},{"d":"2026-11-01","m":206.4,"k":"شركة المياه","t":""},{"d":"2026-11-28","m":3.75,"k":"صيانة","t":"اغراض نضافة جميع العماير مقسمة"},{"d":"2026-11-22","m":2000.0,"k":"صيانة","t":"نجار فصل شقق جانبية"},{"d":"2026-11-05","m":550.0,"k":"صيانة","t":"ستائر شركة تطوير المدن"},{"d":"2026-11-26","m":140.0,"k":"صيانة","t":"عوامات خزان"},{"d":"2026-11-29","m":500.0,"k":"صيانة","t":"جشم 347-11 تركيب غطاس 7+عوامة عدد 2+3دينمو"},{"d":"2026-11-23","m":12.5,"k":"صيانة","t":"اغراض نضافة العماير"},{"d":"2026-12-02","m":298.71,"k":"شركة الكهرباء","t":"شقة 2 + خدمات"},{"d":"2026-12-02","m":182.84,"k":"شركة المياه","t":""}],"y":[{"d":"2026-08-01","k":"عالمالك مباشر","r":50000.0,"e":null,"dp":null,"i":null},{"d":"2026-08-14","k":"عالمالك مباشر","r":93300.0,"e":null,"dp":null,"i":null},{"d":"2026-08-21","k":"عالمالك مباشر","r":35000.0,"e":null,"dp":null,"i":null},{"d":"2026-08-17","k":"عالمالك مباشر","r":8300.0,"e":null,"dp":null,"i":null},{"d":"2026-08-14","k":"عالمالك مباشر","r":3300.0,"e":null,"dp":null,"i":null},{"d":"2026-11-02","k":"غرفة1","r":3000.0,"e":null,"dp":null,"i":null},{"d":"2026-11-04","k":"غرفة2","r":6000.0,"e":null,"dp":null,"i":null}]},{"n":"جشم-36","c":"10356499201","a":[{"n":"شقة رقم 103","t":"ريان الحربي . استاجرناله في مكان ثاني","d":"","r":null,"dp":null,"p":[2300.0,2300.0,null,null,null,null],"e":[2500.0,null,null,null,null,null],"i":null},{"n":"شقة رقم 1","t":"عربون احمد الزهراني","d":"","r":null,"dp":500.0,"p":[null,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":"توثيق عقد"},{"d":"2026-09-01","m":500.0,"k":"نضافة","t":"625"},{"d":"2026-10-06","m":60.0,"k":"مياه","t":"تعويضات"},{"d":"2026-10-07","m":113.33,"k":"مياه","t":"2500"},{"d":"2026-10-30","m":2500.0,"k":"تعويضات","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":"تصنيفات دخل العقار"}],"y":[]},{"n":"جشم-350","c":"10302823076","a":[{"n":"عقد رقم 10467071821","t":"مازن الجهني","d":"","r":null,"dp":null,"p":[16000.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":""},{"d":"2026-09-01","m":500.0,"k":"نضافة","t":""},{"d":"2026-10-06","m":60.0,"k":"مياه","t":""},{"d":"2026-10-07","m":113.33,"k":"مياه","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-15","m":160.0,"k":"صيانة","t":""},{"d":"2026-11-25","m":116.0,"k":"غير محدد","t":""},{"d":"2026-11-29","m":566.66,"k":"غير محدد","t":""},{"d":"2026-11-28","m":333.33,"k":"غسيل","t":""},{"d":"2026-11-26","m":30.0,"k":"غير محدد","t":"تغير مفاتيح جشم350-347-272"},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":"اغراض نضافة العماير"}],"y":[]},{"n":"جشم-347","c":"10963506002","a":[{"n":"شقة رقم 1","t":"فراس الحربي","d":"2027-01-01","r":30000.0,"dp":null,"p":[15000.0,null,null,null,null,null],"e":[null,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":""},{"d":"2026-09-01","m":500.0,"k":"نضافة","t":""},{"d":"2026-10-06","m":60.0,"k":"مياه","t":""},{"d":"2026-10-07","m":113.33,"k":"مياه","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-21","m":320.0,"k":"غير محدد","t":"اثنين وايت ماء 36 طن"},{"d":"2026-11-22","m":240.0,"k":"نضافة","t":"عامل تنضيف عمارة"},{"d":"2026-11-23","m":11.0,"k":"صيانة","t":"اغراض تركيب غطاس"},{"d":"2026-11-23","m":985.0,"k":"غير محدد","t":"2غطاس+اغراض تركيب"},{"d":"2026-11-24","m":28.0,"k":"غير محدد","t":"غداء عامل نضافة"},{"d":"2026-11-24","m":750.0,"k":"غير محدد","t":"3غطاس"},{"d":"2026-11-25","m":800.0,"k":"كهرباء","t":"2غطاس و توصيلة كهرباء"},{"d":"2026-11-25","m":381.0,"k":"غير محدد","t":"اغراض توصيل غطاسات"},{"d":"2026-11-27","m":2500.0,"k":"غير محدد","t":"فصل شقق جشم 347-350-272"},{"d":"2026-11-28","m":21.0,"k":"غير محدد","t":"محبس زاوية"},{"d":"2026-11-28","m":615.0,"k":"غير محدد","t":"مواد سباكة"},{"d":"2026-11-28","m":1230.0,"k":"غير محدد","t":"مواد سباكة"},{"d":"2026-11-28","m":700.0,"k":"غير محدد","t":"نقل عفش"},{"d":"2026-11-29","m":8.0,"k":"غير محدد","t":"لي حراري"},{"d":"2026-11-29","m":566.66,"k":"غير محدد","t":"فصل شقق جشم 347-350-272"},{"d":"2026-11-29","m":500.0,"k":"غير محدد","t":"جشم 347-11 تركيب غطاس 7+عوامة عدد 2+3دينمو"},{"d":"2026-11-28","m":333.33,"k":"غسيل","t":"جشم 347-350-272"},{"d":"2026-11-26","m":165.0,"k":"غير محدد","t":"مواد بناء جشم347-مشروع12"},{"d":"2026-11-26","m":30.0,"k":"غير محدد","t":"تغير مفاتيح جشم350-347-272"},{"d":"2026-11-24","m":1000.0,"k":"تشطيبات","t":"اغراض فصل شقق جانبية"},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":"اغراض نضافة العماير"}],"y":[]},{"n":"جشم-272","c":"10875047037","a":[{"n":"عقد رقم 10459499829","t":"مشبب آل منصور جوال550446693","d":"2026-12-01","r":20000.0,"dp":null,"p":[10000.0,null,null,null,null,null],"e":[500.0,null,null,null,null,null],"i":null}],"x":[{"d":"2026-08-26","m":625.0,"k":"توثيق عقد","t":""},{"d":"2026-09-01","m":500.0,"k":"نضافة","t":""},{"d":"2026-10-06","m":60.0,"k":"مياه","t":""},{"d":"2026-10-07","m":113.33,"k":"مياه","t":""},{"d":"2026-10-25","m":200.0,"k":"غسيل","t":""},{"d":"2026-11-28","m":3.75,"k":"نضافة","t":""},{"d":"2026-11-24","m":320.0,"k":"غير محدد","t":"2 وايت 36 طن"},{"d":"2026-11-28","m":320.0,"k":"غير محدد","t":"2 وايت"},{"d":"2026-11-29","m":566.66,"k":"غير محدد","t":"فصل شقق جشم 347-350-272"},{"d":"2026-11-28","m":333.33,"k":"غسيل","t":"جشم 347-350-272"},{"d":"2026-11-26","m":30.0,"k":"غير محدد","t":"تغير مفاتيح جشم350-347-272"},{"d":"2026-11-23","m":12.5,"k":"غير محدد","t":"اغراض نضافة العماير"}],"y":[]}]};
+const KEY='aqarat_v1';
+let D=null;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!Array.isArray(D.b))D=JSON.parse(JSON.stringify(ORIG));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const N=v=>+v||0,sum=a=>a.reduce((s,v)=>s+N(v),0);
+const f=v=>N(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cl=v=>v<0?'neg':'pos';
+function tot(b){const inc=sum(b.a.flatMap(a=>a.p))+sum(b.y.map(y=>y.r));const exp=sum(b.a.flatMap(a=>a.e))+sum(b.x.map(x=>x.m))+sum(b.y.map(y=>y.e));return{inc,exp,net:inc-exp}}
+const aNet=a=>N(a.dp)+sum(a.p)-sum(a.e);
+function cats(rows,k,v){const m={};rows.forEach(r=>{const c=(r[k]||'').trim()||'غير محدد';m[c]=(m[c]||0)+N(r[v])});return Object.entries(m).filter(e=>e[1]).sort((a,b)=>b[1]-a[1])}
+const chips=l=>l.length?l.map(e=>`<span>${esc(e[0])} <b>${f(e[1])}</b></span>`).join(''):'<span>لا يوجد</span>';
+const I=(p,v,t)=>`<input data-p="${p}" value="${esc(v)}"${t=='n'?' class="n" inputmode="decimal"':t=='d'?' type="date"':''}>`;
+const box=(l,v,c)=>`<div class="box"><small>${l}</small><b class="${c||''}">${f(v)}</b></div>`;
+function nav(h){document.getElementById('nav').innerHTML=`<a href="#h" class="${h=='h'?'on':''}">الرئيسية</a>`+D.b.map((b,i)=>`<a href="#b${i}" class="${h=='b'+i?'on':''}">${esc(b.n)}</a>`).join('')}
+function foot(){return `<div class="foot"><button data-act="exp" class="p">تصدير نسخة احتياطية</button><button data-act="imp">استيراد نسخة</button><button data-act="rst" class="x">إعادة البيانات الأصلية</button><p>الحفظ تلقائي في هذا المتصفح وعلى هذا الجهاز فقط. صدّر نسخة احتياطية بشكل دوري.</p></div>`}
+function home(){
+  let T={inc:0,exp:0,net:0};D.b.forEach(b=>{const t=tot(b);T.inc+=t.inc;T.exp+=t.exp;T.net+=t.net});
+  return `<h1>عقارات شركة غسان القابضة</h1><div class="tot">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div></div><div class="grid">`+
+  D.b.map((b,i)=>{const t=tot(b);return `<a class="bc ${t.net<0?'l':''}" href="#b${i}"><h3>${esc(b.n)}</h3><small>عقد رقم ${esc(b.c)||'—'}</small><dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd></dl></a>`}).join('')+`</div>`+foot()}
+function apt(bi,i){const a=D.b[bi].a[i],P=`b.${bi}.a.${i}`;
+  return `<div class="ac"><div style="display:flex;gap:8px"><input data-p="${P}.n" value="${esc(a.n)}" placeholder="اسم الشقة" style="font-weight:700"><button class="x" data-act="delA" data-i="${i}" title="حذف الشقة">حذف</button></div>
+  <div class="r"><div><label>ملاحظة / المستأجر</label>${I(P+'.t',a.t)}</div><div><label>تاريخ</label>${I(P+'.d',a.d,'d')}</div><div><label>قيمة الإيجار</label>${I(P+'.r',a.r,'n')}</div><div><label>العربون</label>${I(P+'.dp',a.dp,'n')}</div></div>
+  <h4>دفعات الإيجار</h4><div class="r r3">${a.p.map((v,j)=>I(`${P}.p.${j}`,v,'n')).join('')}</div>
+  <h4>مصروف الشقة</h4><div class="r r3">${a.e.map((v,j)=>I(`${P}.e.${j}`,v,'n')).join('')}</div>
+  <div class="net"><span>صافي الشقة</span><span id="an${i}"></span></div></div>`}
+function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
+  return `<div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between"><input class="ti" data-p="${P}.n" value="${esc(b.n)}"><label>عقد رقم <input class="ct n" data-p="${P}.c" value="${esc(b.c)}"></label></div>
+  <div class="tot" id="sum" style="margin-top:14px"></div>
+  <h2>الشقق <button data-act="addA">+ شقة</button></h2><div class="ap">${b.a.map((a,i)=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div>
+  <h2>مصاريف العمارة <button data-act="addX">+ سطر</button></h2>
+  <div class="tw"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>ملاحظة</th><th></th></tr>${b.x.map((x,i)=>`<tr><td>${I(`${P}.x.${i}.d`,x.d,'d')}</td><td>${I(`${P}.x.${i}.m`,x.m,'n')}</td><td><input list="dx" data-p="${P}.x.${i}.k" value="${esc(x.k)}"></td><td>${I(`${P}.x.${i}.t`,x.t)}</td><td><button class="x" data-act="delX" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
+  <div class="cs" id="cx"></div>
+  <h2>إيجارات ومصاريف على المالك مباشرة <button data-act="addY">+ سطر</button></h2>
+  <div class="tw"><table><tr><th>التاريخ</th><th>التصنيف</th><th>الإيجار</th><th>المصروف</th><th>العربون</th><th>التأمين</th><th>الصافي</th><th></th></tr>${b.y.map((y,i)=>`<tr><td>${I(`${P}.y.${i}.d`,y.d,'d')}</td><td><input list="dy" data-p="${P}.y.${i}.k" value="${esc(y.k)}"></td>${['r','e','dp','i'].map(k=>`<td>${I(`${P}.y.${i}.${k}`,y[k],'n')}</td>`).join('')}<td class="s" id="yn${i}"></td><td><button class="x" data-act="delY" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
+  <div class="cs" id="cy"></div>`+foot()}
+function calc(){const m=/^#b(\d+)$/.exec(location.hash);if(!m)return;const b=D.b[+m[1]];if(!b)return;const t=tot(b),$=id=>document.getElementById(id);
+  $('sum').innerHTML=box('إجمالي الدخل',t.inc)+box('إجمالي الصرف',t.exp)+box('صافي الربح',t.net,cl(t.net));
+  b.a.forEach((a,i)=>{const n=aNet(a);$('an'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`});
+  b.y.forEach((y,i)=>{const n=N(y.r)-N(y.e);$('yn'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`});
+  $('cx').innerHTML='<b>المصروف حسب التصنيف:</b>'+chips(cats(b.x,'k','m'));
+  $('cy').innerHTML='<b>الدخل حسب التصنيف:</b>'+chips(cats(b.y,'k','r'))+`<span>إيجارات الشقق <b>${f(sum(b.a.flatMap(a=>a.p)))}</b></span>`;
+  $('dx').innerHTML=[...new Set(D.b.flatMap(x=>x.x.map(r=>r.k)).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+  let dy=document.getElementById('dy');if(!dy){dy=document.createElement('datalist');dy.id='dy';document.body.appendChild(dy)}
+  dy.innerHTML=[...new Set(D.b.flatMap(x=>x.y.map(r=>r.k)).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}
+function route(){const h=(location.hash||'#h').slice(1),m=/^b(\d+)$/.exec(h);let v=h;
+  if(m&&D.b[+m[1]])document.getElementById('app').innerHTML=bpage(+m[1]);else{v='h';document.getElementById('app').innerHTML=home()}
+  nav(v);calc();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p)return;const ps=t.dataset.p.split('.');let o=D;for(let i=0;i<ps.length-1;i++)o=o[ps[i]];let v=t.value;
+  if(t.classList.contains('n')&&!t.classList.contains('ct')){v=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[,،\s]/g,'');v=v===''?null:parseFloat(v);if(isNaN(v))v=null}
+  o[ps[ps.length-1]]=v;save();calc()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null;
+  if(a=='addA')b.a.push({n:'',t:'',d:'',r:null,dp:null,p:[null,null,null,null,null,null],e:[null,null,null,null,null,null],i:null});
+  else if(a=='delA'){if(!confirm('حذف هذه الشقة وكل أرقامها؟'))return;b.a.splice(i,1)}
+  else if(a=='addX')b.x.push({d:'',m:null,k:'',t:''});
+  else if(a=='delX'){if(!confirm('حذف هذا السطر؟'))return;b.x.splice(i,1)}
+  else if(a=='addY')b.y.push({d:'',k:'',r:null,e:null,dp:null,i:null});
+  else if(a=='delY'){if(!confirm('حذف هذا السطر؟'))return;b.y.splice(i,1)}
+  else if(a=='exp'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='aqarat-backup-'+new Date().toISOString().slice(0,10)+'.json';l.click();return}
+  else if(a=='imp'){document.getElementById('imp').click();return}
+  else if(a=='rst'){if(!confirm('سيتم مسح كل تعديلاتك ورجوع البيانات الأصلية من الإكسل. متأكد؟'))return;D=JSON.parse(JSON.stringify(ORIG))}
+  save();route()});
+document.getElementById('imp').addEventListener('change',e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.b))throw 0;D=j;save();route()}catch(x){alert('الملف غير صالح. اختر ملف نسخة احتياطية تم تصديره من هذه الصفحة.')}};r.readAsText(fl);e.target.value=''});
+route();
+</script>
+</body>
+</html>
