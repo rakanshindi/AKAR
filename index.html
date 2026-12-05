@@ -395,6 +395,7 @@ function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
   ${invSec(b,bi)}
   <h2 class="hp" id="secA" data-act="tg" data-k="A${b.id}"><span class="ar">${ar('A'+b.id)}</span><button data-act="addAp">+ شقة</button> الشقق</h2><div${isO('A'+b.id)?'':' hidden'}><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div></div>
   <h2 class="hx" id="secX" data-act="tg" data-k="X${b.id}"><span class="ar">${ar('X'+b.id)}</span>مصاريف العمارة <button data-act="addX">+ إضافة</button></h2><div${isO('X'+b.id)?'':' hidden'}>
+  <div class="ib2" style="margin:0 0 8px"><button class="p" data-act="pull">⬇️ سحب الفواتير من غسان1</button></div>
   <div class="tw sx"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>ملاحظة</th><th>شامل ضريبة؟</th><th></th></tr>${b.x.map((x,i)=>`<tr><td>${I(`${P}.x.${i}.d`,x.d,'d')}</td><td>${I(`${P}.x.${i}.m`,x.m,'n')}</td><td><input list="dx" data-cat="cx" data-p="${P}.x.${i}.k" value="${esc(x.k)}"></td><td>${I(`${P}.x.${i}.t`,x.t)}</td><td><select data-p="${P}.x.${i}.v" style="min-width:90px"><option value="">اختر</option><option value="y"${x.v=='y'?' selected':''}>نعم</option><option value="n"${x.v=='n'?' selected':''}>لا</option></select><small class="xv" id="xv${i}"></small></td><td><button class="x" data-act="delX" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
   <div class="cs x" id="cx"></div></div>
   <h2 class="hr" id="secY" data-act="tg" data-k="Y${b.id}"><span class="ar">${ar('Y'+b.id)}</span>إيجارات يومية <button data-act="addY">+ إضافة</button></h2><div${isO('Y'+b.id)?'':' hidden'}>
@@ -480,6 +481,10 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   if(a=='me'){window.openMe();return}
   if(isV()&&a!='tg'&&a!='exA')return;
   if(a=='pf'){pfSet(t.dataset.s,t.dataset.v);route(1);return}
+  if(a=='pull'){if(!b)return;const bi=+m[1];window.openPull(b.n,rows=>{let add=0,upd=0,same=0;rows.forEach(r=>{const o={d:r.d,m:r.m,t:r.note,v:r.v},x=b.x.find(z=>z.src==r.id);
+      if(x){if(x.d!==o.d||N(x.m)!==o.m||(x.t||'')!==o.t||(x.v||'')!==o.v){Object.assign(x,o);upd++}else same++}
+      else{b.x.unshift({d:o.d,m:o.m,k:'غير محدد',t:o.t,v:o.v,src:r.id});add++}});
+    if(add||upd){save();route(1)}return{add,upd,same}});return}
   if(a=='xl'){exportXlsx();return}
   if(a=='pdOk'){const sl=document.querySelector('select[data-pr="'+t.dataset.code+'"]');window.FBX.approve(t.dataset.code,sl?sl.value:'viewer').then(()=>toast('✓ تم اعتماد الحساب')).catch(er=>alert(er.message||'تعذر الاعتماد'));return}
   if(a=='pdNo'){if(!confirm('رفض هذا الطلب وحذفه؟'))return;window.FBX.reject(t.dataset.code).then(()=>toast('✓ تم الرفض')).catch(er=>alert(er.message||'تعذر الرفض'));return}
@@ -537,9 +542,9 @@ setTimeout(()=>{const e=document.getElementById('lgl');if(e&&!e.hidden)e.textCon
 
 </script>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc,deleteDoc,updateDoc,onSnapshot,collection,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,onSnapshot,collection,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBKoLZTMGClX2N9-xvOJMqxIipkb07bZj8",
@@ -695,6 +700,32 @@ window.openMe=async()=>{
   o.querySelector('[data-k=ok]').onclick=async()=>{const b=o.querySelector('[data-k=ok]');b.disabled=true;
     try{const ch=await window.FBX.myAccount({phone:latin(V(o,'p')).replace(/[\s-]/g,''),pin:V(o,'c').trim()});o.remove();alert(ch?'تم تغيير الرقم السري':'تم الحفظ');if(ch)location.reload()}
     catch(e){alert(msgErr(e));b.disabled=false}}};
+
+const IC={apiKey:"AIzaSyDvk_d5RB5pzbWcaqWUEa6V_I7qnAQwwRM",authDomain:"ghassan-f0a60.firebaseapp.com",projectId:"ghassan-f0a60",storageBucket:"ghassan-f0a60.firebasestorage.app",messagingSenderId:"1052504371272",appId:"1:1052504371272:web:81e5accd7a8456a709687d"};
+const nrm=t=>latin(t).replace(/[\s\-_]/g,'').toLowerCase();
+const iTargets=i=>(Array.isArray(i.targets)&&i.targets.length)?i.targets:(i.target?[i.target]:[]);
+function iShare(i,name){const t=iTargets(i),k=t.indexOf(name);if(k<0)return null;
+  const c=Math.round((Number(i.amount)||0)*100),sp=i.splits;
+  const ok=Array.isArray(sp)&&sp.length==t.length&&Math.round(sp.reduce((a,x)=>a+(Number(x)||0),0)*100)==c;
+  if(ok)return Number(sp[k]);
+  const n=t.length,b=Math.floor(c/n),arr=Array(n).fill(b);arr[n-1]+=c-b*n;return arr[k]/100}
+window.openPull=(bname,apply)=>{
+  const o=md(`<h4 style="color:var(--acc);margin:0 0 10px">⬇️ سحب الفواتير من غسان1</h4><p style="font-size:13px;color:var(--mut);margin:0 0 8px">يسحب فواتير المشروع المطابق لاسم هذي العمارة (${bname.replace(/</g,'&lt;')}) وينزّلها في مصاريف العمارة. اكتب بيانات دخول مدير موقع الفواتير (ما تنحفظ).</p><label>إيميل مدير موقع الفواتير</label><input data-f="e" type="email" ${FD} dir="ltr" autocomplete="off"><label>كلمة المرور</label><input data-f="p" type="password" ${FD} dir="ltr" autocomplete="off"><div id="pullm" style="font-size:13px;min-height:18px"></div>`);
+  const ok=o.querySelector('[data-k=ok]');ok.textContent='سحب';
+  ok.onclick=async()=>{const em=V(o,'e').trim(),pw=V(o,'p');if(!em||!pw){o.querySelector('#pullm').textContent='اكتب الإيميل وكلمة المرور';return}
+    ok.disabled=true;o.querySelector('#pullm').textContent='جاري السحب…';let a2=null;
+    try{
+      const app2=getApps().find(x=>x.name=='inv')||initializeApp(IC,'inv');a2=getAuth(app2);
+      await signInWithEmailAndPassword(a2,em,pw);
+      const snap=await getDocs(collection(getFirestore(app2),'invoice_attachments'));
+      const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+      const key=nrm(bname),rows=[];const seen=new Set();
+      all.forEach(i=>{iTargets(i).forEach(t=>{seen.add(t);if(nrm(t)==key){const m=iShare(i,t);if(m!=null)rows.push({id:i.id,d:i.date||'',m,note:i.note||'',v:i.vat===true?'y':i.vat===false?'n':''})}})});
+      try{await signOut(a2)}catch(_){}
+      o.remove();
+      if(!rows.length){alert('ما لقيت فواتير لهذي العمارة. أسماء المشاريع الموجودة في الفواتير: '+([...seen].join('، ')||'لا يوجد')+'\nلازم يتطابق اسم المشروع مع اسم العمارة (مثل «جشم 11» و«جشم-11»).');return}
+      const r=apply(rows);alert(`تم السحب: ${r.add} إضافة جديدة، ${r.upd} تحديث، ${r.same} بدون تغيير`)
+    }catch(e){try{a2&&await signOut(a2)}catch(_){}ok.disabled=false;o.querySelector('#pullm').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(e&&e.code||'')?'الإيميل أو كلمة المرور غير صحيحة':/permission-denied/.test(e&&e.code||'')?'هذا الحساب ما عنده صلاحية قراءة الفواتير (لازم يكون مدير)':msgErr(e)}}};
 
 onAuthStateChanged(auth,async u=>{
   if(busy||started)return;
