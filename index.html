@@ -347,11 +347,20 @@ const yShow=y=>(!y.d||pIn('y',y.d))&&(!PFS.y.c||(y.k||'').trim()==PFS.y.c);
 function pYsum(b){const R=b.y.filter(y=>pIn('y',y.d)&&(!PFS.y.c||(y.k||'').trim()==PFS.y.c));const r=sum(R.map(y=>y.r)),e=sum(R.map(y=>y.e)),d=sum(R.map(y=>insOf(y).ded));
   return `عدد الإيجارات <b>${R.length}</b> · الإيجار <b>${f(r)}</b> · المصروف <b>${f(e)}</b> · خصومات التأمين <b>${f(d)}</b> · الصافي <b class="${cl(r-e+d)}">${f(r-e+d)}</b>`}
 function pYbar(b){const cats=uniq(b.y.map(y=>(y.k||'').trim()));return pBar('y')+`<div style="margin-top:8px"><select id="ycat" style="width:100%"><option value="">كل التصنيفات</option>${cats.map(c=>`<option value="${esc(c)}"${PFS.y.c==c?' selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="lz" id="ysm" style="margin-top:8px"></div>`}
+function pullInto(b,rows){let add=0,upd=0,same=0;const aK=t=>String(t||'').trim().split(/\s+/).filter(Boolean).slice(0,2).join(' ')||'غير محدد';
+  rows.forEach(r=>{const o={d:r.d,m:r.m,t:r.note,v:r.v},x=b.x.find(z=>z.src==r.id),nk=aK(r.note);
+    if(x){if(x.d!==o.d||N(x.m)!==o.m||(x.t||'')!==o.t||(x.v||'')!==o.v){const wasAuto=(x.k||'')==aK(x.t);Object.assign(x,o);if(wasAuto||!x.k)x.k=nk;upd++}else same++}
+    else{b.x.unshift({d:o.d,m:o.m,k:nk,t:o.t,v:o.v,src:r.id});add++}
+    if(!D.cx.includes(nk))D.cx.push(nk)});
+  return{add,upd,same}}
+window.pullBuildings=bs=>window.openPull(bs.map(x=>x.n),map=>{const T={add:0,upd:0,same:0,per:[]};
+  bs.forEach(x=>{const rows=map[x.n]||[];if(!rows.length)return;const r=pullInto(x,rows);T.add+=r.add;T.upd+=r.upd;T.same+=r.same;T.per.push(`${x.n}: ${r.add} جديد · ${r.upd} تحديث`)});
+  if(T.add||T.upd){save();route(1)}return T});
 function home(){
   let T={inc:0,exp:0,net:0};D.b.forEach(b=>{const t=tot(b);T.inc+=t.inc;T.exp+=t.exp;T.net+=t.net});
   const H=insT(D.b);
   const cards=D.b.map((b,i)=>{const t=tot(b),s=ls(b),x=insT([b]);return `<div class="bc ${t.net<0?'l':''}" data-href="#b${i}" role="link"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small>${mapUrl(b.map)?`<div class="mp"><a class="pin sm" href="${esc(mapUrl(b.map))}" target="_blank" rel="noopener" title="فتح في خرائط جوجل">${PIN}</a><div class="mpt">اضغط لموقع العمارة</div></div>`:''}<dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>عدد الشقق</dt><dd>${s.tot}</dd><dt>مؤجرة</dt><dd>${s.act}</dd><dt>فاضية</dt><dd>${s.vac}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></div>`}).join('');
-  return `<h1>عقارات شركة غسان القابضة</h1>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div>${pHome()}<div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
+  return `<h1>عقارات شركة غسان القابضة</h1><div class="ib2" style="margin:0 0 12px"><button class="p" data-act="pullAll" style="width:100%;padding:12px;font-size:16px">⬇️ سحب فواتير كل العمارات مرة وحدة</button></div>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div>${pHome()}<div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
 function invBox(){const A=invAll();
   const tiles=A.R.map(x=>{const v=x.v,n=v.nx,w=x.t.net-v.paid;return `<div class="bt"><h4>${esc(x.b.n)}</h4><div class="kv"><div><small>مبلغ الاستثمار</small><b>${f(v.total)}</b></div><div><small>الدفعة الأولى</small><b>${esc(v.d1)||'—'}</b></div><div><small>الدفعة الثانية</small><b>${esc(v.d2)||'—'}</b></div><div><small>المدفوع</small><b class="pos">${f(v.paid)}</b></div><div><small>المتبقي</small><b class="${v.rem?'neg':'pos'}">${f(v.rem)}</b></div><div><small>أقرب دفعة</small><b>${n?esc(n.d)+' · '+f(n.m):'—'}</b>${n?`<small>${dtxt(dleft(n.d))}</small>`:''}</div><div><small>مكسب العمارة</small><b class="${cl(w)}">${f(w)}</b></div></div></div>`}).join('')||`<p style="color:#b8a56a;margin:0">لم تُدخل بيانات إيجار الشركة بعد. افتح العقار وأضف قسم "إيجار الشركة".</p>`;
   return `<div class="ivb ${isO('H')?'op':'cp'}"><h2 class="tgh" data-act="tg" data-k="H"><span class="ar">${ar('H')}</span>💼 استثمار إيجار الشركة للعمائر</h2><div${isO('H')?'':' hidden'}>${tiles}<div class="bt sum"><h4>إجمالي كل العمائر</h4><div class="kv"><div><small>إجمالي مبالغ الاستثمار</small><b>${f(A.total)}</b></div><div><small>المدفوع</small><b class="pos">${f(A.paid)}</b></div><div><small>المتبقي</small><b class="${A.rem?'neg':'pos'}">${f(A.rem)}</b></div><div><small>أقرب موعد سداد</small><b>${esc(A.nd)||'—'}</b>${A.nd?`<small>مجموع ${f(A.due)} · ${A.dueN} عمارة · ${dtxt(dleft(A.nd))}</small>`:''}</div></div></div><div class="win">صافي ربح العمائر <b class="${cl(A.net)}">${f(A.net)}</b> − إيجار الشركة المدفوع <b>${f(A.paid)}</b> = مكسبي <b class="${cl(A.win)}">${f(A.win)}</b><small>إيجار الشركة لا يدخل في إيجارات المستأجرين ولا المصاريف · بعد سداد كامل الإيجار يصبح مكسبي ${f(A.winAll)}</small></div></div></div>`}
@@ -482,11 +491,8 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   if(a=='me'){window.openMe();return}
   if(isV()&&a!='tg'&&a!='exA')return;
   if(a=='pf'){pfSet(t.dataset.s,t.dataset.v);route(1);return}
-  if(a=='pull'){if(!b)return;const bi=+m[1];window.openPull(b.n,rows=>{let add=0,upd=0,same=0;const aK=t=>String(t||'').trim().split(/\s+/).filter(Boolean).slice(0,2).join(' ')||'غير محدد';rows.forEach(r=>{const o={d:r.d,m:r.m,t:r.note,v:r.v},x=b.x.find(z=>z.src==r.id),nk=aK(r.note);
-      if(x){if(x.d!==o.d||N(x.m)!==o.m||(x.t||'')!==o.t||(x.v||'')!==o.v){const wasAuto=(x.k||'')==aK(x.t);Object.assign(x,o);if(wasAuto||!x.k)x.k=nk;upd++}else same++}
-      else{b.x.unshift({d:o.d,m:o.m,k:nk,t:o.t,v:o.v,src:r.id});add++}
-      if(!D.cx.includes(nk))D.cx.push(nk)});
-    if(add||upd){save();route(1)}return{add,upd,same}});return}
+  if(a=='pull'){if(!b)return;window.pullBuildings([b]);return}
+  if(a=='pullAll'){window.pullBuildings(D.b);return}
   if(a=='xl'){exportXlsx();return}
   if(a=='pdOk'){const sl=document.querySelector('select[data-pr="'+t.dataset.code+'"]');window.FBX.approve(t.dataset.code,sl?sl.value:'viewer').then(()=>toast('✓ تم اعتماد الحساب')).catch(er=>alert(er.message||'تعذر الاعتماد'));return}
   if(a=='pdNo'){if(!confirm('رفض هذا الطلب وحذفه؟'))return;window.FBX.reject(t.dataset.code).then(()=>toast('✓ تم الرفض')).catch(er=>alert(er.message||'تعذر الرفض'));return}
@@ -711,7 +717,7 @@ function iShare(i,name){const t=iTargets(i),k=t.indexOf(name);if(k<0)return null
   const ok=Array.isArray(sp)&&sp.length==t.length&&Math.round(sp.reduce((a,x)=>a+(Number(x)||0),0)*100)==c;
   if(ok)return Number(sp[k]);
   const n=t.length,b=Math.floor(c/n),arr=Array(n).fill(b);arr[n-1]+=c-b*n;return arr[k]/100}
-window.openPull=(bname,apply)=>{
+window.openPull=(names,apply)=>{const bname=names.length==1?names[0]:'كل العمارات';
   const o=md(`<h4 style="color:var(--acc);margin:0 0 10px">⬇️ سحب الفواتير من غسان1</h4><p style="font-size:13px;color:var(--mut);margin:0 0 8px">يسحب فواتير المشروع المطابق لاسم هذي العمارة (${bname.replace(/</g,'&lt;')}) وينزّلها في مصاريف العمارة. اكتب الرقم السري للمدير في موقع الفواتير (ما ينحفظ).</p><label>الرقم السري للمدير</label><input data-f="p" type="password" inputmode="numeric" ${FD} dir="ltr" autocomplete="off" style="width:100%;text-align:center;letter-spacing:3px"><div id="pullm" style="font-size:13px;min-height:18px"></div>`);
   const ok=o.querySelector('[data-k=ok]');ok.textContent='سحب';
   ok.onclick=async()=>{const pw=cleanCode(V(o,'p'));if(pw.length<6){o.querySelector('#pullm').textContent='اكتب الرقم السري كاملاً';return}
@@ -725,12 +731,13 @@ window.openPull=(bname,apply)=>{
       const snap=await getDocs(collection(db2,'invoice_attachments'));
       try{await deleteDoc(doc(db2,'sessions',cr.user.uid))}catch(_){}
       const all=snap.docs.map(d=>({id:d.id,...d.data()}));
-      const key=nrm(bname),rows=[];const seen=new Set();
-      all.forEach(i=>{iTargets(i).forEach(t=>{seen.add(t);if(nrm(t)==key){const m=iShare(i,t);if(m!=null)rows.push({id:i.id,d:i.date||'',m,note:i.note||'',v:i.vat===true?'y':i.vat===false?'n':''})}})});
+      const map={},seen=new Set(),used=new Set();names.forEach(n=>map[n]=[]);let tot=0;
+      all.forEach(i=>{iTargets(i).forEach(t=>{seen.add(t);const bn=names.find(n=>nrm(n)==nrm(t));if(bn){const m=iShare(i,t);if(m!=null){map[bn].push({id:i.id,d:i.date||'',m,note:i.note||'',v:i.vat===true?'y':i.vat===false?'n':''});tot++;used.add(t)}}})});
       try{await signOut(a2)}catch(_){}
       o.remove();
-      if(!rows.length){alert('ما لقيت فواتير لهذي العمارة. أسماء المشاريع الموجودة في الفواتير: '+([...seen].join('، ')||'لا يوجد')+'\nلازم يتطابق اسم المشروع مع اسم العمارة (مثل «جشم 11» و«جشم-11»).');return}
-      const r=apply(rows);alert(`تم السحب: ${r.add} إضافة جديدة، ${r.upd} تحديث، ${r.same} بدون تغيير`)
+      if(!tot){alert('ما لقيت فواتير مطابقة. أسماء المشاريع الموجودة في الفواتير: '+([...seen].join('، ')||'لا يوجد')+'\nلازم يتطابق اسم المشروع مع اسم العمارة (مثل «جشم 11» و«جشم-11»).');return}
+      const r=apply(map),un=[...seen].filter(t=>!used.has(t));
+      alert(`تم السحب: ${r.add} إضافة جديدة، ${r.upd} تحديث، ${r.same} بدون تغيير`+(names.length>1&&r.per.length?'\n\n'+r.per.join('\n'):'')+(names.length>1&&un.length?'\n\nمشاريع بالفواتير بدون عمارة مطابقة: '+un.join('، '):''))
     }catch(e){try{a2&&await signOut(a2)}catch(_){}ok.disabled=false;o.querySelector('#pullm').textContent=/bad-pin/.test(e&&e.code||'')?'الرقم السري غير صحيح أو ليس لمدير':/permission-denied/.test(e&&e.code||'')?'هذا الرقم ما عنده صلاحية قراءة الفواتير (لازم يكون مدير)':msgErr(e)}}};
 
 onAuthStateChanged(auth,async u=>{
