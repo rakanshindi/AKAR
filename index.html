@@ -296,10 +296,13 @@ function buildXl(E){
   const today=iso(new Date());
   D.b.forEach((b,bi)=>{
     const ws=wb.addWorksheet(names[bi],{properties:{tabColor:{argb:T[bi].net<0?RED:GRN}}});
-    setup(ws,[18,18,18,20,18,16,16,16,16,16,16,16,16]);
-    title(ws,b.n,`عقد رقم ${b.c||'—'}   |   تاريخ التقرير ${today}`,13);
+    setup(ws,[18,18,18,20,18,16,16,16,16,16,16,16,16,16,16]);
+    title(ws,b.n,`عقد رقم ${b.c||'—'}   |   تاريخ التقرير ${today}`,15);
     const nm=(a,i)=>a.n||'شقة '+(i+1);
     let r=6;
+    const uOcc=u=>{const a=b.a.find(x=>x.uid===u.id&&!x.cl);return a?'مؤجرة':(b.y.some(x=>x.uid===u.id&&!x.lk)?'إيجار يومي':'فاضية')};
+    if((b.u||[]).length){const us=sec(ws,r,'وحدات العقار',TH.navy,['الوحدة','الطابق','الغرف','الصالات','الحالة'],
+      b.u.map(u=>[u.n||'بدون رقم',u.fl===''||u.fl==null?'':u.fl=='0'?'أرضي':u.fl,u.rm||'',u.hl===''||u.hl==null?'':u.hl=='0'?'بدون':u.hl,uOcc(u)]));r=us.next}
     const t1=sec(ws,r,'المستأجرون',TH.green,['رقم الوحدة','الشقة','الحالة','اسم المستأجر','الهوية','تاريخ الميلاد','الجوال','رقم العقد','ملاحظة'],
       b.a.map((a,i)=>[unm(a),nm(a,i),a.cl?'مقفلة':'مؤجرة',a.tn||'',a.tid||'',dt(a.tb),a.tp||'',a.tc||'',a.t||'']));r=t1.next;
     const t2=sec(ws,r,'العقود والدفعات',TH.green,['الشقة','بداية الإيجار','المدة','نهاية الإيجار','الأيام المتبقية','قيمة الإيجار','عدد الدفعات','المدفوعة','المتبقية','العربون','إجمالي المدفوع','مصروف الشقة','الصافي'],
@@ -311,8 +314,8 @@ function buildXl(E){
     const pay=sec(ws,r,'دفعات إيجار الشقق',TH.green,['الشقة','التاريخ','المبلغ'],b.a.flatMap((a,i)=>a.p.map(p=>[nm(a,i),dt(p.d),N(p.m)])),[2]);r=pay.next;
     const ae=sec(ws,r,'مصاريف الشقق',TH.orange,['الشقة','التاريخ','المبلغ','ملاحظة'],b.a.flatMap((a,i)=>a.e.map(p=>[nm(a,i),dt(p.d),N(p.m),p.t||''])),[2]);r=ae.next;
     const bx=sec(ws,r,'مصاريف العمارة',TH.orange,['التاريخ','المبلغ','التصنيف','ملاحظة','شامل ضريبة','الضريبة'],b.x.map(x=>[dt(x.d),N(x.m),x.k||'غير محدد',x.t||'',x.v=='y'?'نعم':x.v=='n'?'لا':'',x.v=='y'?vat(x.m):0]),[1,5]);r=bx.next;
-    const dr=sec(ws,r,'الإيجارات اليومية',TH.blue,['التاريخ','التصنيف','الإيجار','المصروف','العربون','التأمين','حالة التأمين','خصم التأمين','المسترد','الصافي'],
-      b.y.map(y=>{const x=insOf(y);return[dt(y.d),y.k||'غير محدد',N(y.r),N(y.e),N(y.dp),x.m,x.m?INSL[x.st]:'',x.ded,x.ref,N(y.r)-N(y.e)+x.ded]}),[2,3,4,5,7,8,9]);
+    const dr=sec(ws,r,'الإيجارات اليومية',TH.blue,['التاريخ','التصنيف','الإيجار','المصروف','العربون','التأمين','حالة التأمين','خصم التأمين','المسترد','الصافي','الوحدة','الأشهر','الأيام','نهاية الإيجار','الإقفال'],
+      b.y.map(y=>{const x=insOf(y),e=yEnd(y),un=(b.u||[]).find(u=>u.id===y.uid);return[dt(y.d),y.k||'غير محدد',N(y.r),N(y.e),N(y.dp),x.m,x.m?INSL[x.st]:'',x.ded,x.ref,N(y.r)-N(y.e)+x.ded,un?un.n:'',N(y.mo)||'',N(y.dy)||'',e?dt(e.end):'',y.lk?'مقفل':(yDue(y)?'يحتاج إقفال':'مفتوح')]}),[2,3,4,5,7,8,9]);
     b.y.forEach((y,i)=>{const q=dr.first+i;ws.getCell(q,10).value={formula:`C${q}-D${q}+H${q}`,result:N(y.r)-N(y.e)+insOf(y).ded}});r=dr.next;
     if(invOf(b).has){const iv=sec(ws,r,'جدول دفعات إيجار الشركة (الاستثمار)',TH.gold,['#','التاريخ','المبلغ','الحالة'],invP(b).map((x,k)=>[k+1,dt(x.d),N(x.m),x.ok?'مسدد':'غير مسدد']),[2],[0]);r=iv.next}
     const cx=sec(ws,r,'المصروف حسب التصنيف',TH.orange,['التصنيف','المبلغ'],lst(b.x,'k','m',D.cx).filter(x=>x[1]),[1]);r=cx.next;
@@ -554,7 +557,7 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   if(a=='stDel'){if(!confirm('حذف هذا الحساب؟ لن يستطيع الدخول بعد الحذف.'))return;window.FBX.delStaff(t.dataset.code).then(()=>toast('✓ تم الحذف')).catch(er=>alert(er.message||'تعذر الحذف'));return}
   if(a=='stEd'){window.openStaffEdit(t.dataset.code);return}
   if(a=='tg'){const k=t.dataset.k;TG.has(k)?TG.delete(k):TG.add(k);route(1);return}
-  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
+  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,u:[],inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
   if(!b)return;
   if(a=='go'){const gk={secI:'I',secA:'A',secX:'X',secY:'Y'}[t.dataset.t];if(gk&&!isO(gk+b.id)){ensO(gk+b.id);route(1)}if(t.dataset.t=='top')window.scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(t.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const fromJb=!!t.closest('.jb,.qa');
@@ -588,7 +591,7 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   else if(a=='delX'){if(!ok())return;b.x.splice(i,1)}
   else if(a=='addY'){ensO('Y'+b.id);b.y.unshift({d:'',k:'',r:null,e:null,dp:null,mo:null,dy:null,lk:false,uid:'',ins:newIns()})}
   else if(a=='lkY'){b.y[i].lk=!b.y[i].lk}
-  else if(a=='addU'){b.u.push({id:uid(),n:'',fl:'',rm:'',hl:''});save();route(1);window.openUnit(+m[1],b.u.length-1);return}
+  else if(a=='addU'){(b.u=b.u||[]).push({id:uid(),n:'',fl:'',rm:'',hl:''});save();route(1);window.openUnit(+m[1],b.u.length-1);return}
   else if(a=='edU'){window.openUnit(+m[1],i);return}
   else if(a=='delU'){const u=b.u[i];if(b.a.some(x=>!x.cl&&x.uid==u.id)||b.y.some(x=>!x.lk&&x.uid==u.id)){alert('هذي الوحدة عليها مستأجر أو إيجار يومي غير مقفل. اقفله أول ثم احذفها');return}if(!confirm('حذف الوحدة '+(u.n||'')+'؟'))return;b.a.forEach(x=>{if(x.uid==u.id)x.uid=''});b.y.forEach(x=>{if(x.uid==u.id)x.uid=''});b.u.splice(i,1)}
   else if(a=='delY'){if(!ok())return;b.y.splice(i,1)}
