@@ -70,7 +70,7 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 .ib{padding:1px 6px;font-size:14px;line-height:1.5;border-radius:6px}
 .stb{padding:5px 8px;border-radius:6px;background:var(--c2);border:1px solid var(--line);font-size:13px;min-height:32px}
 .stb.st-held{color:var(--ins);border-color:#4b3f7a}.stb.st-ref{color:var(--pos)}.stb.st-ded{color:var(--ex)}
-h2.pgh{cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:18px;color:var(--acc);margin:16px 0 8px}h2.pgh .ar{font-size:24px;line-height:1;background:var(--acc);color:#04201d;border-radius:8px;padding:4px 12px;font-weight:700}h2.pgh .hint{margin-right:auto;font-size:12px;color:var(--mut);font-weight:400}
+h2.pgh{cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:18px;color:var(--acc);margin:16px 0 8px}h2[data-act=tg] .ar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:34px;font-size:17px;line-height:1;background:var(--acc);color:#04201d;border-radius:8px;font-weight:900;font-family:Arial,sans-serif;margin-left:8px;box-shadow:0 0 0 2px rgba(45,212,191,.25)}h2.pgh .hint{margin-right:auto;font-size:12px;color:var(--mut);font-weight:400}
 #pfb{display:grid!important;grid-template-columns:repeat(2,1fr);gap:8px}#pfb .box b{font-size:18px}
 .pfn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.pfn b{min-width:140px;text-align:center}.pfb .ib2{margin-top:0}
 .ib2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ib2 button{font-size:13px}
@@ -166,7 +166,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const newIns=()=>({m:null,st:'held',ded:null,dn:'',d:'',on:false});
 const fixIns=n=>{if(n.on===undefined)n.on=false;if(!n.on&&(N(n.m)>0||(n.st||'held')!='held'))n.on=true};
 const EXP=new Set();
-const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true,P:false,Q:false},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▴':'▾';
+const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true,P:false,Q:false},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▲':'▼';
 const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null}],e:[],cf:'',cl:false,ins:newIns()});
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
 function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
