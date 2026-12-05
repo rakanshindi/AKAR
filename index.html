@@ -1,8 +1,3 @@
-
-Aqarat
- · HTML
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -77,7 +72,7 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 .stb.st-held{color:var(--ins);border-color:#4b3f7a}.stb.st-ref{color:var(--pos)}.stb.st-ded{color:var(--ex)}
 .ib2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ib2 button{font-size:13px}
 .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
- 
+
 .ac.cl{background:#14181f;border-color:#3b4658;border-top:3px solid #64748b}
 .ac.row{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:7px 12px;flex-wrap:wrap;border-top:1px solid #3b4658;border-right:5px solid #64748b}
 .ac.row .mt{color:var(--mut);flex:1;min-width:80px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -87,12 +82,29 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 h2[id]{scroll-margin-top:115px}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.meta label{font-size:12px;color:var(--mut);display:block}.meta .wide{grid-column:1/-1}
 .bc{cursor:pointer}.bc .ml{font-size:12px;color:var(--acc);text-decoration:none}.bc .ml:hover{text-decoration:underline}
+.ivb{background:#241d0c;border:1px solid #8a6d1f;border-top:4px solid #e0b94f;border-radius:10px;padding:14px 16px;margin:6px 0 4px}
+.ivb h2{margin:0 0 10px;color:#e0b94f;font-size:18px}
+.ivb .bt{background:#2d2410;border:1px solid #4a3b14;border-radius:8px;padding:10px 12px;margin-top:8px}
+.ivb .bt h4{margin:0 0 6px;color:#f1d27a;font-size:15px}
+.ivb .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 12px}
+.ivb .kv small{display:block;color:#b8a56a;font-size:12px}.ivb .kv b{font-variant-numeric:tabular-nums}
+.ivb .sum{background:#33280f;border-color:#8a6d1f}
+.ivb .win{margin-top:10px;padding:10px 12px;border-radius:8px;background:#0e2a26;border:1px solid #1f7a6d}
+.ivb .win b{font-size:22px;font-variant-numeric:tabular-nums}.ivb .win small{color:#9fb7b1;display:block;margin-top:2px}
+h2.hg{color:#e0b94f}.sg{border-top:4px solid #e0b94f}.sg th{background:#2d2410;color:#e0b94f}
+tr.okr td{background:#0e2a26}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);text-decoration:none}
+.pin svg{width:24px;height:24px}.pin.sm{width:30px;height:30px}.pin.sm svg{width:19px;height:19px}
+.mp{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mpr{display:flex;gap:8px;align-items:center}.mpt{font-size:12px;color:var(--acc)}
+.bc .mp{margin-top:4px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--acc);color:#04201d;padding:8px 18px;border-radius:20px;font-weight:700;z-index:20;display:none}
 </style>
 </head>
 <body>
 <nav id="nav"></nav>
 <main id="app"></main>
 <datalist id="dx"></datalist>
+<div id="toast"></div>
 <input type="file" id="pf" accept="application/pdf,.pdf" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
@@ -103,7 +115,11 @@ const f=v=>N(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionD
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cl=v=>v<0?'neg':'pos';
 const M=a=>a.map(x=>x.m);
-const mapUrl=s=>{s=String(s||'').trim();if(!s)return'';if(!/^https?:\/\//i.test(s))s='https://'+s;return /^https?:\/\/[^\s"'<>]+$/i.test(s)?s:''};
+const mapUrl=s=>{s=String(s||'').trim();if(!s)return'';const m=/^(-?\d{1,3}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)$/.exec(s);if(m)return'https://www.google.com/maps/search/?api=1&query='+m[1]+','+m[2];if(!/^https?:\/\//i.test(s))s='https://'+s;return /^https?:\/\/[^\s"'<>]+$/i.test(s)?s:''};
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg>';
+const EDM=new Set();
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display='none'},2200)}
+const CI=(p,v,lab,t)=>`<input data-cf="${lab}" data-p="${p}" value="${esc(v)}"${t=='n'?' class="n" inputmode="decimal"':''}>`;
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const newIns=()=>({m:null,st:'held',ded:null,dn:'',d:'',on:false});
@@ -115,7 +131,7 @@ function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.tr
 const dur=a=>[[a.yr,'سنة'],[a.mo,'شهر'],[a.dy,'يوم']].filter(x=>N(x[0])).map(x=>N(x[0])+' '+x[1]).join(' و ');
 function ls(b){const O=b.a.filter(a=>!a.cl),L=O.map(a=>({a,l:lease(a)})),ex=L.filter(x=>x.l&&x.l.days<0).length,nx=L.filter(x=>x.l&&x.l.days>=0).sort((p,q)=>p.l.days-q.l.days)[0];const act=O.length-ex,tt=Math.max(Math.trunc(N(b.units)),0)||b.a.length;return{act,exp:ex,cls:b.a.length-O.length,tot:Math.max(tt,act),vac:Math.max(tt-act,0),nxt:nx}}
 function norm(d){
-  d.b.forEach(b=>{b.id=b.id||uid();b.cf=b.cf||'';b.map=b.map||'';if(b.units===undefined)b.units=null;b.a=b.a||[];b.x=b.x||[];b.y=b.y||[];
+  d.b.forEach(b=>{b.id=b.id||uid();b.cf=b.cf||'';b.map=b.map||'';if(b.units===undefined)b.units=null;if(!b.inv)b.inv={total:null,np:null,d1:'',iv:null,p:[]};b.inv.p=b.inv.p||[];b.a=b.a||[];b.x=b.x||[];b.y=b.y||[];
     b.a.forEach(a=>{a.id=a.id||uid();a.cf=a.cf||'';['p','e'].forEach(k=>{a[k]=(a[k]||[]).filter(v=>v!=null).map(v=>typeof v=='object'?v:{d:'',m:v})});if(a.s===undefined)a.s=a.d||'';delete a.d;delete a.k;if(a.mo===undefined)a.mo=null;if(a.yr===undefined)a.yr=null;if(a.dy===undefined)a.dy=null;if(!a.ins)a.ins=newIns();a.cl=!!a.cl;fixIns(a.ins)});b.y.forEach(y=>{if(!y.ins){y.ins=newIns();if(N(y.i)>0){y.ins.m=y.i;y.ins.on=true}}delete y.i;fixIns(y.ins)})});
   d.cx=uniq([...(d.cx||[]),...ORIG.cx,...d.b.flatMap(b=>b.x.map(r=>(r.k||'').trim()))]);
   d.cy=uniq([...(d.cy||[]),...ORIG.cy,...d.b.flatMap(b=>b.y.map(r=>(r.k||'').trim()))]);
@@ -124,6 +140,18 @@ function tot(b){const inc=sum(b.a.flatMap(a=>M(a.p)))+sum(b.y.map(y=>y.r))+sum([
 const aNet=a=>N(a.dp)+sum(M(a.p))-sum(M(a.e))+insOf(a).ded;
 const insOf=a=>{const n=a.ins||{},m=N(n.m),st=n.st||'held',dd=st=='ded'?Math.min(N(n.ded),m):0;return{m,st,ded:dd,held:st=='held'?m:0,ref:st=='ref'?m:st=='ded'?m-dd:0}};
 const insT=bs=>{const r={m:0,held:0,ref:0,ded:0};bs.forEach(b=>[...b.a,...b.y].forEach(a=>{const x=insOf(a);r.m+=x.m;r.held+=x.held;r.ref+=x.ref;r.ded+=x.ded}));return r};
+function splitAmount(amount,n){n=Math.max(1,n);const c=Math.round(N(amount)*100),b=Math.floor(c/n),r=Array(n).fill(b);r[n-1]+=c-b*n;return r.map(x=>x/100)}
+const addM=(s,k)=>{const d=new Date(s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+k);if(d.getDate()!==day)d.setDate(0);return iso(d)};
+const dleft=s=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(s+'T00:00:00')-t)/864e5)};
+const dtxt=d=>d<0?'متأخرة '+(-d)+' يوم':d==0?'اليوم':'بعد '+d+' يوم';
+const invP=b=>((b.inv&&b.inv.p)||[]).slice().sort((x,y)=>(x.d||'9999').localeCompare(y.d||'9999'));
+function invOf(b){const v=b.inv||{},P=invP(b),sc=sum(P.map(x=>x.m)),total=N(v.total)||sc,paid=sum(P.filter(x=>x.ok).map(x=>x.m)),nx=P.filter(x=>!x.ok&&x.d)[0]||null;
+  return{total,paid,rem:Math.max(total-paid,0),np:Math.trunc(N(v.np))||P.length,cnt:P.length,pd:P.filter(x=>x.ok).length,d1:(P[0]&&P[0].d)||'',d2:(P[1]&&P[1].d)||'',nx,has:total>0||P.length>0}}
+function invAll(){const R=D.b.map((b,i)=>({b,i,v:invOf(b),t:tot(b)})).filter(x=>x.v.has);
+  const total=sum(R.map(x=>x.v.total)),paid=sum(R.map(x=>x.v.paid)),nd=R.map(x=>x.v.nx&&x.v.nx.d).filter(Boolean).sort()[0]||'';
+  const due=nd?sum(R.flatMap(x=>invP(x.b).filter(p=>!p.ok&&p.d===nd).map(p=>p.m))):0,dueN=nd?R.filter(x=>invP(x.b).some(p=>!p.ok&&p.d===nd)).length:0;
+  const net=sum(D.b.map(b=>tot(b).net));
+  return{R,total,paid,rem:Math.max(total-paid,0),nd,due,dueN,net,win:net-paid,winAll:net-total}}
 function lst(rows,k,v,list){const m={};rows.forEach(r=>{const c=(r[k]||'').trim()||'غير محدد';m[c]=(m[c]||0)+N(r[v])});return uniq([...list,...Object.keys(m)]).map(c=>[c,m[c]||0])}
 function allX(bs){const L=lst(bs.flatMap(b=>b.x),'k','m',D.cx);L.push(['مصروف الشقق',sum(bs.flatMap(b=>b.a.flatMap(a=>M(a.e))))],['مصروف الإيجارات اليومية',sum(bs.flatMap(b=>b.y.map(y=>y.e)))]);return L}
 function allY(bs){const L=lst(bs.flatMap(b=>b.y),'k','r',D.cy);L.push(['إيجارات الشقق',sum(bs.flatMap(b=>b.a.flatMap(a=>M(a.p))))],['خصومات التأمين',sum(bs.flatMap(b=>[...b.a,...b.y].map(a=>insOf(a).ded)))],['عربون الشقق',sum(bs.flatMap(b=>b.a.map(a=>N(a.dp))))]);return L}
@@ -133,7 +161,7 @@ if(!D||!Array.isArray(D.b))D=JSON.parse(JSON.stringify(ORIG));
 D=norm(D);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 save();
- 
+
 /* ---------- ملفات PDF (تُحفظ في IndexedDB على هذا الجهاز) ---------- */
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('aqarat_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const fx=(m,fn)=>idb.then(db=>new Promise((ok,no)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
@@ -145,11 +173,11 @@ async function viewPdf(o,k){
     const u=URL.createObjectURL(new Blob([bl],{type:'application/pdf'}));
     if(w)w.location.href=u;else{const l=document.createElement('a');l.href=u;l.target='_blank';l.download=o.cf||'contract.pdf';l.click()}}
   catch(e){if(w)w.close();alert('تعذر فتح الملف: '+e.message)}}
- 
+
 //XL-START
 function buildXl(E){
   const wb=new E.Workbook();wb.creator='عقارات شركة غسان القابضة';
-  const TH={navy:{d:'FF17324D',m:'FFD5DEE8',l:'FFF4F6F9'},green:{d:'FF0F6B66',m:'FFCDE8E3',l:'FFF1F9F7'},orange:{d:'FFC2410C',m:'FFFBD9C3',l:'FFFFF6EF'},blue:{d:'FF1456B8',m:'FFCFE0F8',l:'FFF3F8FE'},purple:{d:'FF6D4AC4',m:'FFDCD3F5',l:'FFF6F3FD'}};
+  const TH={navy:{d:'FF17324D',m:'FFD5DEE8',l:'FFF4F6F9'},green:{d:'FF0F6B66',m:'FFCDE8E3',l:'FFF1F9F7'},orange:{d:'FFC2410C',m:'FFFBD9C3',l:'FFFFF6EF'},blue:{d:'FF1456B8',m:'FFCFE0F8',l:'FFF3F8FE'},purple:{d:'FF6D4AC4',m:'FFDCD3F5',l:'FFF6F3FD'},gold:{d:'FF8A6D1F',m:'FFF3E3B0',l:'FFFBF5E2'}};
   const W='FFFFFFFF',INK='FF17324D',RED='FFB42318',GRN='FF0F6B66';
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const th={style:'thin',color:{argb:'FFC9D3DB'}},bd={top:th,bottom:th,left:th,right:th};
@@ -205,6 +233,7 @@ function buildXl(E){
     const dr=sec(ws,r,'الإيجارات اليومية',TH.blue,['التاريخ','التصنيف','الإيجار','المصروف','العربون','التأمين','حالة التأمين','خصم التأمين','المسترد','الصافي'],
       b.y.map(y=>{const x=insOf(y);return[dt(y.d),y.k||'غير محدد',N(y.r),N(y.e),N(y.dp),x.m,x.m?INSL[x.st]:'',x.ded,x.ref,N(y.r)-N(y.e)+x.ded]}),[2,3,4,5,7,8,9]);
     b.y.forEach((y,i)=>{const q=dr.first+i;ws.getCell(q,10).value={formula:`C${q}-D${q}+H${q}`,result:N(y.r)-N(y.e)+insOf(y).ded}});r=dr.next;
+    if(invOf(b).has){const iv=sec(ws,r,'جدول دفعات إيجار الشركة (الاستثمار)',TH.gold,['#','التاريخ','المبلغ','الحالة'],invP(b).map((x,k)=>[k+1,dt(x.d),N(x.m),x.ok?'مسدد':'غير مسدد']),[2],[0]);r=iv.next}
     const cx=sec(ws,r,'المصروف حسب التصنيف',TH.orange,['التصنيف','المبلغ'],lst(b.x,'k','m',D.cx).filter(x=>x[1]),[1]);r=cx.next;
     sec(ws,r,'الإيجارات اليومية حسب التصنيف',TH.blue,['التصنيف','المبلغ'],lst(b.y,'k','r',D.cy).filter(x=>x[1]),[1]);
     kpi(ws,3,[
@@ -214,18 +243,21 @@ function buildXl(E){
       {l:'عدد الشقق',v:S[bi].tot,fmt:'0'},{l:'مؤجرة',v:S[bi].act,fmt:'0'},{l:'فاضية',v:S[bi].vac,fmt:'0'},
       {l:'تأمينات محتجزة',v:IB[bi].held},{l:'مسترد',v:IB[bi].ref}]);
   });
-  setup(home,[26,18,14,14,14,18,18,18,18]);title(home,'عقارات شركة غسان القابضة',`تقرير شامل بتاريخ ${today}`,9);
+  setup(home,[26,18,14,14,14,18,18,18,18,18]);title(home,'عقارات شركة غسان القابضة',`تقرير شامل بتاريخ ${today}`,10);
   const hb=sec(home,6,'العمارات',TH.navy,['العمارة','رقم العقد','الشقق','مؤجرة','فاضية','الدخل','الصرف','الصافي','تأمين محتجز'],
     D.b.map((b,i)=>[b.n,b.c||'',S[i].tot,S[i].act,S[i].vac,T[i].inc,T[i].exp,T[i].net,IB[i].held]),[2,3,4,5,6,7,8],[2,3,4]);
   D.b.forEach((b,i)=>{const q=hb.first+i,s=`'${names[i].replace(/'/g,"''")}'!`;
     home.getCell(q,6).value={formula:s+'A4',result:T[i].inc};home.getCell(q,7).value={formula:s+'B4',result:T[i].exp};home.getCell(q,8).value={formula:s+'C4',result:T[i].net};
     home.getCell(q,8).font=FN({bold:true,color:{argb:T[i].net<0?RED:GRN}})});
+  const A=invAll();
+  const ih=sec(home,hb.next,'إيجار الشركة للعمائر (الاستثمار)',TH.gold,['العمارة','مبلغ الاستثمار','عدد الدفعات','الدفعة الأولى','الدفعة الثانية','المدفوع','المتبقي','أقرب دفعة','مبلغ أقرب دفعة','مكسب العمارة'],
+    A.R.map(x=>{const v=x.v,n=v.nx;return[x.b.n,v.total,v.np,dt(v.d1),dt(v.d2),v.paid,v.rem,n?dt(n.d):'',n?N(n.m):'',x.t.net-v.paid]}),[1,5,6,9],[2]);
   const GI=sum(T.map(t=>t.inc)),GE=sum(T.map(t=>t.exp)),IA=insT(D.b);
   kpi(home,3,[
     {l:'إجمالي الدخل',v:{formula:`F${hb.total}`,result:GI}},{l:'إجمالي الصرف',v:{formula:`G${hb.total}`,result:GE}},
     {l:'صافي ربح كل العقارات',v:{formula:`H${hb.total}`,result:GI-GE},c:GI-GE<0?RED:GRN},
-    {l:'تأمينات محتجزة',v:IA.held},{l:'مسترد',v:IA.ref},{l:'خصومات التأمين (ضمن الأرباح)',v:IA.ded}]);
-  const hx=sec(home,hb.next,'مصاريف كل العمارات حسب التصنيف',TH.orange,['التصنيف','المبلغ'],allX(D.b).filter(x=>x[1]),[1]);
+    {l:'تأمينات محتجزة',v:IA.held},{l:'مسترد',v:IA.ref},{l:'خصومات التأمين (ضمن الأرباح)',v:IA.ded},{l:'إيجار الشركة المدفوع',v:A.paid},{l:'مكسبي',v:A.win,c:A.win<0?RED:GRN}]);
+  const hx=sec(home,ih.next,'مصاريف كل العمارات حسب التصنيف',TH.orange,['التصنيف','المبلغ'],allX(D.b).filter(x=>x[1]),[1]);
   sec(home,hx.next,'الإيجارات والإيرادات لكل العمارات حسب التصنيف',TH.blue,['التصنيف','المبلغ'],allY(D.b).filter(x=>x[1]),[1]);
   return wb}
 //XL-END
@@ -234,7 +266,7 @@ async function exportXlsx(){
   try{const buf=await buildXl(ExcelJS).xlsx.writeBuffer();const l=document.createElement('a');
     l.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));l.download='aqarat-'+new Date().toISOString().slice(0,10)+'.xlsx';l.click()}
   catch(e){alert('تعذر إنشاء ملف Excel: '+e.message)}}
- 
+
 /* ---------- الواجهة ---------- */
 const I=(p,v,t)=>`<input data-p="${p}" value="${esc(v)}"${t=='n'?' class="n" inputmode="decimal"':t=='d'?' type="date"':''}>`;
 const nbox=(l,t,s)=>`<div class="box"><small>${l}</small><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
@@ -250,8 +282,11 @@ function ctbl(t,c,rows){return `<div><h2 class="${c=='sx'?'hx':'hr'}">${t}</h2><
 function home(){
   let T={inc:0,exp:0,net:0};D.b.forEach(b=>{const t=tot(b);T.inc+=t.inc;T.exp+=t.exp;T.net+=t.net});
   const H=insT(D.b);
-  const cards=D.b.map((b,i)=>{const t=tot(b),s=ls(b),x=insT([b]);return `<div class="bc ${t.net<0?'l':''}" data-href="#b${i}" role="link"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small>${mapUrl(b.map)?`<br><a class="ml" href="${esc(mapUrl(b.map))}" target="_blank" rel="noopener">📍 الموقع على الخريطة</a>`:''}<dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>عدد الشقق</dt><dd>${s.tot}</dd><dt>مؤجرة</dt><dd>${s.act}</dd><dt>فاضية</dt><dd>${s.vac}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></div>`}).join('');
-  return `<h1>عقارات شركة غسان القابضة</h1><div class="grid" style="margin-top:0">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
+  const cards=D.b.map((b,i)=>{const t=tot(b),s=ls(b),x=insT([b]);return `<div class="bc ${t.net<0?'l':''}" data-href="#b${i}" role="link"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small>${mapUrl(b.map)?`<div class="mp"><a class="pin sm" href="${esc(mapUrl(b.map))}" target="_blank" rel="noopener" title="فتح في خرائط جوجل">${PIN}</a><div class="mpt">اضغط لموقع العمارة</div></div>`:''}<dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>عدد الشقق</dt><dd>${s.tot}</dd><dt>مؤجرة</dt><dd>${s.act}</dd><dt>فاضية</dt><dd>${s.vac}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></div>`}).join('');
+  return `<h1>عقارات شركة غسان القابضة</h1>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
+function invBox(){const A=invAll();
+  const tiles=A.R.map(x=>{const v=x.v,n=v.nx,w=x.t.net-v.paid;return `<div class="bt"><h4>${esc(x.b.n)}</h4><div class="kv"><div><small>مبلغ الاستثمار</small><b>${f(v.total)}</b></div><div><small>الدفعة الأولى</small><b>${esc(v.d1)||'—'}</b></div><div><small>الدفعة الثانية</small><b>${esc(v.d2)||'—'}</b></div><div><small>المدفوع</small><b class="pos">${f(v.paid)}</b></div><div><small>المتبقي</small><b class="${v.rem?'neg':'pos'}">${f(v.rem)}</b></div><div><small>أقرب دفعة</small><b>${n?esc(n.d)+' · '+f(n.m):'—'}</b>${n?`<small>${dtxt(dleft(n.d))}</small>`:''}</div><div><small>مكسب العمارة</small><b class="${cl(w)}">${f(w)}</b></div></div></div>`}).join('')||`<p style="color:#b8a56a;margin:0">لم تُدخل بيانات إيجار الشركة بعد. افتح العقار وأضف قسم "إيجار الشركة".</p>`;
+  return `<div class="ivb"><h2>💼 استثمار إيجار الشركة للعمائر</h2>${tiles}<div class="bt sum"><h4>إجمالي كل العمائر</h4><div class="kv"><div><small>إجمالي مبالغ الاستثمار</small><b>${f(A.total)}</b></div><div><small>المدفوع</small><b class="pos">${f(A.paid)}</b></div><div><small>المتبقي</small><b class="${A.rem?'neg':'pos'}">${f(A.rem)}</b></div><div><small>أقرب موعد سداد</small><b>${esc(A.nd)||'—'}</b>${A.nd?`<small>مجموع ${f(A.due)} · ${A.dueN} عمارة · ${dtxt(dleft(A.nd))}</small>`:''}</div></div></div><div class="win">صافي ربح العمائر <b class="${cl(A.net)}">${f(A.net)}</b> − إيجار الشركة المدفوع <b>${f(A.paid)}</b> = مكسبي <b class="${cl(A.win)}">${f(A.win)}</b><small>إيجار الشركة لا يدخل في إيجارات المستأجرين ولا المصاريف · بعد سداد كامل الإيجار يصبح مكسبي ${f(A.winAll)}</small></div></div>`}
 function insBlock(o,k,i,P){const n=o.ins,st=n.st||'held',d=`data-k="${k}" data-i="${i}"`;
   let h=`<h4 class="v">التأمين ${n.on?`<button class="x" data-act="insOff" ${d}>إزالة</button>`:`<button data-act="insOn" ${d}>+ تأمين</button>`}</h4>`;
   if(!n.on)return h;
@@ -275,11 +310,21 @@ function apt(bi,i){const a=D.b[bi].a[i],P=`b.${bi}.a.${i}`;
   <h4 class="o">مصروف الشقة <button data-act="addE" data-i="${i}">+ مصروف</button></h4>${er}
   ${insBlock(a,'a',i,P)}
   <div class="net"><span>صافي الشقة</span><span id="an${i}"></span></div></div>`}
+function mapBlock(b,bi){const u=mapUrl(b.map);
+  if(u&&!EDM.has(b.id))return `<div class="mp"><label>موقع العمارة</label><div class="mpr"><a class="pin" href="${esc(u)}" target="_blank" rel="noopener" title="فتح في خرائط جوجل">${PIN}</a><button class="ib" data-act="mapE" title="تعديل الرابط">✏️</button></div><div class="mpt">اضغط لموقع العمارة</div></div>`;
+  return `<div class="wide"><label>رابط موقع العمارة (Google Maps) — بعد الحفظ يتحول إلى أيقونة</label><div class="ft"><input data-cf="رابط الموقع" data-p="b.${bi}.map" value="${esc(b.map)}" placeholder="الصق الرابط أو الإحداثيات ثم اضغط خارج الخانة" style="flex:1">${u?'<button data-act="mapX">إلغاء</button>':''}</div></div>`}
+function invSec(b,bi){const v=b.inv,P=`b.${bi}.inv`;
+  const rows=v.p.map((x,j)=>`<tr class="${x.ok?'okr':''}"><td>${j+1}</td><td>${I(`${P}.p.${j}.d`,x.d,'d')}</td><td>${I(`${P}.p.${j}.m`,x.m,'n')}</td><td>${x.ok?`<button data-act="ivU" data-j="${j}">✓ مسدد</button>`:`<button class="p" data-act="ivP" data-j="${j}">تم السداد</button>`}</td><td><button class="x" data-act="ivD" data-j="${j}">×</button></td></tr>`).join('');
+  return `<h2 class="hg" id="secI">💼 إيجار الشركة (الاستثمار) <button data-act="ivA">+ دفعة</button></h2>
+  <div class="ac"><div class="r"><div><label>مبلغ الاستثمار (إجمالي الإيجار)</label>${I(P+'.total',v.total,'n')}</div><div><label>عدد الدفعات (يطلب تأكيداً عند التعديل)</label>${CI(P+'.np',v.np,'عدد الدفعات','n')}</div><div><label>تاريخ أول دفعة</label>${I(P+'.d1',v.d1,'d')}</div><div><label>كل كم شهر</label>${I(P+'.iv',v.iv,'n')}</div></div><div class="ib2"><button data-act="ivG">إنشاء جدول الدفعات تلقائياً</button></div></div>
+  <div class="tw sg" style="margin-top:10px"><table style="min-width:0"><tr><th>#</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th><th></th></tr>${rows}</table></div>
+  <div class="lz" id="ivs"></div>`}
 function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
   return `<div class="hdl"><input class="ti" data-p="${P}.n" value="${esc(b.n)}">${fic('c',0,b)}</div>
-  <div class="meta"><div><label>رقم العقد (قابل للتعديل)</label>${I(P+'.c',b.c)}</div><div><label>عدد الشقق في العمارة</label>${I(P+'.units',b.units,'n')}</div><div class="wide"><label>رابط الموقع (Google Maps)</label>${I(P+'.map',b.map)}</div></div>
+  <div class="meta"><div><label>رقم العقد (يطلب تأكيداً عند التعديل)</label>${CI(P+'.c',b.c,'رقم العقد')}</div><div><label>عدد الشقق في العمارة</label>${I(P+'.units',b.units,'n')}</div>${mapBlock(b,bi)}</div>
   <div class="tot" id="sum" style="margin-top:14px"></div>
-  <div class="jb"><button data-act="go" data-t="secA">🏢 الشقق</button><button data-act="go" data-t="secY">🛏️ الإيجارات اليومية</button><button data-act="go" data-t="secX">💸 مصاريف العمارة</button><button class="pl2" data-act="addY">+ إيجار يومي</button><button data-act="addX">+ مصروف</button><button data-act="addAp">+ شقة</button><button data-act="go" data-t="top">⬆</button></div>
+  <div class="jb"><button data-act="go" data-t="secI">💼 إيجار الشركة</button><button data-act="go" data-t="secA">🏢 الشقق</button><button data-act="go" data-t="secY">🛏️ الإيجارات اليومية</button><button data-act="go" data-t="secX">💸 مصاريف العمارة</button><button class="pl2" data-act="addY">+ إيجار يومي</button><button data-act="addX">+ مصروف</button><button data-act="addAp">+ شقة</button><button data-act="go" data-t="top">⬆</button></div>
+  ${invSec(b,bi)}
   <h2 class="hp" id="secA"><button data-act="addAp">+ شقة</button> الشقق</h2><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div>
   <h2 class="hx" id="secX">مصاريف العمارة <button data-act="addX">+ سطر</button></h2>
   <div class="tw sx"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>ملاحظة</th><th></th></tr>${b.x.map((x,i)=>`<tr><td>${I(`${P}.x.${i}.d`,x.d,'d')}</td><td>${I(`${P}.x.${i}.m`,x.m,'n')}</td><td><input list="dx" data-cat="cx" data-p="${P}.x.${i}.k" value="${esc(x.k)}"></td><td>${I(`${P}.x.${i}.t`,x.t)}</td><td><button class="x" data-act="delX" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
@@ -296,16 +341,24 @@ function calc(){const m=/^#b(\d+)$/.exec(location.hash);if(!m)return;const b=D.b
   b.y.forEach((y,i)=>{const n=N(y.r)-N(y.e)+insOf(y).ded;$('yn'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`;const iy=$('iry'+i);if(iy)iy.textContent=f(insOf(y).ref)});
   $('cx').innerHTML=chips(lst(b.x,'k','m',D.cx));
   $('cy').innerHTML=chips(lst(b.y,'k','r',D.cy))+`<span>إيجارات الشقق <b>${f(sum(b.a.flatMap(a=>M(a.p))))}</b></span><span>خصومات التأمين <b>${f(sum([...b.a,...b.y].map(a=>insOf(a).ded)))}</b></span><span>عربون الشقق <b>${f(sum(b.a.map(a=>N(a.dp))))}</b></span>`;
+  const iv=invOf(b),ie=$('ivs');if(ie){const dn=iv.nx?dleft(iv.nx.d):null;ie.className='lz'+(dn!=null&&dn<0?' e':dn!=null&&dn<=30?' w':'');ie.innerHTML=iv.has?`مبلغ الاستثمار <b>${f(iv.total)}</b> · المدفوع <b>${f(iv.paid)}</b> (${iv.pd} دفعة) · المتبقي <b>${f(iv.rem)}</b>`+(iv.np?` · الدفعات: ${iv.pd} من ${iv.np}`:'')+(iv.nx?` · أقرب دفعة ${esc(iv.nx.d)} (${f(iv.nx.m)}) ${dtxt(dn)}`:''):'أدخل مبلغ الاستثمار وجدول الدفعات لمعرفة المدفوع والمتبقي'}
   const dl=(id,l)=>{let e=document.getElementById(id);if(!e){e=document.createElement('datalist');e.id=id;document.body.appendChild(e)}e.innerHTML=l.map(c=>`<option value="${esc(c)}">`).join('')};
   dl('dx',D.cx);dl('dy',D.cy)}
 function route(k){const y=window.scrollY,h=(location.hash||'#h').slice(1),m=/^b(\d+)$/.exec(h);let v=h;
   if(m&&D.b[+m[1]])document.getElementById('app').innerHTML=bpage(+m[1]);else{v='h';document.getElementById('app').innerHTML=home()}
   nav(v);calc();window.scrollTo(0,k===1?y:0)}
 addEventListener('hashchange',()=>route());
-document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p)return;const ps=t.dataset.p.split('.');let o=D;for(let i=0;i<ps.length-1;i++)o=o[ps[i]];let v=t.value;
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p||t.dataset.cf)return;const ps=t.dataset.p.split('.');let o=D;for(let i=0;i<ps.length-1;i++)o=o[ps[i]];let v=t.value;
   if(t.classList.contains('n')){v=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[,،\s]/g,'');v=v===''?null:parseFloat(v);if(isNaN(v))v=null}
   o[ps[ps.length-1]]=v;save();calc()});
-document.addEventListener('change',e=>{const t=e.target,c=t.dataset&&t.dataset.cat;if(!c)return;const v=t.value.trim();if(v&&!D[c].includes(v)){D[c].push(v);save();calc()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.cf){const ps=t.dataset.p.split('.');let o=D;for(let i=0;i<ps.length-1;i++)o=o[ps[i]];const k=ps[ps.length-1],old=o[k];let v=t.value.trim();
+    if(t.classList.contains('n')){v=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[,،\s]/g,'');v=v===''?null:parseFloat(v);if(isNaN(v))v=null}
+    if(k=='map'&&v&&!mapUrl(v)){alert('الرابط غير صالح');t.value=old||'';return}
+    if(String(old==null?'':old)===String(v==null?'':v)){t.value=old==null?'':old;return}
+    if(confirm('تأكيد تعديل '+t.dataset.cf+'\n\nمن: '+(old==null||old===''?'—':old)+'\nإلى: '+(v==null||v===''?'(فارغ)':v))){o[k]=v;save();toast('✓ تم حفظ التعديل');if(k=='map'){const mm=/^#b(\d+)$/.exec(location.hash);if(mm&&D.b[+mm[1]])EDM.delete(D.b[+mm[1]].id)}route(1)}else{t.value=old==null?'':old}
+    return}
+  const c=t.dataset&&t.dataset.cat;if(!c)return;const v=t.value.trim();if(v&&!D[c].includes(v)){D[c].push(v);save();calc()}});
 let upT=null;
 const pf=document.getElementById('pf');
 pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
@@ -315,7 +368,7 @@ pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
   try{await fput(fkey(upT.t,o),fl);o.cf=fl.name;save();route(1)}catch(e){alert('تعذر حفظ الملف: '+e.message)}};
 document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
   if(a=='xl'){exportXlsx();return}
-  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
+  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
   if(!b)return;
   if(a=='go'){if(t.dataset.t=='top')window.scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(t.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const fromJb=!!t.closest('.jb');
@@ -339,6 +392,13 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   else if(a=='insD'){Object.assign(q.ins,{st:'ded',d:iso(new Date())})}
   else if(a=='insU'){if(!confirm('إعادة التأمين إلى محتجز وحذف بيانات الاسترداد والخصم؟'))return;Object.assign(q.ins,{st:'held',ded:null,dn:'',d:''})}
   else if(a=='addX')b.x.unshift({d:'',m:null,k:'',t:''});
+  else if(a=='mapE'){EDM.add(b.id)}
+  else if(a=='mapX'){EDM.delete(b.id)}
+  else if(a=='ivA'){b.inv.p.push({d:'',m:null,ok:false})}
+  else if(a=='ivP'){b.inv.p[j].ok=true}
+  else if(a=='ivU'){if(!confirm('إلغاء تسجيل السداد لهذه الدفعة؟'))return;b.inv.p[j].ok=false}
+  else if(a=='ivD'){if(!confirm('حذف هذه الدفعة من الجدول؟'))return;b.inv.p.splice(j,1)}
+  else if(a=='ivG'){const v=b.inv,np=Math.trunc(N(v.np)),tt=N(v.total),iv=Math.trunc(N(v.iv));if(!(tt>0)||!(np>0)||!v.d1||!(iv>0)){alert('أدخل مبلغ الاستثمار وعدد الدفعات وتاريخ أول دفعة وكل كم شهر ثم أنشئ الجدول');return}if(v.p.length&&!confirm('سيُستبدل جدول الدفعات الحالي بجدول جديد. متابعة؟'))return;v.p=splitAmount(tt,np).map((m,k)=>({d:addM(v.d1,iv*k),m,ok:false}))}
   else if(a=='delX'){if(!ok())return;b.x.splice(i,1)}
   else if(a=='addY')b.y.unshift({d:'',k:'',r:null,e:null,dp:null,ins:newIns()});
   else if(a=='delY'){if(!ok())return;b.y.splice(i,1)}
@@ -348,5 +408,3 @@ route();
 </script>
 </body>
 </html>
- 
-Claude finished the response
