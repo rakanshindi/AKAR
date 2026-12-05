@@ -70,6 +70,7 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 .ib{padding:1px 6px;font-size:14px;line-height:1.5;border-radius:6px}
 .stb{padding:5px 8px;border-radius:6px;background:var(--c2);border:1px solid var(--line);font-size:13px;min-height:32px}
 .stb.st-held{color:var(--ins);border-color:#4b3f7a}.stb.st-ref{color:var(--pos)}.stb.st-ded{color:var(--ex)}
+h2.pgh{cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:18px;color:var(--acc);margin:16px 0 8px}h2.pgh .ar{font-size:24px;line-height:1;background:var(--acc);color:#04201d;border-radius:8px;padding:4px 12px;font-weight:700}h2.pgh .hint{margin-right:auto;font-size:12px;color:var(--mut);font-weight:400}
 #pfb{display:grid!important;grid-template-columns:repeat(2,1fr);gap:8px}#pfb .box b{font-size:18px}
 .pfn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}.pfn b{min-width:140px;text-align:center}.pfb .ib2{margin-top:0}
 .ib2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ib2 button{font-size:13px}
@@ -165,7 +166,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const newIns=()=>({m:null,st:'held',ded:null,dn:'',d:'',on:false});
 const fixIns=n=>{if(n.on===undefined)n.on=false;if(!n.on&&(N(n.m)>0||(n.st||'held')!='held'))n.on=true};
 const EXP=new Set();
-const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▴':'▾';
+const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true,P:false,Q:false},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▴':'▾';
 const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null}],e:[],cf:'',cl:false,ins:newIns()});
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
 function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
@@ -339,7 +340,7 @@ function pTiles(b){const t=pStat(b,'b');
   return box('دخل الشقق',t.aI)+box('دخل الإيجار اليومي',t.dI)+box('إجمالي الدخل',t.inc)+nbox('إجمالي الصرف',f(t.exp),`شقق ${f(t.aE)} · يومي ${f(t.dE)} · عمارة ${f(t.xE)}`)+box('صافي الدخل',t.net,cl(t.net))+(t.und?`<div class="lz" style="grid-column:1/-1">يوجد ${t.und} سطر بدون تاريخ، لا يدخل في الفترة المحددة (يظهر في «الكل»)</div>`:'')}
 function pHome(){let T={aI:0,dI:0,exp:0,inc:0,net:0,und:0};
   const rows=D.b.map(b=>{const t=pStat(b,'h');['aI','dI','exp','inc','net','und'].forEach(k=>T[k]+=t[k]);return `<tr><td>${esc(b.n)}</td><td class="s">${f(t.aI)}</td><td class="s">${f(t.dI)}</td><td class="s">${f(t.exp)}</td><td class="s ${cl(t.net)}">${f(t.net)}</td></tr>`}).join('');
-  return `<h2 class="hp" style="margin-top:18px">📅 الدخل حسب الفترة (كل العمارات)</h2><div class="ac">${pBar('h')}<div class="tw" style="margin-top:10px"><table style="min-width:0"><tr><th>العمارة</th><th>دخل الشقق</th><th>دخل اليومي</th><th>الصرف</th><th>الصافي</th></tr>${rows}<tr class="tt"><td>الإجمالي</td><td class="s">${f(T.aI)}</td><td class="s">${f(T.dI)}</td><td class="s">${f(T.exp)}</td><td class="s ${cl(T.net)}">${f(T.net)}</td></tr></table></div>${T.und?`<div class="lz" style="margin-top:8px">يوجد ${T.und} سطر بدون تاريخ، لا يدخل في الفترة المحددة (يظهر في «الكل»)</div>`:''}</div>`}
+  return `<h2 class="pgh" data-act="tg" data-k="Q"><span class="ar">${ar('Q')}</span>📅 الدخل حسب الفترة (كل العمارات)<span class="hint">${isO('Q')?'اضغط للطي':'اضغط للفتح'}</span></h2><div${isO('Q')?'':' hidden'}><div class="ac">${pBar('h')}<div class="tw" style="margin-top:10px"><table style="min-width:0"><tr><th>العمارة</th><th>دخل الشقق</th><th>دخل اليومي</th><th>الصرف</th><th>الصافي</th></tr>${rows}<tr class="tt"><td>الإجمالي</td><td class="s">${f(T.aI)}</td><td class="s">${f(T.dI)}</td><td class="s">${f(T.exp)}</td><td class="s ${cl(T.net)}">${f(T.net)}</td></tr></table></div>${T.und?`<div class="lz" style="margin-top:8px">يوجد ${T.und} سطر بدون تاريخ، لا يدخل في الفترة المحددة (يظهر في «الكل»)</div>`:''}</div></div>`}
 const yShow=y=>(!y.d||pIn('y',y.d))&&(!PFS.y.c||(y.k||'').trim()==PFS.y.c);
 function pYsum(b){const R=b.y.filter(y=>pIn('y',y.d)&&(!PFS.y.c||(y.k||'').trim()==PFS.y.c));const r=sum(R.map(y=>y.r)),e=sum(R.map(y=>y.e)),d=sum(R.map(y=>insOf(y).ded));
   return `عدد الإيجارات <b>${R.length}</b> · الإيجار <b>${f(r)}</b> · المصروف <b>${f(e)}</b> · خصومات التأمين <b>${f(d)}</b> · الصافي <b class="${cl(r-e+d)}">${f(r-e+d)}</b>`}
@@ -388,7 +389,7 @@ function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
   return `<div class="hdl"><input class="ti" data-p="${P}.n" value="${esc(b.n)}">${fic('c',0,b)}</div>
   <div class="meta"><div class="cn"><label title="يطلب تأكيداً عند التعديل">رقم العقد</label>${CI(P+'.c',b.c,'رقم العقد')}</div><div class="un"><label title="عدد الشقق في العمارة">الشقق</label>${I(P+'.units',b.units,'n')}</div>${mapBlock(b,bi)}</div>
   <div class="tot" id="sum" style="margin-top:14px"></div>
-  <h2 class="hp" style="margin-top:16px">📅 الدخل حسب الفترة</h2><div class="ac">${pBar('b')}<div class="tot" id="pfb" style="margin-top:10px"></div></div>
+  <h2 class="pgh" data-act="tg" data-k="P${b.id}"><span class="ar">${ar('P'+b.id)}</span>📅 الدخل حسب الفترة<span class="hint">${isO('P'+b.id)?'اضغط للطي':'اضغط للفتح'}</span></h2><div${isO('P'+b.id)?'':' hidden'}><div class="ac">${pBar('b')}<div class="tot" id="pfb" style="margin-top:10px"></div></div></div>
   <div class="jb"><button data-act="go" data-t="secI">💼 إيجار الشركة</button><button data-act="go" data-t="secA">🏢 الشقق</button><button data-act="go" data-t="secY">🛏️ الإيجارات اليومية</button><button data-act="go" data-t="secX">💸 مصاريف العمارة</button><button class="pl2" data-act="addY">+ إيجار يومي</button><button data-act="addX">+ مصروف</button><button data-act="addAp">+ شقة</button><button data-act="go" data-t="top">⬆</button></div>
   ${invSec(b,bi)}
   <h2 class="hp" id="secA" data-act="tg" data-k="A${b.id}"><span class="ar">${ar('A'+b.id)}</span><button data-act="addAp">+ شقة</button> الشقق</h2><div${isO('A'+b.id)?'':' hidden'}><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div></div>
