@@ -545,7 +545,7 @@ function start(r,w,c){
       lastJson=j;
     }
     first=false;A.refresh();setSt('✓ متصل بالسحابة');
-  },e=>{$('lg').hidden=false;showLogin(msgErr(e))}));
+  },e=>{const em=auth.currentUser&&auth.currentUser.email;stop();started=false;showLogin(msgErr(e)+' ['+(e&&e.code||'')+']'+(em?' الإيميل المسجل دخوله: '+em:' (دخول بالرمز)'))}));
   if(canW){
     unsubs.push(onSnapshot(collection(db,'staff'),s=>{window.STAFF=s.docs.map(d=>({code:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));A.staffRefresh()},()=>{}));
   }
@@ -622,3 +622,4 @@ $('lb').onclick=doLogin;
 
 </script>
 </body>
+</html>
