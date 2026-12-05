@@ -80,7 +80,7 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 .jb{position:sticky;top:54px;z-index:4;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin-top:10px;border-bottom:1px solid var(--line)}
 .jb button{font-size:13px;padding:4px 11px}.jb .pl2{border-color:var(--rt);color:var(--rt)}
 h2[id]{scroll-margin-top:115px}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.meta label{font-size:12px;color:var(--mut);display:block}.meta .wide{grid-column:1/-1}
+.meta{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:10px}.meta label{font-size:12px;color:var(--mut);display:block}.meta .wide{grid-column:1/-1}
 .bc{cursor:pointer}.bc .ml{font-size:12px;color:var(--acc);text-decoration:none}.bc .ml:hover{text-decoration:underline}
 .ivb{background:#241d0c;border:1px solid #8a6d1f;border-top:4px solid #e0b94f;border-radius:10px;padding:14px 16px;margin:6px 0 4px}
 .ivb h2{margin:0 0 10px;color:#e0b94f;font-size:18px}
@@ -98,6 +98,14 @@ tr.okr td{background:#0e2a26}
 .mp{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mpr{display:flex;gap:8px;align-items:center}.mpt{font-size:12px;color:var(--acc)}
 .bc .mp{margin-top:4px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--acc);color:#04201d;padding:8px 18px;border-radius:20px;font-weight:700;z-index:20;display:none}
+[hidden]{display:none!important}
+h2[data-act=tg]{cursor:pointer;user-select:none}
+.ar{display:inline-block;width:22px;text-align:center;color:var(--mut);font-size:15px}
+.ivb.cp{max-width:270px;padding:8px 14px}
+.ivb .tgh{margin:0 0 10px;cursor:pointer;user-select:none;display:flex;align-items:center;gap:6px}
+.ivb.cp .tgh{margin:0;font-size:15px}
+.meta>div{width:180px}.meta>.cn{width:130px}.meta>.wide{width:100%}
+.meta>.un{width:46px}.meta>.un input{text-align:center;padding:5px 2px}
 </style>
 </head>
 <body>
@@ -125,6 +133,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const newIns=()=>({m:null,st:'held',ded:null,dn:'',d:'',on:false});
 const fixIns=n=>{if(n.on===undefined)n.on=false;if(!n.on&&(N(n.m)>0||(n.st||'held')!='held'))n.on=true};
 const EXP=new Set();
+const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▴':'▾';
 const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null}],e:[],cf:'',cl:false,ins:newIns()});
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
 function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
@@ -286,7 +295,7 @@ function home(){
   return `<h1>عقارات شركة غسان القابضة</h1>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
 function invBox(){const A=invAll();
   const tiles=A.R.map(x=>{const v=x.v,n=v.nx,w=x.t.net-v.paid;return `<div class="bt"><h4>${esc(x.b.n)}</h4><div class="kv"><div><small>مبلغ الاستثمار</small><b>${f(v.total)}</b></div><div><small>الدفعة الأولى</small><b>${esc(v.d1)||'—'}</b></div><div><small>الدفعة الثانية</small><b>${esc(v.d2)||'—'}</b></div><div><small>المدفوع</small><b class="pos">${f(v.paid)}</b></div><div><small>المتبقي</small><b class="${v.rem?'neg':'pos'}">${f(v.rem)}</b></div><div><small>أقرب دفعة</small><b>${n?esc(n.d)+' · '+f(n.m):'—'}</b>${n?`<small>${dtxt(dleft(n.d))}</small>`:''}</div><div><small>مكسب العمارة</small><b class="${cl(w)}">${f(w)}</b></div></div></div>`}).join('')||`<p style="color:#b8a56a;margin:0">لم تُدخل بيانات إيجار الشركة بعد. افتح العقار وأضف قسم "إيجار الشركة".</p>`;
-  return `<div class="ivb"><h2>💼 استثمار إيجار الشركة للعمائر</h2>${tiles}<div class="bt sum"><h4>إجمالي كل العمائر</h4><div class="kv"><div><small>إجمالي مبالغ الاستثمار</small><b>${f(A.total)}</b></div><div><small>المدفوع</small><b class="pos">${f(A.paid)}</b></div><div><small>المتبقي</small><b class="${A.rem?'neg':'pos'}">${f(A.rem)}</b></div><div><small>أقرب موعد سداد</small><b>${esc(A.nd)||'—'}</b>${A.nd?`<small>مجموع ${f(A.due)} · ${A.dueN} عمارة · ${dtxt(dleft(A.nd))}</small>`:''}</div></div></div><div class="win">صافي ربح العمائر <b class="${cl(A.net)}">${f(A.net)}</b> − إيجار الشركة المدفوع <b>${f(A.paid)}</b> = مكسبي <b class="${cl(A.win)}">${f(A.win)}</b><small>إيجار الشركة لا يدخل في إيجارات المستأجرين ولا المصاريف · بعد سداد كامل الإيجار يصبح مكسبي ${f(A.winAll)}</small></div></div>`}
+  return `<div class="ivb ${isO('H')?'op':'cp'}"><h2 class="tgh" data-act="tg" data-k="H"><span class="ar">${ar('H')}</span>💼 استثمار إيجار الشركة للعمائر</h2><div${isO('H')?'':' hidden'}>${tiles}<div class="bt sum"><h4>إجمالي كل العمائر</h4><div class="kv"><div><small>إجمالي مبالغ الاستثمار</small><b>${f(A.total)}</b></div><div><small>المدفوع</small><b class="pos">${f(A.paid)}</b></div><div><small>المتبقي</small><b class="${A.rem?'neg':'pos'}">${f(A.rem)}</b></div><div><small>أقرب موعد سداد</small><b>${esc(A.nd)||'—'}</b>${A.nd?`<small>مجموع ${f(A.due)} · ${A.dueN} عمارة · ${dtxt(dleft(A.nd))}</small>`:''}</div></div></div><div class="win">صافي ربح العمائر <b class="${cl(A.net)}">${f(A.net)}</b> − إيجار الشركة المدفوع <b>${f(A.paid)}</b> = مكسبي <b class="${cl(A.win)}">${f(A.win)}</b><small>إيجار الشركة لا يدخل في إيجارات المستأجرين ولا المصاريف · بعد سداد كامل الإيجار يصبح مكسبي ${f(A.winAll)}</small></div></div></div>`}
 function insBlock(o,k,i,P){const n=o.ins,st=n.st||'held',d=`data-k="${k}" data-i="${i}"`;
   let h=`<h4 class="v">التأمين ${n.on?`<button class="x" data-act="insOff" ${d}>إزالة</button>`:`<button data-act="insOn" ${d}>+ تأمين</button>`}</h4>`;
   if(!n.on)return h;
@@ -315,23 +324,23 @@ function mapBlock(b,bi){const u=mapUrl(b.map);
   return `<div class="wide"><label>رابط موقع العمارة (Google Maps) — بعد الحفظ يتحول إلى أيقونة</label><div class="ft"><input data-cf="رابط الموقع" data-p="b.${bi}.map" value="${esc(b.map)}" placeholder="الصق الرابط أو الإحداثيات ثم اضغط خارج الخانة" style="flex:1">${u?'<button data-act="mapX">إلغاء</button>':''}</div></div>`}
 function invSec(b,bi){const v=b.inv,P=`b.${bi}.inv`;
   const rows=v.p.map((x,j)=>`<tr class="${x.ok?'okr':''}"><td>${j+1}</td><td>${I(`${P}.p.${j}.d`,x.d,'d')}</td><td>${I(`${P}.p.${j}.m`,x.m,'n')}</td><td>${x.ok?`<button data-act="ivU" data-j="${j}">✓ مسدد</button>`:`<button class="p" data-act="ivP" data-j="${j}">تم السداد</button>`}</td><td><button class="x" data-act="ivD" data-j="${j}">×</button></td></tr>`).join('');
-  return `<h2 class="hg" id="secI">💼 إيجار الشركة (الاستثمار) <button data-act="ivA">+ دفعة</button></h2>
+  return `<h2 class="hg" id="secI" data-act="tg" data-k="I${b.id}"><span class="ar">${ar('I'+b.id)}</span>💼 إيجار الشركة (الاستثمار) <button data-act="ivA">+ دفعة</button></h2><div${isO('I'+b.id)?'':' hidden'}>
   <div class="ac"><div class="r"><div><label>مبلغ الاستثمار (إجمالي الإيجار)</label>${I(P+'.total',v.total,'n')}</div><div><label>عدد الدفعات (يطلب تأكيداً عند التعديل)</label>${CI(P+'.np',v.np,'عدد الدفعات','n')}</div><div><label>تاريخ أول دفعة</label>${I(P+'.d1',v.d1,'d')}</div><div><label>كل كم شهر</label>${I(P+'.iv',v.iv,'n')}</div></div><div class="ib2"><button data-act="ivG">إنشاء جدول الدفعات تلقائياً</button></div></div>
   <div class="tw sg" style="margin-top:10px"><table style="min-width:0"><tr><th>#</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th><th></th></tr>${rows}</table></div>
-  <div class="lz" id="ivs"></div>`}
+  <div class="lz" id="ivs"></div></div>`}
 function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
   return `<div class="hdl"><input class="ti" data-p="${P}.n" value="${esc(b.n)}">${fic('c',0,b)}</div>
-  <div class="meta"><div><label>رقم العقد (يطلب تأكيداً عند التعديل)</label>${CI(P+'.c',b.c,'رقم العقد')}</div><div><label>عدد الشقق في العمارة</label>${I(P+'.units',b.units,'n')}</div>${mapBlock(b,bi)}</div>
+  <div class="meta"><div class="cn"><label title="يطلب تأكيداً عند التعديل">رقم العقد</label>${CI(P+'.c',b.c,'رقم العقد')}</div><div class="un"><label title="عدد الشقق في العمارة">الشقق</label>${I(P+'.units',b.units,'n')}</div>${mapBlock(b,bi)}</div>
   <div class="tot" id="sum" style="margin-top:14px"></div>
   <div class="jb"><button data-act="go" data-t="secI">💼 إيجار الشركة</button><button data-act="go" data-t="secA">🏢 الشقق</button><button data-act="go" data-t="secY">🛏️ الإيجارات اليومية</button><button data-act="go" data-t="secX">💸 مصاريف العمارة</button><button class="pl2" data-act="addY">+ إيجار يومي</button><button data-act="addX">+ مصروف</button><button data-act="addAp">+ شقة</button><button data-act="go" data-t="top">⬆</button></div>
   ${invSec(b,bi)}
-  <h2 class="hp" id="secA"><button data-act="addAp">+ شقة</button> الشقق</h2><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div>
-  <h2 class="hx" id="secX">مصاريف العمارة <button data-act="addX">+ سطر</button></h2>
+  <h2 class="hp" id="secA" data-act="tg" data-k="A${b.id}"><span class="ar">${ar('A'+b.id)}</span><button data-act="addAp">+ شقة</button> الشقق</h2><div${isO('A'+b.id)?'':' hidden'}><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div></div>
+  <h2 class="hx" id="secX" data-act="tg" data-k="X${b.id}"><span class="ar">${ar('X'+b.id)}</span>مصاريف العمارة <button data-act="addX">+ سطر</button></h2><div${isO('X'+b.id)?'':' hidden'}>
   <div class="tw sx"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>ملاحظة</th><th></th></tr>${b.x.map((x,i)=>`<tr><td>${I(`${P}.x.${i}.d`,x.d,'d')}</td><td>${I(`${P}.x.${i}.m`,x.m,'n')}</td><td><input list="dx" data-cat="cx" data-p="${P}.x.${i}.k" value="${esc(x.k)}"></td><td>${I(`${P}.x.${i}.t`,x.t)}</td><td><button class="x" data-act="delX" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
-  <div class="cs x" id="cx"></div>
-  <h2 class="hr" id="secY">إيجارات يومية <button data-act="addY">+ سطر</button></h2>
+  <div class="cs x" id="cx"></div></div>
+  <h2 class="hr" id="secY" data-act="tg" data-k="Y${b.id}"><span class="ar">${ar('Y'+b.id)}</span>إيجارات يومية <button data-act="addY">+ سطر</button></h2><div${isO('Y'+b.id)?'':' hidden'}>
   <div class="tw sr"><table><tr><th>التاريخ</th><th>التصنيف</th><th>الإيجار</th><th>المصروف</th><th>العربون</th><th>التأمين</th><th>الصافي</th><th></th></tr>${b.y.map((y,i)=>`<tr><td>${I(`${P}.y.${i}.d`,y.d,'d')}</td><td><input list="dy" data-cat="cy" data-p="${P}.y.${i}.k" value="${esc(y.k)}"></td>${['r','e','dp'].map(k=>`<td>${I(`${P}.y.${i}.${k}`,y[k],'n')}</td>`).join('')}<td class="yc"><div class="ac yi">${insBlock(y,'y',i,`${P}.y.${i}`)}</div></td><td class="s" id="yn${i}"></td><td><button class="x" data-act="delY" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
-  <div class="cs r" id="cy"></div>`+foot()+`<div style="margin-top:14px"><button class="x" data-act="delB">حذف هذا العقار</button></div>`}
+  <div class="cs r" id="cy"></div></div>`+foot()+`<div style="margin-top:14px"><button class="x" data-act="delB">حذف هذا العقار</button></div>`}
 function calc(){const m=/^#b(\d+)$/.exec(location.hash);if(!m)return;const b=D.b[+m[1]];if(!b)return;const t=tot(b),$=id=>document.getElementById(id);
   const s=ls(b);$('sum').innerHTML=box('إجمالي الدخل',t.inc)+box('إجمالي الصرف',t.exp)+box('صافي الربح',t.net,cl(t.net))+nbox('الشقق',s.tot,`مؤجرة ${s.act} · فاضية ${s.vac}`+(s.exp?` · ${s.exp} عقد منتهي`:''))+nbox('أقرب انتهاء إيجار',s.nxt?s.nxt.l.days+' يوم':'—',s.nxt?(s.nxt.a.n||'شقة '+(b.a.indexOf(s.nxt.a)+1))+' · '+s.nxt.l.end:'')+ibox(insT([b]));
   b.a.forEach((a,i)=>{if(!$('an'+i))return;const n=aNet(a),l=lease(a),e=$('al'+i),d=dur(a);$('an'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`;
@@ -368,16 +377,17 @@ pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
   try{await fput(fkey(upT.t,o),fl);o.cf=fl.name;save();route(1)}catch(e){alert('تعذر حفظ الملف: '+e.message)}};
 document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
   if(a=='xl'){exportXlsx();return}
+  if(a=='tg'){const k=t.dataset.k;TG.has(k)?TG.delete(k):TG.add(k);route(1);return}
   if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
   if(!b)return;
-  if(a=='go'){if(t.dataset.t=='top')window.scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(t.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  if(a=='go'){const gk={secI:'I',secA:'A',secX:'X',secY:'Y'}[t.dataset.t];if(gk&&!isO(gk+b.id)){ensO(gk+b.id);route(1)}if(t.dataset.t=='top')window.scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(t.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const fromJb=!!t.closest('.jb');
   const ft=t.dataset.t,o=ft=='c'?b:b.a[i],q=t.dataset.k=='y'?b.y[i]:b.a[i];
   if(a=='upl'){upT={t:ft,i};pf.click();return}
   if(a=='vw'){viewPdf(o,fkey(ft,o));return}
   if(a=='dlf'){if(!confirm('حذف ملف العقد؟'))return;fdel(fkey(ft,o)).catch(()=>{});o.cf='';save();route(1);return}
   if(a=='delB'){if(!confirm('حذف العقار "'+b.n+'" وكل بياناته وملفاته؟'))return;if(!confirm('تأكيد أخير: لا يمكن التراجع.'))return;[fkey('c',b),...b.a.map(x=>fkey('a',x))].forEach(k=>fdel(k).catch(()=>{}));D.b.splice(+m[1],1);save();location.hash='#h';route();return}
-  if(a=='addAp')b.a.unshift(newApt());
+  if(a=='addAp'){ensO('A'+b.id);b.a.unshift(newApt())}
   else if(a=='delA'){if(!confirm('حذف هذه الشقة وكل أرقامها وملفها؟'))return;fdel(fkey('a',b.a[i])).catch(()=>{});b.a.splice(i,1)}
   else if(a=='addP')b.a[i].p.unshift({d:'',m:null});
   else if(a=='delP'){if(!ok())return;b.a[i].p.splice(j,1)}
@@ -391,16 +401,16 @@ document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');i
   else if(a=='insR'){Object.assign(q.ins,{st:'ref',ded:null,dn:'',d:iso(new Date())})}
   else if(a=='insD'){Object.assign(q.ins,{st:'ded',d:iso(new Date())})}
   else if(a=='insU'){if(!confirm('إعادة التأمين إلى محتجز وحذف بيانات الاسترداد والخصم؟'))return;Object.assign(q.ins,{st:'held',ded:null,dn:'',d:''})}
-  else if(a=='addX')b.x.unshift({d:'',m:null,k:'',t:''});
+  else if(a=='addX'){ensO('X'+b.id);b.x.unshift({d:'',m:null,k:'',t:''})}
   else if(a=='mapE'){EDM.add(b.id)}
   else if(a=='mapX'){EDM.delete(b.id)}
-  else if(a=='ivA'){b.inv.p.push({d:'',m:null,ok:false})}
+  else if(a=='ivA'){ensO('I'+b.id);b.inv.p.push({d:'',m:null,ok:false})}
   else if(a=='ivP'){b.inv.p[j].ok=true}
   else if(a=='ivU'){if(!confirm('إلغاء تسجيل السداد لهذه الدفعة؟'))return;b.inv.p[j].ok=false}
   else if(a=='ivD'){if(!confirm('حذف هذه الدفعة من الجدول؟'))return;b.inv.p.splice(j,1)}
   else if(a=='ivG'){const v=b.inv,np=Math.trunc(N(v.np)),tt=N(v.total),iv=Math.trunc(N(v.iv));if(!(tt>0)||!(np>0)||!v.d1||!(iv>0)){alert('أدخل مبلغ الاستثمار وعدد الدفعات وتاريخ أول دفعة وكل كم شهر ثم أنشئ الجدول');return}if(v.p.length&&!confirm('سيُستبدل جدول الدفعات الحالي بجدول جديد. متابعة؟'))return;v.p=splitAmount(tt,np).map((m,k)=>({d:addM(v.d1,iv*k),m,ok:false}))}
   else if(a=='delX'){if(!ok())return;b.x.splice(i,1)}
-  else if(a=='addY')b.y.unshift({d:'',k:'',r:null,e:null,dp:null,ins:newIns()});
+  else if(a=='addY'){ensO('Y'+b.id);b.y.unshift({d:'',k:'',r:null,e:null,dp:null,ins:newIns()})}
   else if(a=='delY'){if(!ok())return;b.y.splice(i,1)}
   save();route(1);
   if(fromJb&&(a=='addY'||a=='addX'||a=='addAp')){const el=document.getElementById(a=='addY'?'secY':a=='addX'?'secX':'secA');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
