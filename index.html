@@ -1,3 +1,8 @@
+
+Aqarat
+ · HTML
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,7 +14,7 @@
 :root{color-scheme:dark;--bg:#0d0f12;--card:#16191d;--c2:#1d2126;--ink:#e7e9ec;--mut:#8b95a1;--line:#2a2f36;--acc:#2dd4bf;--neg:#f87171;--pos:#34d399;--ex:#fb923c;--xt:#2b1c10;--rt:#60a5fa;--rtt:#10202f;--gt:#0e2a26;--ins:#c4b5fd;--it:#1f1a33}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-nav{position:sticky;top:0;z-index:5;background:#08090b;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+nav{position:sticky;top:0;min-height:54px;z-index:5;background:#08090b;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
 nav a{color:var(--mut);text-decoration:none;padding:6px 14px;border-radius:20px;white-space:nowrap;font-size:14px}
 nav a.on{background:var(--acc);color:#04201d;font-weight:700}
 main{max-width:1100px;margin:0 auto;padding:16px 12px 60px}
@@ -72,11 +77,16 @@ tr.tt td{font-weight:700;background:#1b2026}td.z{color:#5b6672}
 .stb.st-held{color:var(--ins);border-color:#4b3f7a}.stb.st-ref{color:var(--pos)}.stb.st-ded{color:var(--ex)}
 .ib2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ib2 button{font-size:13px}
 .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
+ 
 .ac.cl{background:#14181f;border-color:#3b4658;border-top:3px solid #64748b}
 .ac.row{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:7px 12px;flex-wrap:wrap;border-top:1px solid #3b4658;border-right:5px solid #64748b}
 .ac.row .mt{color:var(--mut);flex:1;min-width:80px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yc{min-width:230px}.ac.yi{border:0;background:transparent;padding:2px 0}.ac.yi h4{margin:0}
+.jb{position:sticky;top:54px;z-index:4;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin-top:10px;border-bottom:1px solid var(--line)}
+.jb button{font-size:13px;padding:4px 11px}.jb .pl2{border-color:var(--rt);color:var(--rt)}
+h2[id]{scroll-margin-top:115px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.meta label{font-size:12px;color:var(--mut);display:block}.meta .wide{grid-column:1/-1}
+.bc{cursor:pointer}.bc .ml{font-size:12px;color:var(--acc);text-decoration:none}.bc .ml:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -93,6 +103,7 @@ const f=v=>N(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionD
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cl=v=>v<0?'neg':'pos';
 const M=a=>a.map(x=>x.m);
+const mapUrl=s=>{s=String(s||'').trim();if(!s)return'';if(!/^https?:\/\//i.test(s))s='https://'+s;return /^https?:\/\/[^\s"'<>]+$/i.test(s)?s:''};
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const newIns=()=>({m:null,st:'held',ded:null,dn:'',d:'',on:false});
@@ -102,27 +113,27 @@ const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:nul
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
 function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
 const dur=a=>[[a.yr,'سنة'],[a.mo,'شهر'],[a.dy,'يوم']].filter(x=>N(x[0])).map(x=>N(x[0])+' '+x[1]).join(' و ');
-function ls(b){const O=b.a.filter(a=>!a.cl),L=O.map(a=>({a,l:lease(a)})),ex=L.filter(x=>x.l&&x.l.days<0).length,nx=L.filter(x=>x.l&&x.l.days>=0).sort((p,q)=>p.l.days-q.l.days)[0];return{act:O.length-ex,exp:ex,cls:b.a.length-O.length,nxt:nx}}
+function ls(b){const O=b.a.filter(a=>!a.cl),L=O.map(a=>({a,l:lease(a)})),ex=L.filter(x=>x.l&&x.l.days<0).length,nx=L.filter(x=>x.l&&x.l.days>=0).sort((p,q)=>p.l.days-q.l.days)[0];const act=O.length-ex,tt=Math.max(Math.trunc(N(b.units)),0)||b.a.length;return{act,exp:ex,cls:b.a.length-O.length,tot:Math.max(tt,act),vac:Math.max(tt-act,0),nxt:nx}}
 function norm(d){
-  d.b.forEach(b=>{b.id=b.id||uid();b.cf=b.cf||'';b.a=b.a||[];b.x=b.x||[];b.y=b.y||[];
+  d.b.forEach(b=>{b.id=b.id||uid();b.cf=b.cf||'';b.map=b.map||'';if(b.units===undefined)b.units=null;b.a=b.a||[];b.x=b.x||[];b.y=b.y||[];
     b.a.forEach(a=>{a.id=a.id||uid();a.cf=a.cf||'';['p','e'].forEach(k=>{a[k]=(a[k]||[]).filter(v=>v!=null).map(v=>typeof v=='object'?v:{d:'',m:v})});if(a.s===undefined)a.s=a.d||'';delete a.d;delete a.k;if(a.mo===undefined)a.mo=null;if(a.yr===undefined)a.yr=null;if(a.dy===undefined)a.dy=null;if(!a.ins)a.ins=newIns();a.cl=!!a.cl;fixIns(a.ins)});b.y.forEach(y=>{if(!y.ins){y.ins=newIns();if(N(y.i)>0){y.ins.m=y.i;y.ins.on=true}}delete y.i;fixIns(y.ins)})});
   d.cx=uniq([...(d.cx||[]),...ORIG.cx,...d.b.flatMap(b=>b.x.map(r=>(r.k||'').trim()))]);
   d.cy=uniq([...(d.cy||[]),...ORIG.cy,...d.b.flatMap(b=>b.y.map(r=>(r.k||'').trim()))]);
   return d}
-function tot(b){const inc=sum(b.a.flatMap(a=>M(a.p)))+sum(b.y.map(y=>y.r))+sum([...b.a,...b.y].map(a=>insOf(a).ded));const exp=sum(b.a.flatMap(a=>M(a.e)))+sum(b.x.map(x=>x.m))+sum(b.y.map(y=>y.e));return{inc,exp,net:inc-exp}}
+function tot(b){const inc=sum(b.a.flatMap(a=>M(a.p)))+sum(b.y.map(y=>y.r))+sum([...b.a,...b.y].map(a=>insOf(a).ded))+sum(b.a.map(a=>N(a.dp)));const exp=sum(b.a.flatMap(a=>M(a.e)))+sum(b.x.map(x=>x.m))+sum(b.y.map(y=>y.e));return{inc,exp,net:inc-exp}}
 const aNet=a=>N(a.dp)+sum(M(a.p))-sum(M(a.e))+insOf(a).ded;
 const insOf=a=>{const n=a.ins||{},m=N(n.m),st=n.st||'held',dd=st=='ded'?Math.min(N(n.ded),m):0;return{m,st,ded:dd,held:st=='held'?m:0,ref:st=='ref'?m:st=='ded'?m-dd:0}};
 const insT=bs=>{const r={m:0,held:0,ref:0,ded:0};bs.forEach(b=>[...b.a,...b.y].forEach(a=>{const x=insOf(a);r.m+=x.m;r.held+=x.held;r.ref+=x.ref;r.ded+=x.ded}));return r};
 function lst(rows,k,v,list){const m={};rows.forEach(r=>{const c=(r[k]||'').trim()||'غير محدد';m[c]=(m[c]||0)+N(r[v])});return uniq([...list,...Object.keys(m)]).map(c=>[c,m[c]||0])}
 function allX(bs){const L=lst(bs.flatMap(b=>b.x),'k','m',D.cx);L.push(['مصروف الشقق',sum(bs.flatMap(b=>b.a.flatMap(a=>M(a.e))))],['مصروف الإيجارات اليومية',sum(bs.flatMap(b=>b.y.map(y=>y.e)))]);return L}
-function allY(bs){const L=lst(bs.flatMap(b=>b.y),'k','r',D.cy);L.push(['إيجارات الشقق',sum(bs.flatMap(b=>b.a.flatMap(a=>M(a.p))))],['خصومات التأمين',sum(bs.flatMap(b=>[...b.a,...b.y].map(a=>insOf(a).ded)))]);return L}
+function allY(bs){const L=lst(bs.flatMap(b=>b.y),'k','r',D.cy);L.push(['إيجارات الشقق',sum(bs.flatMap(b=>b.a.flatMap(a=>M(a.p))))],['خصومات التأمين',sum(bs.flatMap(b=>[...b.a,...b.y].map(a=>insOf(a).ded)))],['عربون الشقق',sum(bs.flatMap(b=>b.a.map(a=>N(a.dp))))]);return L}
 let D=null;
 try{D=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('aqarat_v1'))}catch(e){}
 if(!D||!Array.isArray(D.b))D=JSON.parse(JSON.stringify(ORIG));
 D=norm(D);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 save();
-
+ 
 /* ---------- ملفات PDF (تُحفظ في IndexedDB على هذا الجهاز) ---------- */
 const idb=new Promise((ok,no)=>{const r=indexedDB.open('aqarat_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const fx=(m,fn)=>idb.then(db=>new Promise((ok,no)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
@@ -134,70 +145,88 @@ async function viewPdf(o,k){
     const u=URL.createObjectURL(new Blob([bl],{type:'application/pdf'}));
     if(w)w.location.href=u;else{const l=document.createElement('a');l.href=u;l.target='_blank';l.download=o.cf||'contract.pdf';l.click()}}
   catch(e){if(w)w.close();alert('تعذر فتح الملف: '+e.message)}}
-
+ 
 //XL-START
 function buildXl(E){
   const wb=new E.Workbook();wb.creator='عقارات شركة غسان القابضة';
-  const NAVY='FF17324D',ORG='FFC2410C',BLU='FF1456B8',GRN='FF0F6B66',XT='FFFFF1E8',RT='FFE8F1FD',GT='FFE6F4F1',GR='FFF2F5F7',W='FFFFFFFF',RED='FFB42318';
+  const TH={navy:{d:'FF17324D',m:'FFD5DEE8',l:'FFF4F6F9'},green:{d:'FF0F6B66',m:'FFCDE8E3',l:'FFF1F9F7'},orange:{d:'FFC2410C',m:'FFFBD9C3',l:'FFFFF6EF'},blue:{d:'FF1456B8',m:'FFCFE0F8',l:'FFF3F8FE'},purple:{d:'FF6D4AC4',m:'FFDCD3F5',l:'FFF6F3FD'}};
+  const W='FFFFFFFF',INK='FF17324D',RED='FFB42318',GRN='FF0F6B66';
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
-  const th={style:'thin',color:{argb:'FFD5DEE3'}},bd={top:th,bottom:th,left:th,right:th};
-  const used=new Set(),L=i=>String.fromCharCode(64+i),dt=d=>d?new Date(d+'T00:00:00Z'):'';
+  const th={style:'thin',color:{argb:'FFC9D3DB'}},bd={top:th,bottom:th,left:th,right:th};
+  const CEN={horizontal:'center',vertical:'middle',wrapText:true};
+  const FN=o=>Object.assign({name:'Arial',size:11,color:{argb:INK}},o||{});
+  const used=new Set(),dt=d=>d?new Date(d+'T00:00:00Z'):'';
+  const L=i=>{let s='';while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
   const sn=n=>{const b=(n||'عقار').replace(/[:\\\/?*\[\]]/g,' ').trim().slice(0,28);let s=b,i=2;while(used.has(s))s=b+' '+i++;used.add(s);return s};
-  const setup=(ws,w)=>{ws.views=[{rightToLeft:true,showGridLines:false}];w.forEach((x,i)=>{ws.getColumn(i+1).width=x})};
-  const title=(ws,text,span)=>{const c=ws.getCell(1,1);c.value=text;c.font={bold:true,size:16,color:{argb:W}};c.fill=fill(NAVY);c.alignment={vertical:'middle',horizontal:'right'};ws.mergeCells(1,1,1,span);ws.getRow(1).height=30};
-  const lab=(ws,r,text,val,fmt,col)=>{col=col||1;const a=ws.getCell(r,col);a.value=text;a.font={bold:true};a.fill=fill(GR);a.border=bd;const c=ws.getCell(r,col+1);c.value=val;c.numFmt=fmt||'#,##0.00';c.font={bold:true};c.border=bd};
-  function sec(ws,r,name,color,tint,heads,rows,sums){
-    const n=heads.length,h=ws.getCell(r,1);h.value=name;h.font={bold:true,size:13,color:{argb:color}};ws.mergeCells(r,1,r,n);r++;
-    heads.forEach((x,i)=>{const c=ws.getCell(r,i+1);c.value=x;c.font={bold:true,color:{argb:W}};c.fill=fill(color);c.border=bd;c.alignment={horizontal:'center'}});
-    r++;const first=r;
-    rows.forEach(row=>{row.forEach((v,i)=>{const c=ws.getCell(r,i+1);c.value=v;c.border=bd;if(v instanceof Date){c.numFmt='yyyy-mm-dd';c.alignment={horizontal:'center'}}else if(typeof v=='number')c.numFmt='#,##0.00'});r++});
+  const setup=(ws,w)=>{ws.views=[{rightToLeft:true,showGridLines:false,state:'frozen',ySplit:2}];w.forEach((x,i)=>{ws.getColumn(i+1).width=x});ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}};
+  const title=(ws,text,sub,span)=>{
+    ws.mergeCells(1,1,1,span);const c=ws.getCell(1,1);c.value=text;c.font=FN({bold:true,size:18,color:{argb:W}});c.fill=fill(TH.navy.d);c.alignment=CEN;ws.getRow(1).height=34;
+    ws.mergeCells(2,1,2,span);const s=ws.getCell(2,1);s.value=sub;s.font=FN();s.fill=fill(TH.navy.m);s.alignment=CEN;ws.getRow(2).height=22};
+  const kpi=(ws,r,items)=>{items.forEach((it,i)=>{
+    const a=ws.getCell(r,i+1);a.value=it.l;a.font=FN({bold:true,size:10});a.fill=fill(TH.navy.m);a.alignment=CEN;a.border=bd;
+    const c=ws.getCell(r+1,i+1);c.value=it.v;c.numFmt=it.fmt||'#,##0.00';c.font=FN({bold:true,size:13,color:{argb:it.c||INK}});c.fill=fill(W);c.alignment=CEN;c.border=bd});
+    ws.getRow(r).height=22;ws.getRow(r+1).height=28};
+  function sec(ws,r,name,t,heads,rows,sums,ints){
+    sums=sums||[];ints=ints||[];const n=heads.length;
+    if(n>1)ws.mergeCells(r,1,r,n);
+    const bn=ws.getCell(r,1);bn.value=name;bn.font=FN({bold:true,size:13,color:{argb:W}});bn.fill=fill(t.d);bn.alignment=CEN;ws.getRow(r).height=26;r++;
+    heads.forEach((x,i)=>{const c=ws.getCell(r,i+1);c.value=x;c.font=FN({bold:true,color:{argb:t.d}});c.fill=fill(t.m);c.border=bd;c.alignment=CEN});
+    ws.getRow(r).height=24;r++;
+    const first=r;
+    rows.forEach((row,ri)=>{row.forEach((v,i)=>{const c=ws.getCell(r,i+1);c.value=v;c.border=bd;c.alignment=CEN;c.font=FN();c.fill=fill(ri%2?t.l:W);
+      if(v instanceof Date)c.numFmt='yyyy-mm-dd';else if(typeof v=='number')c.numFmt=ints.includes(i)?'0':'#,##0.00'});r++});
     const last=r-1;
-    for(let i=0;i<n;i++){const c=ws.getCell(r,i+1);c.fill=fill(tint);c.font={bold:true};c.border=bd;
+    for(let i=0;i<n;i++){const c=ws.getCell(r,i+1);c.fill=fill(t.m);c.font=FN({bold:true,color:{argb:t.d}});c.border=bd;c.alignment=CEN;
       if(i==0)c.value='الإجمالي';
-      if(sums.includes(i)){c.value={formula:rows.length?`SUM(${L(i+1)}${first}:${L(i+1)}${last})`:'0',result:rows.reduce((s,x)=>s+N(x[i]),0)};c.numFmt='#,##0.00'}}
+      if(sums.includes(i)){c.value={formula:rows.length?`SUM(${L(i+1)}${first}:${L(i+1)}${last})`:'0',result:rows.reduce((s,x)=>s+N(x[i]),0)};c.numFmt=ints.includes(i)?'0':'#,##0.00'}}
+    ws.getRow(r).height=24;
     return{first,total:r,next:r+2}}
-  const home=wb.addWorksheet(sn('الرئيسية'),{properties:{tabColor:{argb:NAVY}}});
+  const home=wb.addWorksheet(sn('الرئيسية'),{properties:{tabColor:{argb:TH.navy.d}}});
   const names=D.b.map(b=>sn(b.n));
   const T=D.b.map(tot),S=D.b.map(ls),IB=D.b.map(b=>insT([b]));
+  const today=iso(new Date());
   D.b.forEach((b,bi)=>{
     const ws=wb.addWorksheet(names[bi],{properties:{tabColor:{argb:T[bi].net<0?RED:GRN}}});
-    setup(ws,[22,24,14,16,14,12,14,12,16,14,14,14,16,14,24,12]);title(ws,`${b.n} — عقد رقم ${b.c||''}`,16);
+    setup(ws,[18,18,18,20,18,16,16,16,16,16,16,16,16]);
+    title(ws,b.n,`عقد رقم ${b.c||'—'}   |   تاريخ التقرير ${today}`,13);
     const nm=(a,i)=>a.n||'شقة '+(i+1);
-    let r=8;
-    const ar=b.a.map((a,i)=>{const l=lease(a),x=insOf(a);return[nm(a,i),a.t||'',dt(a.s),dur(a),l?dt(l.end):'',l?l.days:'',a.r==null?'':N(a.r),N(a.dp),sum(M(a.p)),sum(M(a.e)),aNet(a),x.m,x.m?INSL[x.st]:'',x.ded,(a.ins&&a.ins.dn)||'',a.cl?'مقفلة':'مفتوحة']});
-    const s1=sec(ws,r,'الشقق والعقود',GRN,GT,['الشقة','ملاحظة','بداية الإيجار','المدة','نهاية الإيجار','الأيام المتبقية','قيمة الإيجار','العربون','إجمالي الدفعات','مصروف الشقة','الصافي','التأمين','حالة التأمين','خصم التأمين','ملاحظة الخصم','حالة الشقة'],ar,[7,8,9,10,11,13]);
-    ar.forEach((x,i)=>{const q=s1.first+i;ws.getCell(q,11).value={formula:`H${q}+I${q}-J${q}+N${q}`,result:x[10]};
-      ws.getCell(q,6).numFmt='0';
-      if(x[5]!=='')ws.getCell(q,6).value={formula:`E${q}-TODAY()`,result:x[5]}});
-    r=s1.next;
-    const pay=sec(ws,r,'دفعات إيجار الشقق',GRN,GT,['الشقة','التاريخ','المبلغ'],b.a.flatMap((a,i)=>a.p.map(p=>[nm(a,i),dt(p.d),N(p.m)])),[2]);r=pay.next;
-    const ae=sec(ws,r,'مصاريف الشقق',ORG,XT,['الشقة','التاريخ','المبلغ','ملاحظة'],b.a.flatMap((a,i)=>a.e.map(p=>[nm(a,i),dt(p.d),N(p.m),p.t||''])),[2]);r=ae.next;
-    const bx=sec(ws,r,'مصاريف العمارة',ORG,XT,['التاريخ','المبلغ','التصنيف','ملاحظة'],b.x.map(x=>[dt(x.d),N(x.m),x.k||'غير محدد',x.t||'']),[1]);r=bx.next;
-    const dr=sec(ws,r,'إيجارات يومية',BLU,RT,['التاريخ','التصنيف','الإيجار','المصروف','العربون','التأمين','الصافي','حالة التأمين','خصم التأمين','ملاحظة الخصم'],b.y.map(y=>{const x=insOf(y);return[dt(y.d),y.k||'غير محدد',N(y.r),N(y.e),N(y.dp),x.m,N(y.r)-N(y.e)+x.ded,x.m?INSL[x.st]:'',x.ded,(y.ins&&y.ins.dn)||'']}),[2,3,4,5,6,8]);
-    b.y.forEach((y,i)=>{const q=dr.first+i;ws.getCell(q,7).value={formula:`C${q}-D${q}+I${q}`,result:N(y.r)-N(y.e)+insOf(y).ded}});r=dr.next;
-    const cx=sec(ws,r,'المصروف حسب التصنيف',ORG,XT,['التصنيف','المبلغ'],lst(b.x,'k','m',D.cx),[1]);r=cx.next;
-    sec(ws,r,'الإيجارات اليومية حسب التصنيف',BLU,RT,['التصنيف','المبلغ'],lst(b.y,'k','r',D.cy),[1]);
-    lab(ws,3,'إجمالي الدخل',{formula:`C${pay.total}+C${dr.total}+N${s1.total}+I${dr.total}`,result:T[bi].inc});
-    lab(ws,4,'إجمالي الصرف',{formula:`C${ae.total}+B${bx.total}+D${dr.total}`,result:T[bi].exp});
-    lab(ws,5,'صافي الربح',{formula:'B3-B4',result:T[bi].net});
-    ws.getCell(5,2).font={bold:true,color:{argb:T[bi].net<0?RED:GRN}};
-    lab(ws,3,'شقق مؤجرة',S[bi].act,'0',5);lab(ws,4,'عقود منتهية',S[bi].exp,'0',5);
-    lab(ws,5,'أقرب انتهاء (يوم)',S[bi].nxt?S[bi].nxt.l.days:'—','0',5);
-    lab(ws,6,'تأمينات محتجزة (منفصلة)',IB[bi].held);lab(ws,6,'مسترد',IB[bi].ref,null,5);
+    let r=6;
+    const t1=sec(ws,r,'المستأجرون',TH.green,['رقم الوحدة','الشقة','الحالة','اسم المستأجر','الهوية','تاريخ الميلاد','الجوال','رقم العقد','ملاحظة'],
+      b.a.map((a,i)=>[a.un||'',nm(a,i),a.cl?'مقفلة':'مؤجرة',a.tn||'',a.tid||'',dt(a.tb),a.tp||'',a.tc||'',a.t||'']));r=t1.next;
+    const t2=sec(ws,r,'العقود والدفعات',TH.green,['الشقة','بداية الإيجار','المدة','نهاية الإيجار','الأيام المتبقية','قيمة الإيجار','عدد الدفعات','المدفوعة','المتبقية','العربون','إجمالي المدفوع','مصروف الشقة','الصافي'],
+      b.a.map((a,i)=>{const l=lease(a),np=Math.trunc(N(a.np)),pd=a.p.filter(p=>N(p.m)>0).length;
+        return[nm(a,i),dt(a.s),dur(a),l?dt(l.end):'',l?l.days:'',a.r==null?'':N(a.r),np||'',pd,np?Math.max(np-pd,0):'',N(a.dp),sum(M(a.p)),sum(M(a.e)),aNet(a)]}),
+      [5,9,10,11,12],[4,6,7,8]);r=t2.next;
+    const t3=sec(ws,r,'تأمين الشقق',TH.purple,['الشقة','مبلغ التأمين','الحالة','خصم التأمين','المسترد','ملاحظة الخصم'],
+      b.a.map((a,i)=>[a,i]).filter(x=>insOf(x[0]).m>0).map(x=>{const a=x[0],v=insOf(a);return[nm(a,x[1]),v.m,INSL[v.st],v.ded,v.ref,(a.ins&&a.ins.dn)||'']}),[1,3,4]);r=t3.next;
+    const pay=sec(ws,r,'دفعات إيجار الشقق',TH.green,['الشقة','التاريخ','المبلغ'],b.a.flatMap((a,i)=>a.p.map(p=>[nm(a,i),dt(p.d),N(p.m)])),[2]);r=pay.next;
+    const ae=sec(ws,r,'مصاريف الشقق',TH.orange,['الشقة','التاريخ','المبلغ','ملاحظة'],b.a.flatMap((a,i)=>a.e.map(p=>[nm(a,i),dt(p.d),N(p.m),p.t||''])),[2]);r=ae.next;
+    const bx=sec(ws,r,'مصاريف العمارة',TH.orange,['التاريخ','المبلغ','التصنيف','ملاحظة'],b.x.map(x=>[dt(x.d),N(x.m),x.k||'غير محدد',x.t||'']),[1]);r=bx.next;
+    const dr=sec(ws,r,'الإيجارات اليومية',TH.blue,['التاريخ','التصنيف','الإيجار','المصروف','العربون','التأمين','حالة التأمين','خصم التأمين','المسترد','الصافي'],
+      b.y.map(y=>{const x=insOf(y);return[dt(y.d),y.k||'غير محدد',N(y.r),N(y.e),N(y.dp),x.m,x.m?INSL[x.st]:'',x.ded,x.ref,N(y.r)-N(y.e)+x.ded]}),[2,3,4,5,7,8,9]);
+    b.y.forEach((y,i)=>{const q=dr.first+i;ws.getCell(q,10).value={formula:`C${q}-D${q}+H${q}`,result:N(y.r)-N(y.e)+insOf(y).ded}});r=dr.next;
+    const cx=sec(ws,r,'المصروف حسب التصنيف',TH.orange,['التصنيف','المبلغ'],lst(b.x,'k','m',D.cx).filter(x=>x[1]),[1]);r=cx.next;
+    sec(ws,r,'الإيجارات اليومية حسب التصنيف',TH.blue,['التصنيف','المبلغ'],lst(b.y,'k','r',D.cy).filter(x=>x[1]),[1]);
+    kpi(ws,3,[
+      {l:'إجمالي الدخل',v:{formula:`K${t2.total}+J${t2.total}+D${t3.total}+C${dr.total}+H${dr.total}`,result:T[bi].inc}},
+      {l:'إجمالي الصرف',v:{formula:`L${t2.total}+B${bx.total}+D${dr.total}`,result:T[bi].exp}},
+      {l:'صافي الربح',v:{formula:'A4-B4',result:T[bi].net},c:T[bi].net<0?RED:GRN},
+      {l:'عدد الشقق',v:S[bi].tot,fmt:'0'},{l:'مؤجرة',v:S[bi].act,fmt:'0'},{l:'فاضية',v:S[bi].vac,fmt:'0'},
+      {l:'تأمينات محتجزة',v:IB[bi].held},{l:'مسترد',v:IB[bi].ref}]);
   });
-  setup(home,[28,22,14,18,18,18,18]);title(home,'عقارات شركة غسان القابضة',7);
-  const hb=sec(home,8,'العمارات',NAVY,GR,['العمارة','العقد','شقق مؤجرة','الدخل','الصرف','الصافي','تأمين محتجز'],D.b.map((b,i)=>[b.n,b.c||'',S[i].act,T[i].inc,T[i].exp,T[i].net,IB[i].held]),[2,3,4,6]);
-  D.b.forEach((b,i)=>{const q=hb.first+i,s=`'${names[i]}'!`;
-    home.getCell(q,3).numFmt='0';
-    home.getCell(q,4).value={formula:s+'B3',result:T[i].inc};home.getCell(q,5).value={formula:s+'B4',result:T[i].exp};home.getCell(q,6).value={formula:s+'B5',result:T[i].net};
-    home.getCell(q,6).font={color:{argb:T[i].net<0?RED:GRN},bold:true}});
+  setup(home,[26,18,14,14,14,18,18,18,18]);title(home,'عقارات شركة غسان القابضة',`تقرير شامل بتاريخ ${today}`,9);
+  const hb=sec(home,6,'العمارات',TH.navy,['العمارة','رقم العقد','الشقق','مؤجرة','فاضية','الدخل','الصرف','الصافي','تأمين محتجز'],
+    D.b.map((b,i)=>[b.n,b.c||'',S[i].tot,S[i].act,S[i].vac,T[i].inc,T[i].exp,T[i].net,IB[i].held]),[2,3,4,5,6,7,8],[2,3,4]);
+  D.b.forEach((b,i)=>{const q=hb.first+i,s=`'${names[i].replace(/'/g,"''")}'!`;
+    home.getCell(q,6).value={formula:s+'A4',result:T[i].inc};home.getCell(q,7).value={formula:s+'B4',result:T[i].exp};home.getCell(q,8).value={formula:s+'C4',result:T[i].net};
+    home.getCell(q,8).font=FN({bold:true,color:{argb:T[i].net<0?RED:GRN}})});
   const GI=sum(T.map(t=>t.inc)),GE=sum(T.map(t=>t.exp)),IA=insT(D.b);
-  home.getCell(hb.total,3).numFmt='0';
-  home.getCell(hb.total,6).value={formula:`D${hb.total}-E${hb.total}`,result:GI-GE};home.getCell(hb.total,6).numFmt='#,##0.00';
-  lab(home,3,'إجمالي الدخل',{formula:`D${hb.total}`,result:GI});lab(home,4,'إجمالي الصرف',{formula:`E${hb.total}`,result:GE});lab(home,5,'صافي ربح كل العقارات',{formula:`F${hb.total}`,result:GI-GE});
-  lab(home,6,'تأمينات محتجزة (منفصلة)',IA.held);lab(home,6,'مسترد / خصومات',IA.ref+IA.ded,null,4);
-  const hx=sec(home,hb.next,'مصاريف كل العمارات حسب التصنيف',ORG,XT,['التصنيف','المبلغ'],allX(D.b),[1]);
-  sec(home,hx.next,'الإيجارات اليومية لكل العمارات حسب التصنيف',BLU,RT,['التصنيف','المبلغ'],allY(D.b),[1]);
+  kpi(home,3,[
+    {l:'إجمالي الدخل',v:{formula:`F${hb.total}`,result:GI}},{l:'إجمالي الصرف',v:{formula:`G${hb.total}`,result:GE}},
+    {l:'صافي ربح كل العقارات',v:{formula:`H${hb.total}`,result:GI-GE},c:GI-GE<0?RED:GRN},
+    {l:'تأمينات محتجزة',v:IA.held},{l:'مسترد',v:IA.ref},{l:'خصومات التأمين (ضمن الأرباح)',v:IA.ded}]);
+  const hx=sec(home,hb.next,'مصاريف كل العمارات حسب التصنيف',TH.orange,['التصنيف','المبلغ'],allX(D.b).filter(x=>x[1]),[1]);
+  sec(home,hx.next,'الإيجارات والإيرادات لكل العمارات حسب التصنيف',TH.blue,['التصنيف','المبلغ'],allY(D.b).filter(x=>x[1]),[1]);
   return wb}
 //XL-END
 async function exportXlsx(){
@@ -205,7 +234,7 @@ async function exportXlsx(){
   try{const buf=await buildXl(ExcelJS).xlsx.writeBuffer();const l=document.createElement('a');
     l.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));l.download='aqarat-'+new Date().toISOString().slice(0,10)+'.xlsx';l.click()}
   catch(e){alert('تعذر إنشاء ملف Excel: '+e.message)}}
-
+ 
 /* ---------- الواجهة ---------- */
 const I=(p,v,t)=>`<input data-p="${p}" value="${esc(v)}"${t=='n'?' class="n" inputmode="decimal"':t=='d'?' type="date"':''}>`;
 const nbox=(l,t,s)=>`<div class="box"><small>${l}</small><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
@@ -221,7 +250,7 @@ function ctbl(t,c,rows){return `<div><h2 class="${c=='sx'?'hx':'hr'}">${t}</h2><
 function home(){
   let T={inc:0,exp:0,net:0};D.b.forEach(b=>{const t=tot(b);T.inc+=t.inc;T.exp+=t.exp;T.net+=t.net});
   const H=insT(D.b);
-  const cards=D.b.map((b,i)=>{const t=tot(b),s=ls(b),x=insT([b]);return `<a class="bc ${t.net<0?'l':''}" href="#b${i}"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small><dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>شقق مؤجرة</dt><dd>${s.act}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></a>`}).join('');
+  const cards=D.b.map((b,i)=>{const t=tot(b),s=ls(b),x=insT([b]);return `<div class="bc ${t.net<0?'l':''}" data-href="#b${i}" role="link"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small>${mapUrl(b.map)?`<br><a class="ml" href="${esc(mapUrl(b.map))}" target="_blank" rel="noopener">📍 الموقع على الخريطة</a>`:''}<dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>عدد الشقق</dt><dd>${s.tot}</dd><dt>مؤجرة</dt><dd>${s.act}</dd><dt>فاضية</dt><dd>${s.vac}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></div>`}).join('');
   return `<h1>عقارات شركة غسان القابضة</h1><div class="grid" style="margin-top:0">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b))}</div>`+foot()}
 function insBlock(o,k,i,P){const n=o.ins,st=n.st||'held',d=`data-k="${k}" data-i="${i}"`;
   let h=`<h4 class="v">التأمين ${n.on?`<button class="x" data-act="insOff" ${d}>إزالة</button>`:`<button data-act="insOn" ${d}>+ تأمين</button>`}</h4>`;
@@ -233,36 +262,40 @@ function insBlock(o,k,i,P){const n=o.ins,st=n.st||'held',d=`data-k="${k}" data-i
     h+=`<div class="ib2"><button data-act="insU" ${d}>تراجع (إعادة كمحتجز)</button></div>`}
   return h}
 function apt(bi,i){const a=D.b[bi].a[i],P=`b.${bi}.a.${i}`;
-  if(a.cl&&!EXP.has(a.id)){const x=insOf(a);return `<div class="ac cl row"><b>🔒 ${esc(a.n||'شقة '+(i+1))}</b><span class="mt">${esc(a.t)}</span><span class="${cl(aNet(a))}">${f(aNet(a))}</span>${a.ins.on?`<span class="stb st-${x.st}">${INSL[x.st]} ${f(x.m)}</span>`:''}<span class="fi"><button class="ib" data-act="exA" data-i="${i}" title="توسيع">⤢</button><button class="ib" data-act="opA" data-i="${i}" title="إعادة فتح">🔓</button></span></div>`}
+  if(a.cl&&!EXP.has(a.id)){const x=insOf(a);return `<div class="ac cl row"><b>🔒 ${esc(a.n||'شقة '+(i+1))}${a.un?' · وحدة '+esc(a.un):''}</b><span class="mt">${esc(a.tn||a.t)}</span><span class="${cl(aNet(a))}">${f(aNet(a))}</span>${a.ins.on?`<span class="stb st-${x.st}">${INSL[x.st]} ${f(x.m)}</span>`:''}<span class="fi"><button class="ib" data-act="exA" data-i="${i}" title="توسيع">⤢</button><button class="ib" data-act="opA" data-i="${i}" title="إعادة فتح">🔓</button></span></div>`}
   const pr=a.p.map((x,j)=>`<div class="pl">${I(`${P}.p.${j}.d`,x.d,'d')}${I(`${P}.p.${j}.m`,x.m,'n')}<button class="x" data-act="delP" data-i="${i}" data-j="${j}">×</button></div>`).join('');
   const er=a.e.map((x,j)=>`<div class="pe"><div class="pl">${I(`${P}.e.${j}.d`,x.d,'d')}${I(`${P}.e.${j}.m`,x.m,'n')}<button class="x" data-act="delE" data-i="${i}" data-j="${j}">×</button></div><input data-p="${P}.e.${j}.t" value="${esc(x.t)}" placeholder="ملاحظة المصروف"></div>`).join('');
   return `<div class="ac${a.cl?' cl':''}"><div class="ft"><input data-p="${P}.n" value="${esc(a.n)}" placeholder="شقة ${i+1}" style="font-weight:700;flex:1;min-width:90px">${fic('a',i,a)}${a.cl?`<button data-act="exA" data-i="${i}">طيّ ▲</button><button data-act="opA" data-i="${i}">🔓 إعادة فتح</button>`:`<button data-act="clA" data-i="${i}">🔒 إقفال المستأجر</button>`}<button class="x" data-act="delA" data-i="${i}">حذف</button></div>
+  <h4 style="color:var(--acc)">بيانات المستأجر</h4>
+  <div class="r"><div><label>رقم الوحدة</label>${I(P+'.un',a.un)}</div><div><label>رقم العقد</label>${I(P+'.tc',a.tc)}</div><div style="grid-column:1/-1"><label>اسم المستأجر</label>${I(P+'.tn',a.tn)}</div><div><label>الهوية</label>${I(P+'.tid',a.tid)}</div><div><label>تاريخ الميلاد</label>${I(P+'.tb',a.tb,'d')}</div><div><label>الجوال</label>${I(P+'.tp',a.tp)}</div><div><label>عدد دفعات الإيجار</label>${I(P+'.np',a.np,'n')}</div></div>
   <div class="r"><div style="grid-column:1/-1"><label>بداية الإيجار</label>${I(P+'.s',a.s,'d')}</div></div>
   <div class="r r3"><div><label>مدة: سنة</label>${I(P+'.yr',a.yr,'n')}</div><div><label>شهر</label>${I(P+'.mo',a.mo,'n')}</div><div><label>يوم</label>${I(P+'.dy',a.dy,'n')}</div></div>
-  <div class="r"><div style="grid-column:1/-1"><label>ملاحظة / المستأجر</label>${I(P+'.t',a.t)}</div><div><label>قيمة الإيجار</label>${I(P+'.r',a.r,'n')}</div><div><label>العربون</label>${I(P+'.dp',a.dp,'n')}</div></div><div class="lz" id="al${i}"></div>
-  <h4 class="g">دفعات الإيجار <button data-act="addP" data-i="${i}">+ دفعة</button></h4>${pr}
+  <div class="r"><div style="grid-column:1/-1"><label>ملاحظة</label>${I(P+'.t',a.t)}</div><div><label>قيمة الإيجار</label>${I(P+'.r',a.r,'n')}</div><div><label>العربون</label>${I(P+'.dp',a.dp,'n')}</div></div><div class="lz" id="al${i}"></div>
+  <h4 class="g">دفعات الإيجار <button data-act="addP" data-i="${i}">+ دفعة</button></h4><div class="lz" id="pc${i}"></div>${pr}
   <h4 class="o">مصروف الشقة <button data-act="addE" data-i="${i}">+ مصروف</button></h4>${er}
   ${insBlock(a,'a',i,P)}
   <div class="net"><span>صافي الشقة</span><span id="an${i}"></span></div></div>`}
 function bpage(bi){const b=D.b[bi],P=`b.${bi}`;
-  return `<div class="hdl"><input class="ti" data-p="${P}.n" value="${esc(b.n)}">${fic('c',0,b)}<span>— عقد رقم</span><input class="ct" data-p="${P}.c" value="${esc(b.c)}"></div>
+  return `<div class="hdl"><input class="ti" data-p="${P}.n" value="${esc(b.n)}">${fic('c',0,b)}</div>
+  <div class="meta"><div><label>رقم العقد (قابل للتعديل)</label>${I(P+'.c',b.c)}</div><div><label>عدد الشقق في العمارة</label>${I(P+'.units',b.units,'n')}</div><div class="wide"><label>رابط الموقع (Google Maps)</label>${I(P+'.map',b.map)}</div></div>
   <div class="tot" id="sum" style="margin-top:14px"></div>
-  <h2 class="hp"><button data-act="addAp">+ شقة</button> الشقق</h2><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div>
-  <h2 class="hx">مصاريف العمارة <button data-act="addX">+ سطر</button></h2>
+  <div class="jb"><button data-act="go" data-t="secA">🏢 الشقق</button><button data-act="go" data-t="secY">🛏️ الإيجارات اليومية</button><button data-act="go" data-t="secX">💸 مصاريف العمارة</button><button class="pl2" data-act="addY">+ إيجار يومي</button><button data-act="addX">+ مصروف</button><button data-act="addAp">+ شقة</button><button data-act="go" data-t="top">⬆</button></div>
+  <h2 class="hp" id="secA"><button data-act="addAp">+ شقة</button> الشقق</h2><div class="ap">${[...b.a.keys()].sort((x,y)=>(b.a[x].cl?1:0)-(b.a[y].cl?1:0)).map(i=>apt(bi,i)).join('')||'<p>لا توجد شقق مسجلة. أضف شقة إذا كانت العمارة بها إيجارات شقق.</p>'}</div>
+  <h2 class="hx" id="secX">مصاريف العمارة <button data-act="addX">+ سطر</button></h2>
   <div class="tw sx"><table><tr><th>التاريخ</th><th>المبلغ</th><th>التصنيف</th><th>ملاحظة</th><th></th></tr>${b.x.map((x,i)=>`<tr><td>${I(`${P}.x.${i}.d`,x.d,'d')}</td><td>${I(`${P}.x.${i}.m`,x.m,'n')}</td><td><input list="dx" data-cat="cx" data-p="${P}.x.${i}.k" value="${esc(x.k)}"></td><td>${I(`${P}.x.${i}.t`,x.t)}</td><td><button class="x" data-act="delX" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
   <div class="cs x" id="cx"></div>
-  <h2 class="hr">إيجارات يومية <button data-act="addY">+ سطر</button></h2>
+  <h2 class="hr" id="secY">إيجارات يومية <button data-act="addY">+ سطر</button></h2>
   <div class="tw sr"><table><tr><th>التاريخ</th><th>التصنيف</th><th>الإيجار</th><th>المصروف</th><th>العربون</th><th>التأمين</th><th>الصافي</th><th></th></tr>${b.y.map((y,i)=>`<tr><td>${I(`${P}.y.${i}.d`,y.d,'d')}</td><td><input list="dy" data-cat="cy" data-p="${P}.y.${i}.k" value="${esc(y.k)}"></td>${['r','e','dp'].map(k=>`<td>${I(`${P}.y.${i}.${k}`,y[k],'n')}</td>`).join('')}<td class="yc"><div class="ac yi">${insBlock(y,'y',i,`${P}.y.${i}`)}</div></td><td class="s" id="yn${i}"></td><td><button class="x" data-act="delY" data-i="${i}">×</button></td></tr>`).join('')}</table></div>
   <div class="cs r" id="cy"></div>`+foot()+`<div style="margin-top:14px"><button class="x" data-act="delB">حذف هذا العقار</button></div>`}
 function calc(){const m=/^#b(\d+)$/.exec(location.hash);if(!m)return;const b=D.b[+m[1]];if(!b)return;const t=tot(b),$=id=>document.getElementById(id);
-  const s=ls(b);$('sum').innerHTML=box('إجمالي الدخل',t.inc)+box('إجمالي الصرف',t.exp)+box('صافي الربح',t.net,cl(t.net))+nbox('شقق مؤجرة',s.act,[s.exp?s.exp+' عقد منتهي':'',s.cls?s.cls+' مقفلة':''].filter(Boolean).join(' · '))+nbox('أقرب انتهاء إيجار',s.nxt?s.nxt.l.days+' يوم':'—',s.nxt?(s.nxt.a.n||'شقة '+(b.a.indexOf(s.nxt.a)+1))+' · '+s.nxt.l.end:'')+ibox(insT([b]));
+  const s=ls(b);$('sum').innerHTML=box('إجمالي الدخل',t.inc)+box('إجمالي الصرف',t.exp)+box('صافي الربح',t.net,cl(t.net))+nbox('الشقق',s.tot,`مؤجرة ${s.act} · فاضية ${s.vac}`+(s.exp?` · ${s.exp} عقد منتهي`:''))+nbox('أقرب انتهاء إيجار',s.nxt?s.nxt.l.days+' يوم':'—',s.nxt?(s.nxt.a.n||'شقة '+(b.a.indexOf(s.nxt.a)+1))+' · '+s.nxt.l.end:'')+ibox(insT([b]));
   b.a.forEach((a,i)=>{if(!$('an'+i))return;const n=aNet(a),l=lease(a),e=$('al'+i),d=dur(a);$('an'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`;
     e.className='lz'+(l?(l.days<0?' e':l.days<=30?' w':''):'');
     e.innerHTML=l?(l.days<0?`انتهى الإيجار في ${l.end} (منذ ${-l.days} يوم)`:`ينتهي في ${l.end} · متبقي <b>${l.days}</b> يوم`)+(d?` · المدة: ${d}`:''):'أدخل بداية الإيجار ومدته (سنة / شهر / يوم) لمعرفة الأيام المتبقية';
-    const ir=$('ira'+i);if(ir)ir.textContent=f(insOf(a).ref)});
+    const ir=$('ira'+i);if(ir)ir.textContent=f(insOf(a).ref);const pcE=$('pc'+i);if(pcE){const np=Math.trunc(N(a.np)),pd=a.p.filter(p=>N(p.m)>0).length,pm=sum(M(a.p));pcE.innerHTML=(np?`الدفعات: مدفوعة <b>${pd}</b> · متبقية <b>${Math.max(np-pd,0)}</b> من ${np}`:`الدفعات المدفوعة: <b>${pd}</b> (حدد عدد الدفعات لمعرفة المتبقي)`)+(N(a.r)>0?` · مدفوع ${f(pm)} · متبقي ${f(Math.max(N(a.r)-pm,0))}`:'')}});
   b.y.forEach((y,i)=>{const n=N(y.r)-N(y.e)+insOf(y).ded;$('yn'+i).innerHTML=`<span class="${cl(n)}">${f(n)}</span>`;const iy=$('iry'+i);if(iy)iy.textContent=f(insOf(y).ref)});
   $('cx').innerHTML=chips(lst(b.x,'k','m',D.cx));
-  $('cy').innerHTML=chips(lst(b.y,'k','r',D.cy))+`<span>إيجارات الشقق <b>${f(sum(b.a.flatMap(a=>M(a.p))))}</b></span><span>خصومات التأمين <b>${f(sum([...b.a,...b.y].map(a=>insOf(a).ded)))}</b></span>`;
+  $('cy').innerHTML=chips(lst(b.y,'k','r',D.cy))+`<span>إيجارات الشقق <b>${f(sum(b.a.flatMap(a=>M(a.p))))}</b></span><span>خصومات التأمين <b>${f(sum([...b.a,...b.y].map(a=>insOf(a).ded)))}</b></span><span>عربون الشقق <b>${f(sum(b.a.map(a=>N(a.dp))))}</b></span>`;
   const dl=(id,l)=>{let e=document.getElementById(id);if(!e){e=document.createElement('datalist');e.id=id;document.body.appendChild(e)}e.innerHTML=l.map(c=>`<option value="${esc(c)}">`).join('')};
   dl('dx',D.cx);dl('dy',D.cy)}
 function route(k){const y=window.scrollY,h=(location.hash||'#h').slice(1),m=/^b(\d+)$/.exec(h);let v=h;
@@ -280,10 +313,12 @@ pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
   const m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null;if(!b)return;
   const o=upT.t=='c'?b:b.a[upT.i];if(!o)return;
   try{await fput(fkey(upT.t,o),fl);o.cf=fl.name;save();route(1)}catch(e){alert('تعذر حفظ الملف: '+e.message)}};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
+document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
   if(a=='xl'){exportXlsx();return}
-  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
+  if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
   if(!b)return;
+  if(a=='go'){if(t.dataset.t=='top')window.scrollTo({top:0,behavior:'smooth'});else{const el=document.getElementById(t.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  const fromJb=!!t.closest('.jb');
   const ft=t.dataset.t,o=ft=='c'?b:b.a[i],q=t.dataset.k=='y'?b.y[i]:b.a[i];
   if(a=='upl'){upT={t:ft,i};pf.click();return}
   if(a=='vw'){viewPdf(o,fkey(ft,o));return}
@@ -299,16 +334,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
   else if(a=='opA'){b.a[i].cl=false}
   else if(a=='exA'){const id=b.a[i].id;EXP.has(id)?EXP.delete(id):EXP.add(id)}
   else if(a=='insOn'){q.ins.on=true}
-  else if(a=='insOff'){if(N(q.ins.m)>0&&!confirm('إزالة التأمين؟'))return;q.ins=newIns()}
+  else if(a=='insOff'){if(!confirm('إزالة التأمين وكل بياناته؟'))return;q.ins=newIns()}
   else if(a=='insR'){Object.assign(q.ins,{st:'ref',ded:null,dn:'',d:iso(new Date())})}
   else if(a=='insD'){Object.assign(q.ins,{st:'ded',d:iso(new Date())})}
-  else if(a=='insU'){Object.assign(q.ins,{st:'held',ded:null,dn:'',d:''})}
-  else if(a=='addX')b.x.push({d:'',m:null,k:'',t:''});
+  else if(a=='insU'){if(!confirm('إعادة التأمين إلى محتجز وحذف بيانات الاسترداد والخصم؟'))return;Object.assign(q.ins,{st:'held',ded:null,dn:'',d:''})}
+  else if(a=='addX')b.x.unshift({d:'',m:null,k:'',t:''});
   else if(a=='delX'){if(!ok())return;b.x.splice(i,1)}
-  else if(a=='addY')b.y.push({d:'',k:'',r:null,e:null,dp:null,ins:newIns()});
+  else if(a=='addY')b.y.unshift({d:'',k:'',r:null,e:null,dp:null,ins:newIns()});
   else if(a=='delY'){if(!ok())return;b.y.splice(i,1)}
-  save();route(1)});
+  save();route(1);
+  if(fromJb&&(a=='addY'||a=='addX'||a=='addAp')){const el=document.getElementById(a=='addY'?'secY':a=='addX'?'secX':'secA');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
 route();
 </script>
 </body>
 </html>
+ 
+Claude finished the response
