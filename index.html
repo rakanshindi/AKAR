@@ -136,10 +136,10 @@ nav button{white-space:nowrap}
 <h2>عقارات شركة غسان القابضة</h2>
 <div id="lgl">جاري التحميل…</div>
 <div id="lgf" hidden>
-<div class="tabs"><button type="button" id="t1" class="on">دخول بالرمز</button><button type="button" id="t2">المدير</button><button type="button" id="t3">تسجيل جديد</button></div>
-<div id="p1"><label>رمز الدخول</label><input id="lc" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:3px"></div>
+<div class="tabs"><button type="button" id="t1" class="on">دخول بالرقم السري</button><button type="button" id="t2">المدير</button><button type="button" id="t3">تسجيل جديد</button></div>
+<div id="p1"><label>الرقم السري</label><input id="lc" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:3px"></div>
 <div id="p2" hidden><label>الإيميل</label><input id="le" type="email" autocomplete="username" style="direction:ltr;text-align:left"><label>كلمة المرور</label><input id="lp" type="password" autocomplete="current-password" style="direction:ltr;text-align:left"></div>
-<div id="p3" hidden><label>الاسم</label><input id="rn" autocomplete="off"><label>رقم الجوال</label><input id="rp" type="tel" inputmode="numeric" autocomplete="off" style="direction:ltr;text-align:left"><label>الرقم السري (أحرف إنجليزية وأرقام، من 6 إلى 20)</label><input id="rc" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:3px"></div>
+<div id="p3" hidden><label>الاسم</label><input id="rn" autocomplete="off"><label>رقم الجوال</label><input id="rp" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" autocomplete="off" style="direction:ltr;text-align:left"><label>الرقم السري (أحرف إنجليزية وأرقام، من 6 إلى 20)</label><input id="rc" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:3px"></div>
 <button type="button" class="p" id="lb">دخول</button>
 <div id="lm"></div>
 </div>
@@ -309,7 +309,7 @@ const I=(p,v,t)=>`<input data-p="${p}" value="${esc(v)}"${t=='n'?' class="n" inp
 const nbox=(l,t,s)=>`<div class="box"><small>${l}</small><b>${t}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
 const box=(l,v,c)=>`<div class="box"><small>${l}</small><b class="${c||''}">${f(v)}</b></div>`;
 const ibox=(x,id)=>`<div class="box ins"${id?` id="${id}"`:''}><small>تأمينات محتجزة (منفصلة)</small><b>${f(x.held)}</b><small>مسترد ${f(x.ref)} · خصومات ${f(x.ded)} (تُضاف للأرباح)</small></div>`;
-function nav(h){document.getElementById('nav').innerHTML=`<a href="#h" class="${h=='h'?'on':''}">الرئيسية</a>`+D.b.map((b,i)=>`<a href="#b${i}" class="${h=='b'+i?'on':''}">${esc(b.n)}</a>`).join('')+(canM()?`<a href="#staff" id="navstaff" class="${h=='staff'?'on':''}">👥 الموظفون${(window.PEND||[]).length?' ('+(window.PEND||[]).length+')':''}</a>`:'')+`<span class="who">👤 ${esc(WHO)} · ${ROLE=='admin'?'المدير الرئيسي':ROLE=='manager'?'مدير':'عرض فقط'}</span>`+(isV()?'':`<button class="xb" data-act="xl">تنزيل Excel</button>`)+`<button data-act="out">خروج</button>`}
+function nav(h){document.getElementById('nav').innerHTML=`<a href="#h" class="${h=='h'?'on':''}">الرئيسية</a>`+D.b.map((b,i)=>`<a href="#b${i}" class="${h=='b'+i?'on':''}">${esc(b.n)}</a>`).join('')+(canM()?`<a href="#staff" id="navstaff" class="${h=='staff'?'on':''}">👥 الموظفون${(window.PEND||[]).length?' ('+(window.PEND||[]).length+')':''}</a>`:'')+`<span class="who">👤 ${esc(WHO)} · ${ROLE=='admin'?'المدير الرئيسي':ROLE=='manager'?'مدير':'عرض فقط'}</span>`+(isV()?'':`<button class="xb" data-act="xl">تنزيل Excel</button>`)+(ROLE=='admin'?'':`<button data-act="me">⚙️ حسابي</button>`)+`<button data-act="out">خروج</button>`}
 const foot=()=>`<div class="foot"><button data-act="xl" class="p">تنزيل Excel</button><p>الحفظ تلقائي في السحابة ويظهر على كل الأجهزة. ملفات PDF للعقود تبقى على هذا الجهاز فقط ولا تدخل في Excel.</p></div>`;
 const chips=l=>l.map(e=>`<span class="${e[1]?'':'z'}">${esc(e[0])} <b>${f(e[1])}</b></span>`).join('');
 function fic(t,i,o){return o.cf
@@ -392,7 +392,7 @@ const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>CH[x%CH.length]).join('');
 const ROL={manager:'مدير كامل الصلاحيات',viewer:'موظف (عرض فقط)'};
 function staffList(){const L=window.STAFF||[];
-  return L.map(s=>`<div class="ac"><div class="r"><div style="grid-column:1/-1"><label>الاسم</label><input data-sf="name" data-code="${esc(s.code)}" value="${esc(s.name)}"></div><div style="grid-column:1/-1"><label>الصلاحية</label><select data-sf="role" data-code="${esc(s.code)}"><option value="viewer"${s.role=='viewer'?' selected':''}>${ROL.viewer}</option><option value="manager"${s.role=='manager'?' selected':''}>${ROL.manager}</option></select></div></div><div class="net"><span>الرمز: <b style="font-family:monospace;letter-spacing:2px">${esc(s.code)}</b></span>${s.phone?`<span>الجوال: <b dir="ltr">${esc(s.phone)}</b></span>`:''}</div><div class="ib2"><button data-act="stCp" data-code="${esc(s.code)}">نسخ الرمز</button><button data-act="stNc" data-code="${esc(s.code)}">رمز جديد</button><button class="x" data-act="stDel" data-code="${esc(s.code)}">حذف</button></div></div>`).join('')||'<p>لا يوجد موظفون بعد.</p>'}
+  return L.map(s=>`<div class="ac"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(s.name||'بدون اسم')}</strong><span class="cs"><span>${s.role=='manager'?'مدير':'موظف (عرض فقط)'}</span></span></div><div class="net"><span>الرقم السري: <b dir="ltr" style="font-family:monospace;letter-spacing:2px">${esc(s.code)}</b></span><span>الجوال: <b dir="ltr">${esc(s.phone||'-')}</b></span></div><div class="ib2"><button data-act="stEd" data-code="${esc(s.code)}">✏️ تعديل</button><button class="x" data-act="stDel" data-code="${esc(s.code)}">حذف</button></div></div>`).join('')||'<p>لا يوجد موظفون بعد.</p>'}
 function pendList(){const L=window.PEND||[];
   return L.length?`<h2 style="color:#e8b84a">⏳ في انتظار الاعتماد (${L.length})</h2>`+L.map(s=>`<div class="ac"><div class="r"><div style="grid-column:1/-1"><label>الاسم</label><div><b>${esc(s.name)}</b></div></div><div style="grid-column:1/-1"><label>الجوال</label><div dir="ltr" style="text-align:right">${esc(s.phone||'-')}</div></div><div style="grid-column:1/-1"><label>الصلاحية عند الاعتماد</label><select data-pr="${esc(s.code)}"><option value="viewer">${ROL.viewer}</option><option value="manager">${ROL.manager}</option></select></div></div><div class="ib2"><button class="p" data-act="pdOk" data-code="${esc(s.code)}">✓ اعتماد</button><button class="x" data-act="pdNo" data-code="${esc(s.code)}">رفض</button></div></div>`).join(''):''}
 function staffPage(){
@@ -400,7 +400,8 @@ function staffPage(){
   <div class="ac" style="max-width:480px"><h4 style="color:var(--acc)">إضافة موظف أو مدير</h4>
   <div class="r"><div style="grid-column:1/-1"><label>الاسم (يظهر أعلى الصفحة عند دخوله)</label><input id="sn" placeholder="مثال: أحمد"></div>
   <div style="grid-column:1/-1"><label>الصلاحية</label><select id="sr"><option value="viewer">${ROL.viewer}</option><option value="manager">${ROL.manager}</option></select></div>
-  <div style="grid-column:1/-1"><label>رمز الدخول (أحرف إنجليزية وأرقام، من 6 إلى 20)</label><div class="ft"><input id="sc" value="${genCode()}" style="flex:1;font-family:monospace;letter-spacing:2px;text-align:center"><button data-act="stGen">🔄 رمز جديد</button></div></div></div>
+  <div style="grid-column:1/-1"><label>الرقم السري (أرقام أو حروف إنجليزية، من 6 إلى 20)</label><input id="sc" autocomplete="off" style="font-family:monospace;letter-spacing:2px;text-align:center"></div>
+  <div style="grid-column:1/-1"><label>رقم الجوال (اختياري)</label><input id="sp" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" style="direction:ltr;text-align:left"></div></div>
   <div class="ib2"><button class="p" data-act="stAdd">إضافة</button></div></div>
   <h2>القائمة (<span id="stc">${(window.STAFF||[]).length}</span>)</h2><div class="ap" id="stl">${staffList()}</div>`}
 
@@ -443,18 +444,18 @@ pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
   try{await fput(fkey(upT.t,o),fl);o.cf=fl.name;save();route(1)}catch(e){alert('تعذر حفظ الملف: '+e.message)}};
 document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
   if(a=='out'){window.FBX.logout();return}
+  if(a=='me'){window.openMe();return}
   if(isV()&&a!='tg'&&a!='exA')return;
   if(a=='xl'){exportXlsx();return}
   if(a=='pdOk'){const sl=document.querySelector('select[data-pr="'+t.dataset.code+'"]');window.FBX.approve(t.dataset.code,sl?sl.value:'viewer').then(()=>toast('✓ تم اعتماد الحساب')).catch(er=>alert(er.message||'تعذر الاعتماد'));return}
   if(a=='pdNo'){if(!confirm('رفض هذا الطلب وحذفه؟'))return;window.FBX.reject(t.dataset.code).then(()=>toast('✓ تم الرفض')).catch(er=>alert(er.message||'تعذر الرفض'));return}
-  if(a=='stGen'){document.getElementById('sc').value=genCode();return}
-  if(a=='stAdd'){const n=document.getElementById('sn').value.trim(),r=document.getElementById('sr').value,c=document.getElementById('sc').value.trim().toUpperCase();
+  if(a=='stAdd'){const g=id=>document.getElementById(id),n=g('sn').value.trim(),r=g('sr').value,c=window.FBX.latin(g('sc').value).trim().toUpperCase(),ph=window.FBX.latin(g('sp').value).replace(/[\s-]/g,'');
     if(!n){alert('اكتب اسم الموظف');return}
-    if(!/^[A-Z0-9]{6,20}$/.test(c)){alert('الرمز: أحرف إنجليزية وأرقام فقط، من 6 إلى 20');return}
-    window.FBX.addStaff(n,r,c).then(()=>{toast('✓ تمت الإضافة');const x=document.getElementById('sn');if(x){x.value='';document.getElementById('sc').value=genCode()}}).catch(er=>alert(er.message||'تعذرت الإضافة'));return}
+    if(!/^[A-Z0-9]{6,20}$/.test(c)){alert('الرقم السري: أرقام أو حروف إنجليزية فقط بدون مسافات، من 6 إلى 20');return}
+    if(ph&&!/^05\d{8}$/.test(ph)){alert('رقم الجوال غير صحيح، اكتبه بهذا الشكل: 05xxxxxxxx');return}
+    window.FBX.addStaff(n,r,c,ph).then(()=>{toast('✓ تمت الإضافة');g('sn').value='';g('sc').value='';g('sp').value=''}).catch(er=>alert(er.message||'تعذرت الإضافة'));return}
   if(a=='stDel'){if(!confirm('حذف هذا الحساب؟ لن يستطيع الدخول بعد الحذف.'))return;window.FBX.delStaff(t.dataset.code).then(()=>toast('✓ تم الحذف')).catch(er=>alert(er.message||'تعذر الحذف'));return}
-  if(a=='stNc'){if(!confirm('إنشاء رمز جديد لهذا الحساب؟ الرمز القديم يتوقف فوراً.'))return;window.FBX.newCode(t.dataset.code,genCode()).then(()=>toast('✓ تم تغيير الرمز')).catch(er=>alert(er.message||'تعذر التغيير'));return}
-  if(a=='stCp'){if(navigator.clipboard)navigator.clipboard.writeText(t.dataset.code).then(()=>toast('✓ تم نسخ الرمز'));return}
+  if(a=='stEd'){window.openStaffEdit(t.dataset.code);return}
   if(a=='tg'){const k=t.dataset.k;TG.has(k)?TG.delete(k):TG.add(k);route(1);return}
   if(a=='addB'){const n=(prompt('اسم العقار الجديد:')||'').trim();if(!n)return;const c=(prompt('رقم العقد (اختياري):')||'').trim();D.b.push({id:uid(),n,c,cf:'',map:'',units:null,inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]});save();location.hash='#b'+(D.b.length-1);return}
   if(!b)return;
@@ -523,7 +524,7 @@ const msgErr=e=>{const c=(e&&e.code)||'';
   if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return'الإيميل أو كلمة المرور غير صحيحة';
   if(/too-many-requests/.test(c))return'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة';
   if(/operation-not-allowed|admin-restricted/.test(c))return'فعّل طريقة Anonymous من Firebase (Authentication ثم Sign-in method)';
-  if(/permission-denied/.test(c))return'لا توجد صلاحية. تأكد من نشر قواعد Firestore ومن الرمز';
+  if(/permission-denied/.test(c))return'لا توجد صلاحية. تأكد من نشر قواعد Firestore ومن الرقم السري';
   if(/network/.test(c))return'تعذر الاتصال بالإنترنت';
   return e&&e.message||'حدث خطأ غير متوقع'};
 const setSt=t=>{const e=$('cst');if(!canW){e.hidden=true;return}e.hidden=false;e.textContent=t};
@@ -550,7 +551,7 @@ function start(r,w,c){
       lastJson=j;
     }
     first=false;A.refresh();setSt('✓ متصل بالسحابة');
-  },e=>{const em=auth.currentUser&&auth.currentUser.email;stop();started=false;showLogin(msgErr(e)+' ['+(e&&e.code||'')+']'+(em?' الإيميل المسجل دخوله: '+em:' (دخول بالرمز)'))}));
+  },e=>{const em=auth.currentUser&&auth.currentUser.email;stop();started=false;showLogin(msgErr(e)+' ['+(e&&e.code||'')+']'+(em?' الإيميل المسجل دخوله: '+em:' (دخول بالرقم السري)'))}));
   if(canW){
     unsubs.push(onSnapshot(collection(db,'staff'),s=>{window.STAFF=s.docs.map(d=>({code:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));A.staffRefresh()},()=>{}));
     unsubs.push(onSnapshot(collection(db,'pending'),s=>{window.PEND=s.docs.map(d=>({code:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));A.staffRefresh()},()=>{}));
@@ -571,19 +572,46 @@ window.cloudSave=()=>{
   },700)};
 window.addEventListener('beforeunload',e=>{if(saveT&&canW){const json=JSON.stringify(A.getD());if(json!==lastJson){e.preventDefault();e.returnValue=''}}});
 
-const cleanCode=c=>String(c||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+const latin=v=>String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const cleanCode=c=>latin(c).trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+const PH=/^05\d{8}$/;
 window.FBX={
+  latin,
   async logout(){stop();clearTimeout(saveT);try{localStorage.removeItem(LS)}catch(e){}try{await signOut(auth)}catch(e){}location.hash='';location.reload()},
-  async addStaff(name,r,c){
+  async addStaff(name,r,c,phone){
     c=cleanCode(c);const ref=doc(db,'staff',c);
-    if((await getDoc(ref)).exists())throw new Error('هذا الرمز مستخدم، اختر رمزاً آخر');
-    await setDoc(ref,{name,role:r,code:c,created:serverTimestamp()})},
+    if((await getDoc(ref)).exists()||(await getDoc(doc(db,'pending',c))).exists())throw new Error('هذا الرقم السري مستخدم، اختر رقماً آخر');
+    await setDoc(ref,{name,role:r,phone:phone||'',code:c,created:serverTimestamp()})},
+  async editStaff(old,f){
+    const nw=cleanCode(f.code);if(nw.length<6||nw.length>20)throw new Error('الرقم السري: من 6 إلى 20 حرفاً أو رقماً');
+    if(!f.name)throw new Error('اكتب الاسم');if(f.phone&&!PH.test(f.phone))throw new Error('رقم الجوال غير صحيح، اكتبه بهذا الشكل: 05xxxxxxxx');
+    if(nw==old){await updateDoc(doc(db,'staff',old),{name:f.name,role:f.role,phone:f.phone||''});return}
+    if((await getDoc(doc(db,'staff',nw))).exists()||(await getDoc(doc(db,'pending',nw))).exists())throw new Error('هذا الرقم السري مستخدم، اختر رقماً آخر');
+    const o=await getDoc(doc(db,'staff',old));if(!o.exists())throw new Error('الحساب غير موجود');
+    await setDoc(doc(db,'staff',nw),{name:f.name,role:f.role,phone:f.phone||'',code:nw,created:serverTimestamp()});await deleteDoc(doc(db,'staff',old))},
+  async myAccount(f){
+    const old=code;if(!old)throw new Error('غير متاح');
+    if(f.phone&&!PH.test(f.phone))throw new Error('رقم الجوال غير صحيح، اكتبه بهذا الشكل: 05xxxxxxxx');
+    const nw=f.pin?cleanCode(f.pin):old;
+    if(f.pin&&(nw.length<6||nw.length>20))throw new Error('الرقم السري: من 6 إلى 20 حرفاً أو رقماً');
+    const ref=doc(db,'staff',old),me=await getDoc(ref);if(!me.exists())throw new Error('الحساب غير موجود');
+    const d=me.data();
+    if(nw==old){await updateDoc(ref,{phone:f.phone||''});return false}
+    if((await getDoc(doc(db,'staff',nw))).exists()||(await getDoc(doc(db,'pending',nw))).exists())throw new Error('هذا الرقم السري مستخدم، اختر رقماً آخر');
+    stop();
+    try{
+      await setDoc(doc(db,'staff',nw),{name:d.name,role:d.role,phone:f.phone||'',code:nw,created:serverTimestamp()});
+      await deleteDoc(ref);
+      await setDoc(doc(db,'sessions',auth.currentUser.uid),{code:nw,at:serverTimestamp()});
+      try{localStorage.setItem(LS,nw)}catch(e){}
+    }catch(e){location.reload();throw e}
+    return true},
   async updStaff(c,field,val){if(field!='name'&&field!='role')return;await updateDoc(doc(db,'staff',c),{[field]:val})},
   async delStaff(c){await deleteDoc(doc(db,'staff',c))},
   async register(name,phone,c){
     c=cleanCode(c);
     if(!name)throw new Error('اكتب الاسم');
-    if(!/^[0-9+]{7,15}$/.test(phone))throw new Error('اكتب رقم جوال صحيح');
+    if(!PH.test(phone))throw new Error('رقم الجوال غير صحيح، اكتبه بهذا الشكل: 05xxxxxxxx');
     if(c.length<6||c.length>20)throw new Error('الرقم السري من 6 إلى 20 حرفاً أو رقماً');
     busy=true;
     try{
@@ -599,22 +627,40 @@ window.FBX={
   async reject(c){await deleteDoc(doc(db,'pending',c))},
   async newCode(old,nw){
     nw=cleanCode(nw);const o=await getDoc(doc(db,'staff',old));if(!o.exists())throw new Error('الحساب غير موجود');
-    if((await getDoc(doc(db,'staff',nw))).exists())throw new Error('الرمز موجود، جرّب مرة أخرى');
+    if((await getDoc(doc(db,'staff',nw))).exists())throw new Error('الرقم السري مستخدم، اختر رقماً آخر');
     const d=o.data();await setDoc(doc(db,'staff',nw),{name:d.name,role:d.role,code:nw,created:serverTimestamp()});await deleteDoc(doc(db,'staff',old))}
 };
 
 async function enterCode(c){
-  c=cleanCode(c);if(c.length<6)throw new Error('اكتب رمز الدخول كاملاً');
+  c=cleanCode(c);if(c.length<6)throw new Error('اكتب الرقم السري كاملاً');
   busy=true;
   try{
     if(auth.currentUser&&!auth.currentUser.isAnonymous)await signOut(auth);
     if(!auth.currentUser)await signInAnonymously(auth);
     const sd=await getDoc(doc(db,'staff',c));
-    if(!sd.exists()){if((await getDoc(doc(db,'pending',c))).exists())throw new Error('حسابك في انتظار اعتماد المدير. حاول الدخول بعد التفعيل');throw new Error('رمز الدخول غير صحيح')}
+    if(!sd.exists()){if((await getDoc(doc(db,'pending',c))).exists())throw new Error('حسابك في انتظار اعتماد المدير. حاول الدخول بعد التفعيل');throw new Error('الرقم السري غير صحيح')}
     await setDoc(doc(db,'sessions',auth.currentUser.uid),{code:c,at:serverTimestamp()});
     try{localStorage.setItem(LS,c)}catch(e){}
     const d=sd.data();start(d.role=='manager'?'manager':'viewer',d.name||'موظف',c);
   }finally{busy=false}}
+
+function md(html){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px';
+  o.innerHTML='<div class="ac" style="width:100%;max-width:400px;max-height:90vh;overflow:auto">'+html+'<div class="ib2" style="margin-top:14px"><button class="p" data-k="ok" style="flex:1">حفظ</button><button data-k="no">إلغاء</button></div></div>';
+  document.body.appendChild(o);o.querySelector('[data-k=no]').onclick=()=>o.remove();return o}
+const V=(o,k)=>o.querySelector('[data-f='+k+']').value;
+const FD='style="width:100%;margin-bottom:8px"';
+window.openStaffEdit=c=>{
+  const s=(window.STAFF||[]).find(x=>x.code==c);if(!s)return;
+  const o=md(`<h4 style="color:var(--acc);margin:0 0 10px">تعديل الحساب</h4><label>الاسم</label><input data-f="n" ${FD} value="${(s.name||'').replace(/"/g,'&quot;')}"><label>الصلاحية</label><select data-f="r" ${FD}><option value="viewer"${s.role=='viewer'?' selected':''}>موظف (عرض فقط)</option><option value="manager"${s.role=='manager'?' selected':''}>مدير كامل الصلاحيات</option></select><label>رقم الجوال</label><input data-f="p" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" ${FD} dir="ltr" value="${s.phone||''}"><label>الرقم السري</label><input data-f="c" ${FD} dir="ltr" style="width:100%;font-family:monospace;letter-spacing:2px" value="${s.code}">`);
+  o.querySelector('[data-k=ok]').onclick=async()=>{const b=o.querySelector('[data-k=ok]');b.disabled=true;
+    try{await window.FBX.editStaff(c,{name:V(o,'n').trim(),role:V(o,'r'),phone:latin(V(o,'p')).replace(/[\s-]/g,''),code:V(o,'c')});o.remove();window.toast&&0;alert('تم الحفظ')}
+    catch(e){alert(msgErr(e));b.disabled=false}}};
+window.openMe=async()=>{
+  if(!code)return;let ph='';try{const d=await getDoc(doc(db,'staff',code));if(d.exists())ph=d.data().phone||''}catch(e){}
+  const o=md(`<h4 style="color:var(--acc);margin:0 0 10px">⚙️ حسابي</h4><label>رقم الجوال</label><input data-f="p" type="tel" inputmode="numeric" placeholder="05xxxxxxxx" ${FD} dir="ltr" value="${ph}"><label>رقم سري جديد (اتركه فاضي إذا ما تبي تغيّره)</label><input data-f="c" ${FD} dir="ltr" style="width:100%;font-family:monospace;letter-spacing:2px"><p style="font-size:12px;color:var(--mut);margin:0">بعد تغيير الرقم السري ادخل به في المرة القادمة.</p>`);
+  o.querySelector('[data-k=ok]').onclick=async()=>{const b=o.querySelector('[data-k=ok]');b.disabled=true;
+    try{const ch=await window.FBX.myAccount({phone:latin(V(o,'p')).replace(/[\s-]/g,''),pin:V(o,'c').trim()});o.remove();alert(ch?'تم تغيير الرقم السري':'تم الحفظ');if(ch)location.reload()}
+    catch(e){alert(msgErr(e));b.disabled=false}}};
 
 onAuthStateChanged(auth,async u=>{
   if(busy||started)return;
@@ -633,7 +679,7 @@ async function doLogin(){
   $('lm').style.color='';try{
     if(tab==1)await enterCode($('lc').value);
     else if(tab==3){
-      await window.FBX.register($('rn').value.trim(),$('rp').value.replace(/[\s-]/g,''),$('rc').value);
+      await window.FBX.register($('rn').value.trim(),latin($('rp').value).replace(/[\s-]/g,''),$('rc').value);
       $('rn').value=$('rp').value=$('rc').value='';setTab(1);
       $('lm').textContent='✓ تم التسجيل. حسابك في انتظار اعتماد المدير، بعد التفعيل ادخل بالرقم السري';$('lm').style.color='#3fb56b';
     }
