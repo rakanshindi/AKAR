@@ -45,6 +45,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#04201d;font-weight
 .net{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
 .tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:640px}
+.tw table{width:auto;min-width:100%}.tw td input,.tw td select{font-size:14px;padding:6px 8px}.tw td input.n{min-width:96px}.tw td input[type=date]{min-width:140px}.tw td input:not(.n):not([type=date]){min-width:150px}.tw td select{min-width:120px}
 th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
 th{font-size:13px;color:var(--mut);background:#1b2026;white-space:nowrap}
 td:last-child{width:46px}td.s{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 10px}
@@ -426,7 +427,7 @@ function home(){
   let T={inc:0,exp:0,net:0};D.b.forEach(b=>{const t=pStat(b,'h');T.inc+=t.inc;T.exp+=t.exp;T.net+=t.net});
   const H=insT(D.b);
   const cards=D.b.map((b,i)=>{const t=pStat(b,'h'),s=ls(b),x=insT([b]);return `<div class="bc ${t.net<0?'l':''}" data-href="#b${i}" role="link"><h3>${esc(b.n)}${b.cf?' 📄':''}</h3><small>عقد رقم ${esc(b.c)||'—'}</small>${remList(b).length?`<div class="rmbd">🔔 ${remList(b).length} تنبيه إيجار</div>`:''}${mapUrl(b.map)?`<div class="mp"><a class="pin sm" href="${esc(mapUrl(b.map))}" target="_blank" rel="noopener" title="فتح في خرائط جوجل">${PIN}</a><div class="mpt">اضغط لموقع العمارة</div></div>`:''}<dl><dt>الدخل</dt><dd>${f(t.inc)}</dd><dt>الصرف</dt><dd>${f(t.exp)}</dd><dt>الصافي</dt><dd class="${cl(t.net)}"><b>${f(t.net)}</b></dd><dt>عدد الشقق</dt><dd>${s.tot}</dd><dt>مؤجرة</dt><dd>${s.act}</dd><dt>فاضية</dt><dd>${s.vac}</dd>${s.nxt?`<dt>أقرب انتهاء</dt><dd>${s.nxt.l.days} يوم</dd>`:''}${x.m?`<dt>تأمين محتجز</dt><dd style="color:var(--ins)">${f(x.held)}</dd>`:''}</dl></div>`}).join('');
-  return `<h1>عقارات شركة غسان القابضة</h1><div class="ac" style="margin-bottom:12px"><h4 style="color:var(--acc);margin:0 0 8px">📅 الفترة (تغيّر كل المبالغ في الصفحة)</h4>${pBar('h')}${pRange('h')?`<div class="lz" style="margin-top:8px">المبالغ للفترة: <b>${pLabel('h')}</b></div>`:''}</div><div class="ib2" style="margin:0 0 12px"><button class="p" data-act="pullAll" style="width:100%;padding:12px;font-size:16px">⬇️ سحب فواتير كل العمارات مرة وحدة</button><button data-act="impF" style="width:100%;padding:12px;font-size:16px">📥 استيراد ملف بيانات</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b,1))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b,1))}</div>`+foot()}
+  return `<h1>عقارات شركة غسان القابضة</h1><div class="ac" style="margin-bottom:12px"><h4 style="color:var(--acc);margin:0 0 8px">📅 الفترة (تغيّر كل المبالغ في الصفحة)</h4>${pBar('h')}${pRange('h')?`<div class="lz" style="margin-top:8px">المبالغ للفترة: <b>${pLabel('h')}</b></div>`:''}</div><div class="ib2" style="margin:0 0 12px"><button class="p" data-act="pullAll" style="width:100%;padding:12px;font-size:16px">⬇️ سحب فواتير كل العمارات مرة وحدة</button>${IMPOK?'<button data-act="impF" style="width:100%;padding:12px;font-size:16px">📥 استيراد ملف بيانات</button>':''}<input type="file" id="impFile" accept=".json,application/json" hidden></div>${invBox()}<div class="grid" style="margin-top:14px">${cards}<button class="bc add" data-act="addB">＋ إضافة عقار جديد</button></div><div class="tot" style="margin-top:18px">${box('إجمالي الدخل',T.inc)}${box('إجمالي الصرف',T.exp)}<div class="box big"><small>صافي ربح كل العقارات</small><b class="${cl(T.net)}">${f(T.net)}</b></div>${ibox(H)}</div><div class="two" style="margin-top:8px">${ctbl('مصاريف كل العمارات حسب التصنيف','sx',allX(D.b,1))}${ctbl('الإيجارات اليومية لكل العمارات حسب التصنيف','sr',allY(D.b,1))}</div>`+foot()}
 function invBox(){const A=invAll();
   const tiles=A.R.map(x=>{const v=x.v,n=v.nx,w=x.t.net;return `<div class="bt"><h4>${esc(x.b.n)}</h4><div class="kv"><div><small>مبلغ الاستثمار</small><b>${f(v.total)}</b></div><div><small>الدفعة الأولى</small><b>${esc(v.d1)||'—'}</b></div><div><small>الدفعة الثانية</small><b>${esc(v.d2)||'—'}</b></div><div><small>المدفوع</small><b class="pos">${f(v.paid)}</b></div><div><small>المتبقي</small><b class="${v.rem?'neg':'pos'}">${f(v.rem)}</b></div><div><small>أقرب دفعة</small><b>${n?esc(n.d)+' · '+f(n.m):'—'}</b>${n?`<small>${dtxt(dleft(n.d))}</small>`:''}</div><div><small>مكسب العمارة</small><b class="${cl(w)}">${f(w)}</b></div></div></div>`}).join('')||`<p style="color:#b8a56a;margin:0">لم تُدخل بيانات إيجار الشركة بعد. افتح العقار وأضف قسم "إيجار الشركة".</p>`;
   return `<div class="ivb ${isO('H')?'op':'cp'}"><h2 class="tgh" data-act="tg" data-k="H"><span class="ar">${ar('H')}</span>💼 استثمار إيجار الشركة للعمائر</h2><div${isO('H')?'':' hidden'}>${tiles}<div class="bt sum"><h4>إجمالي كل العمائر</h4><div class="kv"><div><small>إجمالي مبالغ الاستثمار</small><b>${f(A.total)}</b></div><div><small>المدفوع</small><b class="pos">${f(A.paid)}</b></div><div><small>المتبقي</small><b class="${A.rem?'neg':'pos'}">${f(A.rem)}</b></div><div><small>أقرب موعد سداد</small><b>${esc(A.nd)||'—'}</b>${A.nd?`<small>مجموع ${f(A.due)} · ${A.dueN} عمارة · ${dtxt(dleft(A.nd))}</small>`:''}</div></div></div><div class="win">مكسبي (بعد خصم إيجار الشركة المدفوع <b>${f(A.paid)}</b>) <b class="${cl(A.win)}">${f(A.win)}</b><small>إيجار الشركة المسدد محسوب في الصرف وصافي الربح · بعد سداد كامل الإيجار يصبح مكسبي ${f(A.winAll)}</small></div></div></div>`}
@@ -532,7 +533,7 @@ function route(k){if(!ROLE)return;const y=window.scrollY,h=(location.hash||'#h')
   const AP=document.getElementById('app');if(m&&D.b[+m[1]])AP.innerHTML=isV()?bpageV(+m[1]):bpage(+m[1]);else if(h=='staff'&&canM())AP.innerHTML=staffPage();else{v='h';AP.innerHTML=isV()?homeV():home()}
   nav(v);calc();window.scrollTo(0,k===1?y:0)}
 addEventListener('hashchange',()=>route());
-document.addEventListener('change',e=>{if(e.target&&e.target.id=='impFile'){const fl=e.target.files&&e.target.files[0];if(fl)fl.text().then(importData).catch(()=>alert('تعذر قراءة الملف'));return}if(e.target&&(e.target.id=='pff'||e.target.id=='pft')){G.f=(document.getElementById('pff')||{}).value||'';G.t=(document.getElementById('pft')||{}).value||'';G.m='custom';route(1);return}if(e.target&&e.target.id=='ycat'){PFS.y.c=e.target.value;route(1)}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id=='impFile'){if(!IMPOK)return;const fl=e.target.files&&e.target.files[0];if(fl)fl.text().then(importData).catch(()=>alert('تعذر قراءة الملف'));return}if(e.target&&(e.target.id=='pff'||e.target.id=='pft')){G.f=(document.getElementById('pff')||{}).value||'';G.t=(document.getElementById('pft')||{}).value||'';G.m='custom';route(1);return}if(e.target&&e.target.id=='ycat'){PFS.y.c=e.target.value;route(1)}});
 document.addEventListener('focusout',()=>{if(PR){PR=false;setTimeout(()=>route(1),60)}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.p||t.dataset.cf)return;const ps=t.dataset.p.split('.');let o=D;for(let i=0;i<ps.length-1;i++)o=o[ps[i]];let v=t.value;
   if(t.classList.contains('n')){v=v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[,،\s]/g,'');v=v===''?null:parseFloat(v);if(isNaN(v))v=null}
@@ -558,14 +559,16 @@ pf.onchange=async()=>{const fl=pf.files[0];pf.value='';if(!fl||!upT)return;
   if(fl.size>5*1024*1024){alert('حجم الملف أكبر من 5 ميجا، صغّره ثم ارفعه');return}
   toast('جاري رفع الملف للسحابة…');
   try{await window.FBF.put(fkey(upT.t,o),fl);fput(fkey(upT.t,o),fl).catch(()=>{});o.cf=fl.name;save();route(1);toast('✓ تم رفع الملف')}catch(e){alert('تعذر رفع الملف: '+(e.code=='permission-denied'?'لازم تنشر قواعد Firebase الجديدة':e.message))}};
-document.addEventListener('click',e=>{const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
+let IMPOK=false,_tp=[];
+function impTap(){const n=Date.now();_tp=_tp.filter(x=>n-x<3000);_tp.push(n);if(_tp.length<5)return;_tp=[];const c=prompt('الرمز');if(!c)return;Promise.resolve(window.verifyImportPin?window.verifyImportPin(c):false).then(ok=>{if(ok){IMPOK=true;route(1)}else alert('الرمز غير صحيح')}).catch(()=>alert('تعذر التحقق'))}
+document.addEventListener('click',e=>{if(!isV()&&e.target.closest&&e.target.closest('#app h1')){impTap();return}const hc=e.target.closest('[data-href]');if(hc&&!e.target.closest('a')&&!e.target.closest('[data-act]')){location.hash=hc.dataset.href;return}const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,i=+t.dataset.i,j=+t.dataset.j,m=/^#b(\d+)$/.exec(location.hash),b=m?D.b[+m[1]]:null,ok=()=>confirm('حذف هذا السطر؟');
   if(a=='out'){window.FBX.logout();return}
   if(a=='me'){window.openMe();return}
   if(isV()&&a!='tg'&&a!='exA')return;
   if(a=='pf'){pfSet(t.dataset.s,t.dataset.v);route(1);return}
   if(a=='pull'){if(!b)return;window.pullBuildings([b]);return}
   if(a=='pullAll'){window.pullBuildings(D.b);return}
-  if(a=='impF'){const fi=document.getElementById('impFile');if(fi){fi.value='';fi.click()}return}
+  if(a=='impF'){if(!IMPOK)return;const fi=document.getElementById('impFile');if(fi){fi.value='';fi.click()}return}
   if(a=='mig'){(async()=>{const L=[];D.b.forEach(bb=>{if(bb.cf)L.push(fkey('c',bb));bb.a.forEach(x=>{if(x.cf)L.push(fkey('a',x))})});if(!L.length){alert('ما فيه عقود مرفوعة');return}
     toast('جاري الفحص والرفع…');let up=0,have=0,miss=0,big=0,er=0;
     for(const k of L){try{if(await window.FBF.has(k)){have++;continue}const bl=await fget(k);if(!bl){miss++;continue}if(bl.size>5*1024*1024){big++;continue}await window.FBF.put(k,bl);up++}catch(e){er++}}
@@ -830,6 +833,14 @@ window.openPull=(names,apply)=>{const bname=names.length==1?names[0]:'كل ال�
       const r=apply(map),un=[...seen].filter(t=>!used.has(t));
       alert(`تم السحب: ${r.add} إضافة جديدة، ${r.upd} تحديث، ${r.same} بدون تغيير`+(names.length>1&&r.per.length?'\n\n'+r.per.join('\n'):'')+(names.length>1&&un.length?'\n\nمشاريع بالفواتير بدون عمارة مطابقة: '+un.join('، '):''))
     }catch(e){try{a2&&await signOut(a2)}catch(_){}ok.disabled=false;o.querySelector('#pullm').textContent=/bad-pin/.test(e&&e.code||'')?'الرقم السري غير صحيح أو ليس لمدير':/permission-denied/.test(e&&e.code||'')?'هذا الرقم ما عنده صلاحية قراءة الفواتير (لازم يكون مدير)':msgErr(e)}}};
+window.verifyImportPin=async code=>{const pw=cleanCode(code);if(pw.length<6)return false;let a2=null;
+  try{const app2=getApps().find(x=>x.name=='inv')||initializeApp(IC,'inv');a2=getAuth(app2);
+    const cr=await signInAnonymously(a2),db2=getFirestore(app2);
+    try{await setDoc(doc(db2,'sessions',cr.user.uid),{code:pw,createdAt:Date.now()})}catch(_){return false}
+    const es=await getDoc(doc(db2,'employees',pw));
+    try{await deleteDoc(doc(db2,'sessions',cr.user.uid))}catch(_){}
+    return es.exists()&&es.data().isAdmin===true
+  }catch(_){return false}finally{try{a2&&await signOut(a2)}catch(_){}}};
 
 onAuthStateChanged(auth,async u=>{
   if(busy||started)return;
