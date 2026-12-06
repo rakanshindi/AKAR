@@ -46,18 +46,20 @@ button.p{background:var(--acc);border-color:var(--acc);color:#04201d;font-weight
 .tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:640px}
 .tw table{width:auto;min-width:100%}.tw td input,.tw td select{font-size:14px;padding:6px 8px}.tw td input.n{min-width:96px}.tw td input[type=date]{min-width:140px}.tw td input:not(.n):not([type=date]){min-width:150px}.tw td select{min-width:120px}
-.sr table,.sx table{display:block;min-width:0!important;width:100%}.sr table tbody,.sx table tbody{display:block}
-.sr tr:first-child,.sx tr:first-child{display:none}
-.sr tr,.sx tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;padding:10px;border-bottom:1px solid var(--line)}
-.sr tr[hidden],.sx tr[hidden]{display:none}
-.sr td,.sx td{display:block;padding:0;border:0;min-width:0;width:auto!important;text-align:right}
-.sr td[data-l]::before,.sx td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:2px}
-.sr td.c1,.sx td.c1{grid-column:span 1;align-self:end}.sr td.c2,.sx td.c2{grid-column:span 2}.sr td.c3,.sx td.c3{grid-column:span 3}.sr td.c6{grid-column:span 6}
-.sr td:nth-child(4),.sr td:nth-child(5){grid-column:span 1}.sr td:nth-child(6),.sr td:nth-child(7){grid-column:span 2}
-.sr td input,.sr td select,.sx td input,.sx td select{min-width:0!important;width:100%;font-size:14px;padding:6px 6px}
-.sr td.s{white-space:nowrap;font-size:15px;font-weight:700;align-self:end;padding:0}
-.sr td .yend{white-space:normal}
-.sr td.c1 button,.sx td.c1 button{padding:6px 10px}
+.sr table,.sx table{min-width:0;width:auto}
+.sr th,.sx th{font-size:11px;padding:3px 3px;white-space:nowrap}
+.sr td,.sx td{padding:2px 2px;width:auto}
+.sr td input,.sr td select,.sx td input,.sx td select{font-size:12px;padding:4px 3px;min-width:0!important;width:100%;box-sizing:border-box}
+.sr td:nth-child(1) input{width:104px;font-size:11.5px;padding:4px 2px}.sr td:nth-child(2) select{width:78px}.sr td:nth-child(3) input{width:62px}
+.sr td:nth-child(4) input,.sr td:nth-child(5) input{width:34px;padding:4px 1px;text-align:center}
+.sr td:nth-child(6) input,.sr td:nth-child(7) input,.sr td:nth-child(8) input{width:52px;padding:4px 2px}
+.sr td.s{font-size:12px;font-weight:700;white-space:nowrap;padding:2px}
+.sr td.yc{min-width:0;width:118px}.sr .yi h4{font-size:10px;margin:0;display:flex;justify-content:space-between;align-items:center}.sr .yi h4 button{padding:1px 4px;font-size:10px}
+.sr .yi .r{display:flex;gap:3px;margin:0}.sr .yi .r>div{flex:1;min-width:0}.sr .yi label{display:none}.sr .yi .r input{width:100%}
+.sr .yi .stb{font-size:10px;padding:2px 4px;white-space:nowrap}.sr .ib2{display:flex;gap:2px;margin:2px 0 0}.sr .ib2 button{font-size:10px;padding:2px 3px;flex:1;white-space:nowrap}
+.sr td button,.sx td button{padding:3px 6px;font-size:12px}
+.sr .yend{font-size:10px}
+.sx td:nth-child(1) input{width:104px;font-size:11.5px;padding:4px 2px}.sx td:nth-child(2) input{width:64px}.sx td:nth-child(3) input{width:80px}.sx td:nth-child(4) input{width:110px}.sx td:nth-child(5) select{width:78px}
 th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
 th{font-size:13px;color:var(--mut);background:#1b2026;white-space:nowrap}
 td:last-child{width:46px}td.s{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 10px}
