@@ -399,11 +399,18 @@ window.pullBuildings=bs=>window.openPull(bs.map(x=>x.n),map=>{const T={add:0,upd
 function importData(txt){let J;try{J=JSON.parse(txt)}catch(e){alert('الملف غير صالح');return}
   if(!J||J.app!='akar'||!Array.isArray(J.b)){alert('هذا ليس ملف بيانات هذا الموقع');return}
   const key={a:t=>[t.t,t.s,t.r].join('|'),x:t=>[t.d,t.m,t.k,t.t].join('|'),y:t=>[t.d,t.k,t.r,t.e].join('|'),p:t=>[t.d,t.m].join('|')};
-  const plan=J.b.map(nb=>{const ex=D.b.find(b=>(nb.c&&b.c==nb.c)||b.n==nb.n);return{nb,ex}});
+  const plan=[];
+  for(const nb of J.b){let ex=null;
+    if(D.b.length){const ls0=D.b.map((b,i)=>`${i+1}) ${b.n}`).join('\n');
+      const ans=prompt(`لأي عمارة تبغى تضيف بيانات «${nb.n}»؟\nاكتب رقم العمارة:\n${ls0}\n0) عمارة جديدة`,'');
+      if(ans===null||ans.trim()===''||isNaN(+ans)||+ans<0||+ans>D.b.length){alert('تم إلغاء الاستيراد');return}
+      ex=+ans?D.b[+ans-1]:null}
+    plan.push({nb,ex})}
   const msg=plan.map(({nb,ex})=>`${nb.n}: ${ex?'موجودة، تنضاف لها':'عمارة جديدة'} — مستأجرون ${nb.a.length}، مصاريف ${nb.x.length}، إيجار يومي ${nb.y.length}، دفعات إيجار شركة ${((nb.inv||{}).p||[]).length}`).join('\n');
   if(!confirm('سيتم استيراد:\n'+msg+'\n\nلن يُحذف أو يُعدّل أي شيء موجود. هل تريد المتابعة؟'))return;
   let add=0,skip=0;
   plan.forEach(({nb,ex})=>{let b=ex;if(!b){b={id:uid(),n:nb.n,c:nb.c||'',cf:'',map:'',units:null,u:[],inv:{total:null,np:null,d1:'',iv:null,p:[]},a:[],x:[],y:[]};D.b.push(b)}
+    if(ex&&!b.c&&nb.c)b.c=nb.c;
     norm(D);
     const un=new Map();(b.u||[]).forEach(u=>un.set(u.n,u.id));
     (nb.a||[]).forEach(t=>{if(b.a.some(z=>key.a(z)==key.a(t))){skip++;return}
