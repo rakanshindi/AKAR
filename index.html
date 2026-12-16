@@ -731,7 +731,7 @@ setTimeout(()=>{const e=document.getElementById('lgl');if(e&&!e.hidden)e.textCon
 <script type="module">
 import{initializeApp,getApps}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,onSnapshot,collection,query,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,onSnapshot,collection,query,where,serverTimestamp,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyBKoLZTMGClX2N9-xvOJMqxIipkb07bZj8",
@@ -744,7 +744,29 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id),A=window.APP;
 const LS='aq_code';
-let busy=false,started=false,role='',who='',code='',canW=false,mgr=false,lastJson='',saveT=null,unsubs=[];
+let busy=false,started=false,role='',who='',code='',canW=false,mgr=false,lastJson='',saveT=null,unsubs=[],flying='',chain=Promise.resolve();
+// data/main صار ملف قديم: الأجهزة المفتوحة على نسخة قديمة من الموقع تكتب عليه وما تأثر على live
+const DOC='live';
+/* دمج ثلاثي: الأساس (آخر نسخة وصلت من السحابة) + تعديلات هذا الجهاز + نسخة السحابة الحالية، بدون ما أحد يمسح شغل الثاني */
+const S_=JSON.stringify,isO=x=>x&&typeof x=='object'&&!Array.isArray(x);
+const mg3=(b,m,t)=>{const B=S_(b),M=S_(m),T=S_(t);if(M===B||M===T)return t;if(T===B)return m;
+  if(isO(b)&&isO(m)&&isO(t)){const o={};[...new Set([...Object.keys(t),...Object.keys(m)])].forEach(k=>{const v=mg3(b[k],m[k],t[k]);if(v!==undefined)o[k]=v});return o}
+  if(Array.isArray(m)&&Array.isArray(t)){b=Array.isArray(b)?b:[];const all=[...b,...m,...t];
+    const order=(keep,add,first)=>{const i=m.findIndex(first);return i===0?[...add,...keep]:[...keep,...add]};
+    if(all.every(x=>isO(x)&&x.id)){const mp=a=>new Map(a.map(x=>[x.id,x])),bm=mp(b),mm=mp(m),tm=mp(t);
+      const keep=t.filter(x=>mm.has(x.id)||!bm.has(x.id)||S_(x)!==S_(bm.get(x.id))).map(x=>mm.has(x.id)?mg3(bm.get(x.id),mm.get(x.id),x):x);
+      const isNew=x=>!tm.has(x.id)&&(!bm.has(x.id)||S_(x)!==S_(bm.get(x.id)));return order(keep,m.filter(isNew),isNew)}
+    if(b.length===m.length&&b.length===t.length){const cm=[],ct=[];b.forEach((x,i)=>{if(S_(x)!==S_(m[i]))cm.push(i);if(S_(x)!==S_(t[i]))ct.push(i)});
+      if(!cm.some(i=>ct.includes(i)))return t.map((x,i)=>cm.includes(i)?m[i]:x);
+      if(cm.length===1&&ct.length===1)return t.map((x,i)=>i===cm[0]?mg3(b[i],m[i],x):x)}
+    const cnt=a=>{const c=new Map();a.forEach(x=>c.set(S_(x),(c.get(S_(x))||0)+1));return c},take=(c,x)=>{const k=S_(x),n=c.get(k)||0;if(n)c.set(k,n-1);return n>0};
+    const bc=cnt(b),add=m.filter(x=>!take(bc,x)),gone=new Map([...bc].filter(x=>x[1]>0)),keep=t.filter(x=>!take(gone,x)),kc=cnt(keep.filter(x=>!b.some(y=>S_(y)===S_(x))));
+    const ad=add.filter(x=>!take(kc,x));return order(keep,ad,x=>ad.includes(x))}
+  return m===undefined?t:m};
+const merge3=(b,m,t)=>S_(A.norm(mg3(JSON.parse(b),JSON.parse(m),JSON.parse(t))));
+const bkDay=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+// نسخة احتياطية مع أول حفظ في اليوم (bk_01 إلى bk_31)
+let bkDone='';const backup=async cur=>{const day=bkDay();if(!cur||bkDone===day)return;try{const r=doc(db,'data','bk_'+day.slice(8)),s=await getDoc(r);if(!s.exists()||s.data().day!==day)await setDoc(r,{json:cur,day,upd:serverTimestamp()});bkDone=day}catch(e){console.error('backup',e)}};
 
 const msgErr=e=>{const c=(e&&e.code)||'';
   if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return'الإيميل أو كلمة المرور غير صحيحة';
@@ -762,17 +784,18 @@ function start(r,w,c){
   if(started)return;started=true;role=r;who=w;code=c||'';canW=true;mgr=(r=='admin'||r=='manager');
   A.setUser(r,w);
   $('lg').hidden=true;
-  const dref=doc(db,'data','main');
+  const dref=doc(db,'data',DOC);
   let first=true;
   unsubs.push(onSnapshot(dref,async snap=>{
     if(!snap.exists()){
-      if(mgr){const d=A.norm(JSON.parse(JSON.stringify(A.ORIG)));A.setD(d);lastJson=JSON.stringify(d);
-        try{await setDoc(dref,{json:lastJson,upd:serverTimestamp(),by:who})}catch(e){alert(msgErr(e))}}
-      else A.setD(A.norm({b:[],cx:[],cy:[]}));
+      if(snap.metadata.fromCache){setSt('… بانتظار الاتصال بالسحابة');return}
+      if(!first)return;
+      const d=A.norm({b:[],cx:[],cy:[]});A.setD(d);lastJson=JSON.stringify(d);
     }else{
       if(snap.metadata.hasPendingWrites)return;
       const j=snap.data().json;
-      if(j===lastJson&&!first)return;
+      if((j===lastJson||j===flying)&&!first)return;
+      if(!first&&(flying||saveT)){return}
       try{A.setD(A.norm(JSON.parse(j)))}catch(e){return}
       lastJson=j;
     }
@@ -789,14 +812,22 @@ function start(r,w,c){
   }
 }
 
+// ما ينحفظ شي قبل ما توصل بيانات السحابة، والحفظ يرفض بدون نت ويعيد المحاولة
+const pushNow=()=>chain=chain.then(async()=>{const j=JSON.stringify(A.getD());if(!lastJson)return;
+  const base=lastJson;let res,cur='';
+  try{res=await runTransaction(db,async tx=>{const ref=doc(db,'data',DOC),s=await tx.get(ref);cur=s.exists()?s.data().json:'';
+      const out=cur&&cur!==base?merge3(base,j,cur):j;flying=out;if(out!==cur)tx.set(ref,{json:out,upd:serverTimestamp(),by:who});return out})}
+  catch(e){flying='';setSt('⚠ تعذر الحفظ');console.error(e);
+    if(/permission/.test(e&&e.code||''))alert('تعذر الحفظ في السحابة: '+msgErr(e));else if(!saveT)saveT=setTimeout(()=>{saveT=null;pushNow()},5000);return}
+  if(cur!==res)backup(cur);
+  const now=JSON.stringify(A.getD());lastJson=res;flying='';
+  if(res!==j){A.setD(A.norm(JSON.parse(merge3(j,now,res))));A.refresh()}
+  if(now!==j){window.cloudSave();return}
+  setSt('✓ تم الحفظ في السحابة')});
 window.cloudSave=()=>{
-  if(!canW)return;setSt('جاري الحفظ…');clearTimeout(saveT);
-  saveT=setTimeout(async()=>{
-    const json=JSON.stringify(A.getD());lastJson=json;
-    try{await setDoc(doc(db,'data','main'),{json,upd:serverTimestamp(),by:who});setSt('✓ تم الحفظ في السحابة')}
-    catch(e){setSt('⚠ تعذر الحفظ');console.error(e);alert('تعذر الحفظ في السحابة: '+msgErr(e))}
-  },700)};
-window.addEventListener('beforeunload',e=>{if(saveT&&canW){const json=JSON.stringify(A.getD());if(json!==lastJson){e.preventDefault();e.returnValue=''}}});
+  if(!canW)return;if(!lastJson){setSt('⚠ لم يُحفظ');alert('ما انحفظ: بيانات السحابة ما وصلت بعد. تأكد من النت وانتظر لين تظهر العمائر.');return}
+  setSt('جاري الحفظ…');clearTimeout(saveT);saveT=setTimeout(()=>{saveT=null;pushNow()},700)};
+window.addEventListener('beforeunload',e=>{if((saveT||flying)&&canW&&lastJson){const json=JSON.stringify(A.getD());if(json!==lastJson){e.preventDefault();e.returnValue=''}}});
 
 const latin=v=>String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const cleanCode=c=>latin(c).trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
