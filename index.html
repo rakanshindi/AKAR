@@ -234,10 +234,11 @@ function fixP(p){if(!RD||RD===D)return p;const q=String(p).split('.'),r=[];let o
   return r.join('.')}
 const SAFE=new Set(['out','me','pf','pull','pullAll','impF','mig','xl','pdOk','pdNo','stAdd','stDel','stEd','tg','addB','opT','tab','more','addAp','addX','addY','addU','ivA']);
 const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true,P:false,Q:false,U:true,L:false,R:false,N:false},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▲ طي':'▼ فتح';
-const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null,ok:false}],e:[],cf:'',cl:false,ins:newIns()});
+const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,ic:true,p:[{d:'',m:null,ok:false}],e:[],cf:'',cl:false,ins:newIns()});
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
-function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
-const dur=a=>[[a.yr,'سنة'],[a.mo,'شهر'],[a.dy,'يوم']].filter(x=>N(x[0])).map(x=>N(x[0])+' '+x[1]).join(' و ');
+function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);const cp=mm&&d.getDate()!==day;if(cp)d.setDate(0);d.setDate(d.getDate()+dd-(a.ic&&!(cp&&!dd)?1:0));/* ic: آخر يوم داخل في المدة (سنة من 1 يناير تنتهي 31 ديسمبر) */const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
+const cntW=(n,w)=>n==1?w[0]:n==2?w[1]:n>2&&n<11?n+' '+w[2]:n+' '+w[0];
+const dur=a=>[[a.yr,['سنة','سنتين','سنوات']],[a.mo,['شهر','شهرين','شهور']],[a.dy,['يوم','يومين','أيام']]].filter(x=>N(x[0])).map(x=>cntW(N(x[0]),x[1])).join(' و ');
 const FLO=[['','اختر'],['0','أرضي'],...[1,2,3,4,5,6,7,8,9,10].map(n=>[String(n),'الطابق '+n])],RMO=[['','اختر'],...[1,2,3,4,5,6,7,8,9,10].map(n=>[String(n),String(n)])],HLO=[['','اختر'],...[0,1,2,3,4,5].map(n=>[String(n),String(n)])];
 const selH=(p,L,v)=>`<select data-p="${p}">${L.map(x=>`<option value="${x[0]}"${String(v==null?'':v)==x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>`;
 const uTxt=u=>[u.n||'بدون رقم',u.fl===''?'':u.fl=='0'?'أرضي':'الطابق '+u.fl,u.rm?u.rm+(u.rm=='1'?' غرفة':' غرف'):'',u.hl===''?'':u.hl=='0'?'بدون صالة':u.hl=='1'?'صالة':u.hl=='2'?'صالتين':u.hl+' صالات'].filter(Boolean).join(' · ');
