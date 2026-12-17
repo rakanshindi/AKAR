@@ -234,7 +234,7 @@ function fixP(p){if(!RD||RD===D)return p;const q=String(p).split('.'),r=[];let o
   return r.join('.')}
 const SAFE=new Set(['out','me','pf','pull','pullAll','impF','mig','xl','pdOk','pdNo','stAdd','stDel','stEd','tg','addB','opT','tab','more','addAp','addX','addY','addU','ivA']);
 const TG=new Set(),SEC={H:false,I:false,A:true,X:true,Y:true,P:false,Q:false,U:true,L:false,R:false,N:false},isO=k=>SEC[k[0]]!==TG.has(k),ensO=k=>{if(!isO(k))TG.has(k)?TG.delete(k):TG.add(k)},ar=k=>isO(k)?'▲ طي':'▼ فتح';
-const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null}],e:[],cf:'',cl:false,ins:newIns()});
+const newApt=()=>({id:uid(),n:'',t:'',s:'',yr:null,mo:null,dy:null,r:null,dp:null,p:[{d:'',m:null,ok:false}],e:[],cf:'',cl:false,ins:newIns()});
 const INSL={held:'محتجز',ref:'تم الاسترداد',ded:'استرداد مع خصم'};
 function lease(a){const mm=Math.trunc(N(a.yr))*12+Math.trunc(N(a.mo)),dd=Math.trunc(N(a.dy));if(!a.s||(!mm&&!dd))return null;const d=new Date(a.s+'T00:00:00'),day=d.getDate();d.setMonth(d.getMonth()+mm);if(mm&&d.getDate()!==day)d.setDate(0);d.setDate(d.getDate()+dd);const t=new Date();t.setHours(0,0,0,0);return{end:iso(d),days:Math.round((d-t)/864e5)}}
 const dur=a=>[[a.yr,'سنة'],[a.mo,'شهر'],[a.dy,'يوم']].filter(x=>N(x[0])).map(x=>N(x[0])+' '+x[1]).join(' و ');
